@@ -1226,13 +1226,43 @@
                     '</div>' +
                     '</div>' +
 
-                    '<div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:16px;">' +
-                    '<div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">5 KP पद्धतियों की सर्वसम्मत दशा रिपोर्ट:</div>' +
-                    '<div style="font-size:0.95rem; font-weight:700; color:var(--sky); margin-bottom:8px;">Stellar Nadi, SP Khullar CIL, Gondhalekar 4-Step & KB System</div>' +
-                    '<div style="font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">' +
-                    'वर्तमान दशा-अंतर्दशा स्वामी जब <b>2, 6, 10, 11</b> भावों के उप-स्वामी अथवा नक्षत्र स्वामी बनते हैं, तो जातक को करियर में पदोन्नति, वित्तीय संचय एवं नवीन अनुबन्धों में शत-प्रतिशत सफलता प्राप्त होती है। यदि दशा स्वामी <b>5, 8, 12</b> भावों से जुड़े तो व्यय नियंत्रण व धैर्य आवश्यक होता है।' +
-                    '</div>' +
-                    '</div>' +
+                    (function () {
+                        var apex = window.VyasKPApex;
+                        var domSpecs = [
+                            { key: 'job', title: 'नौकरी / करियर', ok: 'तरक्की और सफलता के अच्छे योग हैं, प्रयास तेज़ करें।', delay: 'काम बनेगा, पर थोड़ी देरी और अतिरिक्त मेहनत के बाद।', mix: 'मिला-जुला समय है, बिना सोचे बड़ा बदलाव न करें।', no: 'अभी नौकरी बदलने या बड़े जोखिम से बचें, धैर्य रखें।' },
+                            { key: 'wealth', title: 'धन / आमदनी', ok: 'धन लाभ और आमदनी बढ़ने का अच्छा समय है।', delay: 'पैसा आएगा, लेकिन उम्मीद से थोड़ा देर से या रुक-रुक कर।', mix: 'आमदनी सामान्य रहेगी, फिजूलखर्ची पर काबू रखें।', no: 'अभी बड़ा निवेश या उधार देने से बचें, बचत संभालें।' },
+                            { key: 'marriage', title: 'परिवार / विवाह', ok: 'रिश्तों में सामंजस्य और शुभ काम के अच्छे योग हैं।', delay: 'बात बनेगी, पर निर्णय लेने में थोड़ा समय लग सकता है।', mix: 'आपसी बातचीत शांत रखें, छोटी बातों को तूल न दें।', no: 'अभी रिश्तों या विवाह से जुड़े बड़े फैसले टालना बेहतर है।' },
+                            { key: 'health', title: 'स्वास्थ्य', ok: 'सेहत सामान्य और अच्छी रहेगी, चिंता की बात नहीं।', delay: 'पुरानी थकान या हल्की परेशानी धीरे-धीरे ठीक होगी।', mix: 'खान-पान और दिनचर्या नियमित रखें, लापरवाही न करें।', no: 'सेहत का विशेष ध्यान रखें और समय पर जांच कराएं।' }
+                        ];
+                        var rowsHtml = '';
+                        var goodCount = 0;
+                        if (apex && typeof apex.evaluateDomain === 'function') {
+                            domSpecs.forEach(function (d) {
+                                var ev = apex.evaluateDomain(chart, d.key, 'kp_new');
+                                var msg = d.no, badge = 'सावधानी', bCol = '#ef4444';
+                                if (/PROMISED/.test(ev.verdictHi) && !/DELAYED/.test(ev.verdictHi)) {
+                                    msg = d.ok; badge = 'अनुकूल'; bCol = '#10b981'; goodCount++;
+                                } else if (/DELAYED/.test(ev.verdictHi)) {
+                                    msg = d.delay; badge = 'मेहनत से सफल'; bCol = '#eab308'; goodCount++;
+                                } else if (/MIXED/.test(ev.verdictHi)) {
+                                    msg = d.mix; badge = 'सामान्य'; bCol = '#f59e0b';
+                                }
+                                rowsHtml += '<div style="margin-bottom:6px;">• <b>' + d.title + '</b> <span style="font-size:0.74rem; padding:1px 7px; border-radius:999px; background:' + bCol + '22; color:' + bCol + '; font-weight:700;">' + badge + '</span>: ' + msg + '</div>';
+                            });
+                        } else {
+                            rowsHtml = '<div>कुण्डली डेटा लोड होने पर आपका सीधा व्यक्तिगत फल यहाँ दिखेगा।</div>';
+                        }
+                        var overallLine = goodCount >= 3
+                            ? 'कुल मिलाकर यह समय आपके पक्ष में है — सही दिशा में मेहनत का पूरा फल मिलेगा।'
+                            : (goodCount >= 1
+                                ? 'कुल मिलाकर समय मिला-जुला है — जहाँ योग अच्छे हैं वहाँ आगे बढ़ें, बाकी मामलों में धैर्य रखें।'
+                                : 'कुल मिलाकर अभी धैर्य और सतर्कता का समय है — बड़े जोखिम या जल्दबाज़ी से बचें।');
+                        return '<div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:16px;">' +
+                            '<div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">आपकी कुण्डली का सीधा निष्कर्ष (बिना किसी उलझन के):</div>' +
+                            '<div style="font-size:0.98rem; font-weight:800; color:var(--sky); margin-bottom:10px;">' + overallLine + '</div>' +
+                            '<div style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6;">' + rowsHtml + '</div>' +
+                            '</div>';
+                    })() +
                     '</div>';
             }
 
