@@ -893,30 +893,83 @@
 
                 var birthDate = new Date(yr, mo - 1, dy);
                 var dashaTimeline = [];
-                var curDate = new Date(birthDate.getTime() + balanceYears * 365.25 * 86400000);
-                dashaTimeline.push({
-                    lord: DASHA_LORDS[dashaLordIdx],
-                    start: yr,
-                    end: curDate.getFullYear()
-                });
-
                 var activeDasha = { md: DASHA_LORDS[dashaLordIdx], ad: "गुरु", pd: "शनि", sd: "बुध", pr: "केतु" };
-                var nowYear = new Date().getFullYear();
-                var iterDate = new Date(curDate.getTime());
+                var YEAR_MS = 365.2425 * 86400000;
+                var nowMs = Date.now();
+                var curDate = new Date(birthDate.getTime() + balanceYears * YEAR_MS);
+                var firstEndMs = curDate.getTime();
+                var firstStartMs = firstEndMs - DASHA_YEARS[dashaLordIdx] * YEAR_MS;
+                dashaTimeline.push({ lord: DASHA_LORDS[dashaLordIdx], start: yr, end: curDate.getFullYear(), startMs: firstStartMs, endMs: firstEndMs });
+
+                var allMds = [{ idx: dashaLordIdx, startMs: firstStartMs, endMs: firstEndMs }];
+                var iterMs = firstEndMs;
                 for (var step = 1; step <= 8; step++) {
                     var nextIdx = (dashaLordIdx + step) % 9;
-                    var sYear = iterDate.getFullYear();
-                    var durMs = DASHA_YEARS[nextIdx] * 365.25 * 86400000;
-                    iterDate = new Date(iterDate.getTime() + durMs);
-                    var eYear = iterDate.getFullYear();
+                    var durMs = DASHA_YEARS[nextIdx] * YEAR_MS;
+                    var sMs = iterMs;
+                    var eMs = iterMs + durMs;
+                    iterMs = eMs;
                     dashaTimeline.push({
                         lord: DASHA_LORDS[nextIdx],
-                        start: sYear,
-                        end: eYear
+                        start: new Date(sMs).getFullYear(),
+                        end: new Date(eMs).getFullYear(),
+                        startMs: sMs,
+                        endMs: eMs
                     });
-                    if (nowYear >= sYear && nowYear <= eYear) {
-                        activeDasha.md = DASHA_LORDS[nextIdx];
-                        activeDasha.end_year = String(eYear);
+                    allMds.push({ idx: nextIdx, startMs: sMs, endMs: eMs });
+                }
+
+                // Exact 5-level Vimshottari (MD -> AD -> PD -> SD -> PR) for current timestamp
+                for (var mi = 0; mi < allMds.length; mi++) {
+                    var mdObj = allMds[mi];
+                    if (nowMs >= mdObj.startMs && nowMs <= mdObj.endMs) {
+                        activeDasha.md = DASHA_LORDS[mdObj.idx];
+                        activeDasha.end_year = String(new Date(mdObj.endMs).getFullYear());
+                        var adStart = mdObj.startMs;
+                        for (var ai = 0; ai < 9; ai++) {
+                            var adIdx = (mdObj.idx + ai) % 9;
+                            var adDur = (mdObj.endMs - mdObj.startMs) * (DASHA_YEARS[adIdx] / 120.0);
+                            var adEnd = adStart + adDur;
+                            if (nowMs >= adStart && nowMs <= adEnd) {
+                                activeDasha.ad = DASHA_LORDS[adIdx];
+                                var pdStart = adStart;
+                                for (var pi = 0; pi < 9; pi++) {
+                                    var pdIdx = (adIdx + pi) % 9;
+                                    var pdDur = adDur * (DASHA_YEARS[pdIdx] / 120.0);
+                                    var pdEnd = pdStart + pdDur;
+                                    if (nowMs >= pdStart && nowMs <= pdEnd) {
+                                        activeDasha.pd = DASHA_LORDS[pdIdx];
+                                        var sdStart = pdStart;
+                                        for (var si = 0; si < 9; si++) {
+                                            var sdIdx = (pdIdx + si) % 9;
+                                            var sdDur = pdDur * (DASHA_YEARS[sdIdx] / 120.0);
+                                            var sdEnd = sdStart + sdDur;
+                                            if (nowMs >= sdStart && nowMs <= sdEnd) {
+                                                activeDasha.sd = DASHA_LORDS[sdIdx];
+                                                var prStart = sdStart;
+                                                for (var ri = 0; ri < 9; ri++) {
+                                                    var prIdx = (sdIdx + ri) % 9;
+                                                    var prDur = sdDur * (DASHA_YEARS[prIdx] / 120.0);
+                                                    var prEnd = prStart + prDur;
+                                                    if (nowMs >= prStart && nowMs <= prEnd) {
+                                                        activeDasha.pr = DASHA_LORDS[prIdx];
+                                                        break;
+                                                    }
+                                                    prStart = prEnd;
+                                                }
+                                                break;
+                                            }
+                                            sdStart = sdEnd;
+                                        }
+                                        break;
+                                    }
+                                    pdStart = pdEnd;
+                                }
+                                break;
+                            }
+                            adStart = adEnd;
+                        }
+                        break;
                     }
                 }
 
