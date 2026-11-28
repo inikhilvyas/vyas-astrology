@@ -832,7 +832,6 @@
                 </table>
             </div>
         </div>
-        <div class="kp-card" id="kpStellarApexPageBox" style="margin-top:18px; padding:18px;"></div>
     </main>
 
     <!-- MOBILE BOTTOM APP NAV -->
@@ -1093,16 +1092,39 @@
                     var pSsl = (pl.ssl || pl.subSubLord || kL.ssl);
 
                     // True Placidus House vs Rashi House
+                    var SIGN_HI_LIST = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुम्भ', 'मीन'];
+                    function parseSignDegLocal(sStr, dStr) {
+                        var si = -1;
+                        for (var k = 0; k < SIGN_HI_LIST.length; k++) {
+                            if (sStr && sStr.indexOf(SIGN_HI_LIST[k]) !== -1) { si = k; break; }
+                        }
+                        var m = String(dStr || '').match(/(\d+)[°\s]+(\d+)?/);
+                        var dg = m ? Number(m[1]) : 0;
+                        var mn = (m && m[2]) ? Number(m[2]) : 0;
+                        if (si >= 0 && dg < 30) return si * 30 + dg + mn / 60;
+                        return null;
+                    }
+                    if (pLon === null) pLon = parseSignDegLocal(pSign, pDeg);
                     var rashiHouse = pl.house || pl.h || '';
+                    if (!rashiHouse && pLon !== null) {
+                        var ascSignStr = (chart.profile && chart.profile.asc_sign) ? chart.profile.asc_sign : '';
+                        var ascSi = -1;
+                        for (var ai = 0; ai < SIGN_HI_LIST.length; ai++) {
+                            if (ascSignStr.indexOf(SIGN_HI_LIST[ai]) !== -1) { ascSi = ai; break; }
+                        }
+                        if (ascSi >= 0) rashiHouse = String(((Math.floor(pLon / 30) - ascSi + 12) % 12) + 1);
+                    }
                     var placidusHouse = rashiHouse;
                     if (pLon !== null && cusps) {
                         for (var ch = 1; ch <= 12; ch++) {
                             var chNext = (ch % 12) + 1;
                             var c1Obj = getCusp(ch);
                             var c2Obj = getCusp(chNext);
-                            if (typeof c1Obj.longitude === 'number' && typeof c2Obj.longitude === 'number') {
-                                var span = (c2Obj.longitude - c1Obj.longitude + 360.0) % 360.0;
-                                var diff = (pLon - c1Obj.longitude + 360.0) % 360.0;
+                            var c1Lon = (typeof c1Obj.longitude === 'number') ? c1Obj.longitude : parseSignDegLocal(c1Obj.sign, c1Obj.deg);
+                            var c2Lon = (typeof c2Obj.longitude === 'number') ? c2Obj.longitude : parseSignDegLocal(c2Obj.sign, c2Obj.deg);
+                            if (c1Lon !== null && c2Lon !== null) {
+                                var span = (c2Lon - c1Lon + 360.0) % 360.0;
+                                var diff = (pLon - c1Lon + 360.0) % 360.0;
                                 if (diff >= 0 && diff < span) {
                                     placidusHouse = String(ch);
                                     break;
@@ -1111,7 +1133,7 @@
                         }
                     }
 
-                    var houseDisplay = 'भाव ' + placidusHouse;
+                    var houseDisplay = placidusHouse ? ('भाव ' + placidusHouse) : 'भाव 1';
                     if (rashiHouse && String(rashiHouse) !== String(placidusHouse)) {
                         houseDisplay += ' <span style="font-size:0.75rem; color:#f59e0b; font-weight:700;">(चलित: राशि ' + rashiHouse + ' से)</span>';
                     }
