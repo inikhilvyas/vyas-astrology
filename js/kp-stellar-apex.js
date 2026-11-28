@@ -1,14 +1,14 @@
 /**
- * VYAS ASTRA — KP Stellar Apex Suite v3 (Deterministic Multi-School Engine)
+ * VYAS ASTRA — KP Stellar Apex Suite v7 Ultimate (Deterministic Multi-School Engine)
  * Covers:
  * 1. Classical KSK (4-Level House Significators L1..L4 + CSL)
- * 2. Four-Step Theory (Sunil Gondhalekar — Untenanted/Self-Star PS)
+ * 2. Four-Step Theory (Sunil Gondhalekar — Untenanted/Self-Star PS + Rahu/Ketu Node Agents)
  * 3. S.P. Khullar (Cuspal Interlinks / CSSL + 12th-from-Cusp Negation)
  * 4. Nakshatra Nadi (Dinesh Mathur — 3-Tier Script & Cusp Degree Hit <= 3°)
  * 5. K. Baskaran Methodology (Star-Lord PS Filtering)
  * 6. A. Devaraj Methodology (CSL ∩ CSSL Micro-Linkage)
- * + 5-Level SubLord Analyzer (RL -> NL -> SL -> SSL -> SSSL)
- * + House Rotation (Bhava Chalit), Pars Fortuna & Live Ruling Planets (RP)
+ * + v7 Ultimate: Western/KP Aspects, Intercepted Signs Audit, Ruling Planets + Node/Retro Pruning,
+ *   Birth Time Rectification (BTR), Live Transit Triggers, Timing Windows & KP-Audited Remedies.
  */
 (function (global) {
     'use strict';
@@ -51,6 +51,18 @@
     var PLANET_HI = {
         Sun: 'सूर्य', Moon: 'चन्द्र', Mars: 'मंगल', Mercury: 'बुध',
         Jupiter: 'गुरु', Venus: 'शुक्र', Saturn: 'शनि', Rahu: 'राहु', Ketu: 'केतु'
+    };
+
+    var REMEDY_CATALOG = {
+        Sun: { mantra: 'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः', daan: 'तांबा, गेहूँ व गुड़ दान; सूर्य को जल अर्घ्य', gem: 'माणिक्य (Ruby)' },
+        Moon: { mantra: 'ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः', daan: 'चावल, दूध व श्वेत वस्त्र दान; शिव अभिषेक', gem: 'मोती (Pearl)' },
+        Mars: { mantra: 'ॐ क्रां क्रीं क्रौं सः भौमाय नमः', daan: 'मसूर की दाल, गुड़ दान; हनुमान चालीसा', gem: 'मूंगा (Red Coral)' },
+        Mercury: { mantra: 'ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः', daan: 'हरी मूंग, पालक/गौ सेवा; विष्णु सहस्रनाम', gem: 'पन्ना (Emerald)' },
+        Jupiter: { mantra: 'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः', daan: 'चने की दाल, हल्दी, पीले फल दान; गुरु सेवा', gem: 'पुखराज (Yellow Sapphire)' },
+        Venus: { mantra: 'ॐ द्रां द्रीं द्रौं सः शुक्राय नमः', daan: 'दही, घी, श्वेत मिष्ठान दान; श्रीसूक्त पाठ', gem: 'हीरा / ओपल (Diamond/Opal)' },
+        Saturn: { mantra: 'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः', daan: 'तिल, सरसों तेल व श्रमजीवियों की सेवा', gem: 'नीलम (Blue Sapphire)' },
+        Rahu: { mantra: 'ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः', daan: 'काला कंबल, सप्तधान्य दान; भैरव/दुर्गा उपासना', gem: 'गोमेद (Hessonite)' },
+        Ketu: { mantra: 'ॐ स्रां स्रीं स्रौं सः केतवे नमः', daan: 'तिल, कंबल दान; गणेश अथर्वशीर्ष पाठ', gem: 'लहसुनिया (Cat\'s Eye)' }
     };
 
     var KP_DOMAINS = {
@@ -272,11 +284,158 @@
         return { planets: planets, cusps: cusps, cuspLons: cuspLons };
     }
 
+    function detectAspects(planets) {
+        var defs = [
+            { name: 'युति (0°)', angle: 0, orb: 6.0 },
+            { name: 'सेक्सटाइल (60°)', angle: 60, orb: 4.0 },
+            { name: 'स्क्वेयर (90°)', angle: 90, orb: 5.0 },
+            { name: 'त्रिकोण (120°)', angle: 120, orb: 5.0 },
+            { name: 'प्रतियुति (180°)', angle: 180, orb: 6.0 }
+        ];
+        var keys = Object.keys(planets);
+        var out = [];
+        for (var i = 0; i < keys.length; i++) {
+            for (var j = i + 1; j < keys.length; j++) {
+                var p1 = keys[i], p2 = keys[j];
+                if ((p1 === 'Rahu' && p2 === 'Ketu') || (p1 === 'Ketu' && p2 === 'Rahu')) continue;
+                var diff = angularDiff(planets[p1].lon, planets[p2].lon);
+                for (var d = 0; d < defs.length; d++) {
+                    var orb = Math.abs(diff - defs[d].angle);
+                    if (orb <= defs[d].orb) {
+                        out.push({ p1: hiPlanet(p1), p2: hiPlanet(p2), aspect: defs[d].name, orb: orb.toFixed(2) });
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    function auditInterceptedSigns(cuspLons) {
+        var counts = {};
+        SIGN_NAMES_HI.forEach(function (s) { counts[s] = 0; });
+        (cuspLons || []).forEach(function (lon) {
+            var s = SIGN_NAMES_HI[Math.floor(((lon % 360) + 360) % 360 / 30)];
+            if (s) counts[s]++;
+        });
+        return {
+            intercepted: SIGN_NAMES_HI.filter(function (s) { return counts[s] === 0; }),
+            duplicated: SIGN_NAMES_HI.filter(function (s) { return counts[s] >= 2; })
+        };
+    }
+
+    function computeLiveRulingPlanets() {
+        var now = new Date();
+        var jd = now.getTime() / 86400000 + 2440587.5;
+        var t = (jd - 2451545.0) / 36525.0;
+        var ayan = 23.85 + 0.01396 * (now.getFullYear() - 2000 + now.getMonth() / 12);
+        var moonTrop = (218.3165 + 481267.8813 * t) % 360;
+        var moonSid = ((moonTrop - ayan) % 360 + 360) % 360;
+        var m5 = analyzeLongitude(moonSid);
+
+        // Live Lagna approximation (Pali 25.77°N, 73.32°E)
+        var d = jd - 2451545.0;
+        var gmst = (280.46061837 + 360.98564736629 * d) % 360;
+        var ramc = ((gmst + 73.3234) % 360) * Math.PI / 180;
+        var eps = (23.439291 - 0.0130042 * t) * Math.PI / 180;
+        var phi = 25.7711 * Math.PI / 180;
+        var ascTrop = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps))) * 180 / Math.PI;
+        var ascSid = ((ascTrop - ayan) % 360 + 360) % 360;
+        var a5 = analyzeLongitude(ascSid);
+
+        var dayLords = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+        var dl = dayLords[now.getDay()];
+        var raw = [a5.star_lord, a5.sign_lord, m5.star_lord, m5.sign_lord, dl];
+        var unique = [];
+        raw.forEach(function (p) { if (unique.indexOf(p) === -1) unique.push(p); });
+
+        return {
+            dayLord: hiPlanet(dl),
+            ascStarLord: hiPlanet(a5.star_lord),
+            ascSignLord: hiPlanet(a5.sign_lord),
+            moonSignLord: hiPlanet(m5.sign_lord),
+            moonStarLord: hiPlanet(m5.star_lord),
+            moonSubLord: hiPlanet(m5.sub_lord),
+            moonDms: m5.dms_total + ' (' + m5.sign_hi + ')',
+            rpSetEn: unique,
+            rpListHi: unique.map(hiPlanet)
+        };
+    }
+
+    function generateKPAuditedRemedies(ev, chart) {
+        var ascLon = ev.cuspLons[0] || 0;
+        var ascSignIdx = Math.floor(ascLon / 30);
+        // Badhaka house: 11 for Movable (0,3,6,9), 9 for Fixed (1,4,7,10), 7 for Dual (2,5,8,11)
+        var mod3 = ascSignIdx % 3;
+        var badhakaHouse = (mod3 === 0) ? 11 : ((mod3 === 1) ? 9 : 7);
+
+        var focus = [ev.csl];
+        if (chart && chart.active_dasha) {
+            [chart.active_dasha.md, chart.active_dasha.ad, chart.active_dasha.pd].forEach(function (d) {
+                var np = normPlanet(d);
+                if (np && focus.indexOf(np) === -1) focus.push(np);
+            });
+        }
+        var out = [];
+        focus.forEach(function (pn) {
+            var p = ev.planets[pn];
+            if (!p) return;
+            var conn = p.allHouses || [];
+            var sup = ev.domain.supportive.filter(function (h) { return conn.indexOf(h) !== -1; });
+            var neg = ev.domain.negating.filter(function (h) { return conn.indexOf(h) !== -1; });
+            var hasDusthana = conn.some(function (h) { return h === 6 || h === 8 || h === 12 || h === badhakaHouse; });
+            var cat = REMEDY_CATALOG[pn] || REMEDY_CATALOG.Jupiter;
+            var safe = (sup.length > neg.length && !hasDusthana && !p.isRetro);
+            out.push({
+                planetHi: hiPlanet(pn),
+                role: (pn === ev.csl) ? 'प्रमुख CSL' : 'सक्रिय दशा स्वामी',
+                houses: conn.join(', '),
+                strategy: safe ? 'ऊर्जा वर्धन (सात्विक मंत्र + कर्म)' : 'शमन व दान (रत्न वर्जित)',
+                gemSafe: safe ? ('अनुमति (सावधानी सहित): ' + cat.gem) : ('पूर्णतः वर्जित (6/8/12/बाधक/वक्री संपर्क): ' + cat.gem),
+                mantra: cat.mantra,
+                daan: cat.daan,
+                color: safe ? '#10b981' : '#f59e0b'
+            });
+        });
+        return { badhakaHouse: badhakaHouse, remedies: out };
+    }
+
+    function rectifyBirthTimeBTR(chart, windowMinutes) {
+        var rp = computeLiveRulingPlanets();
+        var rpSet = rp.rpSetEn;
+        var ascLon = (chart && chart.kp && chart.kp.cusps && chart.kp.cusps[0])
+            ? (chart.kp.cusps[0].longitude || parseSignDegToLon(chart.kp.cusps[0].sign, chart.kp.cusps[0].deg))
+            : 23.0;
+        var win = Number(windowMinutes || 10);
+        var candidates = [];
+        // Approximate 1 deg Lagna shift per ~4 minutes (0.25 deg/min -> 0.125 deg per 30 sec)
+        for (var off = -win * 60; off <= win * 60; off += 30) {
+            var deltaDeg = (off / 240.0);
+            var candLon = (ascLon + deltaDeg + 360) % 360;
+            var aInfo = analyzeLongitude(candLon);
+            var score = 0;
+            if (rpSet.indexOf(aInfo.sign_lord) !== -1) score += 2;
+            if (rpSet.indexOf(aInfo.star_lord) !== -1) score += 3;
+            if (rpSet.indexOf(aInfo.sub_lord) !== -1) score += 4;
+            if (rpSet.indexOf(aInfo.sub_sub_lord) !== -1) score += 3;
+            if (score >= 8) {
+                var mins = Math.round(off / 60);
+                candidates.push({
+                    offsetStr: (off >= 0 ? '+' : '') + off + 's (' + (mins >= 0 ? '+' : '') + mins + 'm)',
+                    absOff: Math.abs(off),
+                    asc: aInfo.sign_hi + ' ' + aInfo.deg_in_sign,
+                    chain: aInfo.chain_hi,
+                    score: score
+                });
+            }
+        }
+        candidates.sort(function (a, b) { return (b.score - a.score) || (a.absOff - b.absOff); });
+        return { rp: rp, candidates: candidates.slice(0, 6) };
+    }
+
     function evaluateDomain(chart, domainKey, ayanMode) {
         var dom = KP_DOMAINS[domainKey] || KP_DOMAINS.job;
         var delta = (ayanMode === 'kp_old') ? (5.5 / 60) : ((ayanMode === 'kp_straight') ? (-2.0 / 60) : 0);
         var built = buildPlanetSignificators(chart, delta);
-        var cusps = built.cusps;
         var planets = built.planets;
 
         var cIdx = dom.cusp - 1;
@@ -318,14 +477,12 @@
             verdictHi = 'कस्पल अस्वीकृति / प्रबल अवरोध (DENIED)'; color = '#ef4444';
         }
 
-        // Direct cusp degree hits (Nakshatra Nadi Hit Theory <= 3 deg)
         var cuspHits = [];
         Object.keys(planets).forEach(function (pn) {
             var diff = angularDiff(planets[pn].lon, cLon);
             if (diff <= 3.0) cuspHits.push(hiPlanet(pn) + ' (' + diff.toFixed(2) + '°)');
         });
 
-        // K. Baskaran & A. Devaraj checks
         var baskaranStar = planets[cslObj.nl] || { occ: [], owned: [], isPS: false };
         var devarajMicroSup = dom.supportive.filter(function (h) { return houses.indexOf(h) !== -1 && csslHouses.indexOf(h) !== -1; });
         var devarajMicroNeg = dom.negating.filter(function (h) { return houses.indexOf(h) !== -1 || csslHouses.indexOf(h) !== -1; });
@@ -352,25 +509,9 @@
             verdictHi: verdictHi,
             color: color,
             planets: planets,
-            cuspLons: built.cuspLons
-        };
-    }
-
-    function computeLiveRulingPlanets() {
-        var now = new Date();
-        var jd = now.getTime() / 86400000 + 2440587.5;
-        var t = (jd - 2451545.0) / 36525.0;
-        var ayan = 23.85 + 0.01396 * (now.getFullYear() - 2000 + now.getMonth() / 12);
-        var moonTrop = (218.3165 + 481267.8813 * t) % 360;
-        var moonSid = ((moonTrop - ayan) % 360 + 360) % 360;
-        var m5 = analyzeLongitude(moonSid);
-        var dayLords = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
-        return {
-            dayLord: hiPlanet(dayLords[now.getDay()]),
-            moonSignLord: hiPlanet(m5.sign_lord),
-            moonStarLord: hiPlanet(m5.star_lord),
-            moonSubLord: hiPlanet(m5.sub_lord),
-            moonDms: m5.dms_total + ' (' + m5.sign_hi + ')'
+            cuspLons: built.cuspLons,
+            aspects: detectAspects(planets),
+            intercepted: auditInterceptedSigns(built.cuspLons)
         };
     }
 
@@ -392,7 +533,7 @@
     }
 
     function switchSuiteTab(cid, tab) {
-        ['schools', 'five', 'rot'].forEach(function (t) {
+        ['schools', 'five', 'rot', 'btr', 'adv'].forEach(function (t) {
             var p = document.getElementById(cid + '_tab_' + t);
             var b = document.getElementById(cid + '_btn_' + t);
             if (p) p.style.display = (t === tab) ? 'block' : 'none';
@@ -401,149 +542,6 @@
                 b.style.color = (t === tab) ? '#090d16' : 'var(--text-primary)';
             }
         });
-    }
-
-    function renderPanel(chart, containerId) {
-        var target = document.getElementById(containerId);
-        if (!target) return;
-
-        var domSelectId = containerId + '_domain';
-        var ayaSelectId = containerId + '_aya';
-        var rotSelectId = containerId + '_rot';
-        var selectedDomain = (document.getElementById(domSelectId) && document.getElementById(domSelectId).value) || 'job';
-        var selectedAya = (document.getElementById(ayaSelectId) && document.getElementById(ayaSelectId).value) || 'kp_new';
-        var selectedRot = parseInt((document.getElementById(rotSelectId) && document.getElementById(rotSelectId).value) || '1', 10);
-        var rp = computeLiveRulingPlanets();
-
-        var domainOptions = Object.keys(KP_DOMAINS).map(function (k) {
-            return '<option value="' + k + '"' + (k === selectedDomain ? ' selected' : '') + '>' + KP_DOMAINS[k].label + '</option>';
-        }).join('');
-
-        var rotOptions = '';
-        for (var rh = 1; rh <= 12; rh++) {
-            rotOptions += '<option value="' + rh + '"' + (rh === selectedRot ? ' selected' : '') + '>भाव ' + rh + ' को लग्न बनाएं</option>';
-        }
-
-        var schoolsHtml = '';
-        var rotHtml = '';
-        if (!chart || !chart.kp) {
-            schoolsHtml = '<div style="padding:14px; border-radius:10px; background:rgba(212,175,55,0.08); border:1px dashed var(--border-gold); color:var(--text-secondary); font-size:0.88rem;">' +
-                '✦ सटीक 6-School KP Matrix (KSK • 4-Step • Khullar • Nadi • Baskaran • Devaraj) एवं House Rotation के लिए कृपया कुण्डली लोड या निर्मित करें।' +
-                '</div>';
-            rotHtml = schoolsHtml;
-        } else {
-            var ev = evaluateDomain(chart, selectedDomain, selectedAya);
-            var pt = chart.planet_table || [];
-            var asc = parseSignDegToLon(chart.profile ? chart.profile.asc_sign : 'मेष', chart.profile ? chart.profile.asc_dms : '0°00');
-            var sunLon = 0, moonLon = 0;
-            for (var i = 0; i < pt.length; i++) {
-                var nm = normPlanet(pt[i].name || pt[i].p);
-                if (nm === 'Sun') sunLon = pt[i].longitude || parseSignDegToLon(pt[i].sign, pt[i].degree || pt[i].d);
-                if (nm === 'Moon') moonLon = pt[i].longitude || parseSignDegToLon(pt[i].sign, pt[i].degree || pt[i].d);
-            }
-            var fortuna = analyzeLongitude((asc + moonLon - sunLon + 360) % 360);
-
-            var psRows = Object.keys(ev.planets).map(function (pk) {
-                var p = ev.planets[pk];
-                return '<tr>' +
-                    '<td><b>' + p.hi + '</b> ' + (p.isPS ? '<span style="font-size:0.7rem; background:rgba(16,185,129,0.16); color:#10b981; padding:1px 6px; border-radius:999px; font-weight:800;">PS</span>' : '') + '</td>' +
-                    '<td>' + (p.step1.join(',') || '-') + '</td>' +
-                    '<td>' + (p.step2.join(',') || '-') + '</td>' +
-                    '<td>' + (p.step3.join(',') || '-') + '</td>' +
-                    '<td>' + (p.step4.join(',') || '-') + '</td>' +
-                    '<td style="font-size:0.76rem; font-family:var(--font-mono);">' + p.chain5.chain_hi + '</td>' +
-                    '</tr>';
-            }).join('');
-
-            schoolsHtml =
-                '<div style="padding:12px 14px; border-radius:12px; background:var(--bg-card-alt); border:1.5px solid ' + ev.color + '; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-                '  <div>' +
-                '    <div style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">BLUF KP 6-School Verdict (' + ev.domain.cusp + 'वां कस्प: ' + ev.cslHi + ' SL / ' + ev.csslHi + ' SSL)</div>' +
-                '    <div style="font-size:1.06rem; font-weight:900; color:' + ev.color + '; margin-top:2px;">' + ev.verdictHi + '</div>' +
-                '  </div>' +
-                '  <div style="font-size:0.84rem; text-align:right;">' +
-                '    Promise Score: <b style="color:#10b981;">' + ev.supScore + '</b> • Obstruction: <b style="color:#ef4444;">' + ev.negScore + '</b><br>' +
-                '    <span style="font-size:0.78rem; color:var(--text-muted);">RP: दिन-' + rp.dayLord + ' • चन्द्र-' + rp.moonSignLord + '/' + rp.moonStarLord + '/' + rp.moonSubLord + '</span>' +
-                '  </div>' +
-                '</div>' +
-                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">1. KP Default (KSK)</b><br>CSL: <b>' + ev.cslHi + '</b> (NL: ' + hiPlanet(ev.cslData.nl) + ')<br>समर्थक: <b>' + (ev.supHits.join(',') || '-') + '</b> • बाधक: <b>' + (ev.negHits.join(',') || '-') + '</b>' +
-                '  </div>' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">2. Four-Step Theory</b><br>PS Status: <b>' + (ev.cslData.isPS ? 'YES (Untenanted/Self)' : 'Tenanted') + '</b><br>PS भाव: <b>' + (ev.cslData.psHouses.join(',') || '-') + '</b>' +
-                '  </div>' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">3. S.P. Khullar (CIL)</b><br>CSSL: <b>' + ev.csslHi + '</b> (' + (ev.twelfthNegated ? '<span style="color:#ef4444;">12वां व्यय!</span>' : '<span style="color:#10b981;">12वां मुक्त</span>') + ')<br>शुभ सापेक्ष: <b>' + (ev.khullarSup.slice(0, 3).join(', ') || '-') + '</b>' +
-                '  </div>' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">4. Nakshatra Nadi (Hit)</b><br>कस्प Hit (≤3°): <b>' + (ev.cuspHits.join(', ') || 'कोई नहीं') + '</b><br>Fortuna: <b>' + fortuna.sign_hi + ' ' + fortuna.deg_in_sign + ' (' + hiPlanet(fortuna.sub_lord) + ' SL)</b>' +
-                '  </div>' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">5. K. Baskaran Check</b><br>CSL Star Lord: <b>' + ev.baskaran.starHi + '</b> (' + (ev.baskaran.isPS ? 'PS' : 'Tenanted') + ')<br>मूल भाव: <b>' + (ev.baskaran.baseHouses.join(',') || '-') + '</b>' +
-                '  </div>' +
-                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;">' +
-                '    <b style="color:var(--primary);">6. A. Devaraj Check</b><br>Chain: <b>' + ev.cslHi + ' → ' + ev.csslHi + '</b><br>Micro शुभ: <b>' + (ev.devaraj.microSup.join(',') || '-') + '</b> • अवरोध: <b>' + (ev.devaraj.microNeg.join(',') || '-') + '</b>' +
-                '  </div>' +
-                '</div>' +
-                '<div style="overflow-x:auto;">' +
-                '  <table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;">' +
-                '    <thead><tr><th>ग्रह (PS)</th><th>Step 1 (स्वयं)</th><th>Step 2 (नक्षत्र)</th><th>Step 3 (Sub)</th><th>Step 4 (Sub-Star)</th><th>5-Level Chain (RL→SSSL)</th></tr></thead>' +
-                '    <tbody>' + psRows + '</tbody>' +
-                '  </table>' +
-                '</div>';
-
-            // House Rotation Table
-            var rotRows = '';
-            for (var rIdx = 0; rIdx < 12; rIdx++) {
-                var origH = ((selectedRot - 1 + rIdx) % 12) + 1;
-                var c5r = analyzeLongitude(ev.cuspLons[origH - 1] || 0);
-                rotRows += '<tr><td><b>रोटेटेड ' + (rIdx + 1) + '</b> (मूल ' + origH + ')</td><td>' + c5r.sign_hi + ' ' + c5r.deg_in_sign + '</td><td style="font-family:var(--font-mono); font-size:0.78rem;">' + c5r.chain_hi + '</td></tr>';
-            }
-            rotHtml = '<div style="margin-bottom:10px;"><label style="font-size:0.82rem; color:var(--text-muted);">किस भाव से कुण्डली घुमाएं (House Rotation):</label> ' +
-                '<select id="' + rotSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-gold); background:var(--bg-card); color:var(--text-primary); font-weight:700;">' + rotOptions + '</select></div>' +
-                '<div style="overflow-x:auto;"><table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;"><thead><tr><th>रोटेटेड भाव</th><th>राशि व अंश</th><th>5-Level Chain</th></tr></thead><tbody>' + rotRows + '</tbody></table></div>';
-        }
-
-        var signOpts = SIGN_NAMES_HI.map(function (s, idx) { return '<option value="' + idx + '">' + (idx + 1) + '. ' + s + '</option>'; }).join('');
-        var fiveHtml =
-            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin-bottom:10px;">' +
-            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">राशि</label><select id="' + containerId + '_s" style="width:100%; padding:7px; border-radius:8px;">' + signOpts + '</select></div>' +
-            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">अंश (Deg)</label><input id="' + containerId + '_d" type="number" value="14" min="0" max="29" style="width:100%; padding:7px; border-radius:8px;"></div>' +
-            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">कला (Min)</label><input id="' + containerId + '_m" type="number" value="23" min="0" max="59" style="width:100%; padding:7px; border-radius:8px;"></div>' +
-            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">विकला (Sec)</label><input id="' + containerId + '_sec" type="number" value="0" min="0" max="59" style="width:100%; padding:7px; border-radius:8px;"></div>' +
-            '</div>' +
-            '<button type="button" onclick="VyasKPApex.calcManual5Level(\'' + containerId + '\')" class="gold-btn btn-action" style="padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; margin-bottom:10px;">5-Level Chain निकालें</button>' +
-            '<div id="' + containerId + '_5res"></div>';
-
-        target.innerHTML =
-            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
-            '  <div>' +
-            '    <b style="color:var(--primary); font-size:1.02rem;">⚝ KP Stellar Apex Suite v3 (6-School Multi-Engine)</b>' +
-            '    <div style="font-size:0.78rem; color:var(--text-muted);">KSK • 4-Step • Khullar CIL • Nakshatra Nadi • Baskaran • Devaraj</div>' +
-            '  </div>' +
-            '  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
-            '    <select id="' + domSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-gold); background:var(--bg-card); color:var(--text-primary); font-size:0.82rem; font-weight:700;">' + domainOptions + '</select>' +
-            '    <select id="' + ayaSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-primary); font-size:0.82rem; font-weight:700;">' +
-            '      <option value="kp_new"' + (selectedAya === 'kp_new' ? ' selected' : '') + '>KP New</option>' +
-            '      <option value="kp_old"' + (selectedAya === 'kp_old' ? ' selected' : '') + '>KP Old (+5.5\')</option>' +
-            '      <option value="kp_straight"' + (selectedAya === 'kp_straight' ? ' selected' : '') + '>KP Straight (-2\')</option>' +
-            '    </select>' +
-            '  </div>' +
-            '</div>' +
-            '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">' +
-            '  <button type="button" id="' + containerId + '_btn_schools" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'schools\')" style="padding:6px 12px; border-radius:8px; border:1px solid var(--border-gold); background:var(--gold-gradient); color:#090d16; font-weight:800; font-size:0.82rem; cursor:pointer;">1. 6-School Matrix</button>' +
-            '  <button type="button" id="' + containerId + '_btn_five" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'five\')" style="padding:6px 12px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.82rem; cursor:pointer;">2. SubLord 5-Level</button>' +
-            '  <button type="button" id="' + containerId + '_btn_rot" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'rot\')" style="padding:6px 12px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.82rem; cursor:pointer;">3. House Rotation</button>' +
-            '</div>' +
-            '<div id="' + containerId + '_tab_schools">' + schoolsHtml + '</div>' +
-            '<div id="' + containerId + '_tab_five" style="display:none;">' + fiveHtml + '</div>' +
-            '<div id="' + containerId + '_tab_rot" style="display:none;">' + rotHtml + '</div>';
-
-        window._vyasLastKPChart = chart;
-        if (typeof window.vyasSyncThemeSurfaces === 'function') {
-            setTimeout(window.vyasSyncThemeSurfaces, 40);
-        }
     }
 
     function detectDomainFromQuery(query) {
@@ -595,49 +593,208 @@
                     '</tr>';
             });
         }
-        return '<div class="sub-heading">KP Stellar Apex Suite v3: 6-पद्धतीय जीवन क्षेत्र निर्णय (11 Domains Promise Gate)</div>' +
-            '<p>क्लासिकल KSK, 4-Step Theory (सुनील गोंधलेकर), S.P. Khullar (CIL), नक्षत्र नाड़ी, K. Baskaran व A. Devaraj के संयुक्त गणितीय नियम से 11 प्रमुख जीवन क्षेत्रों का निष्पक्ष निर्णय:</p>' +
+        var remInfo = sampleEv ? generateKPAuditedRemedies(sampleEv, chart) : { remedies: [] };
+        var remRows = remInfo.remedies.map(function (r) {
+            return '<tr><td><b>' + r.planetHi + '</b> (' + r.role + ')</td><td>' + r.houses + '</td><td><b style="color:' + r.color + ';">' + r.strategy + '</b></td><td>' + r.gemSafe + '</td><td>' + r.mantra + ' • ' + r.daan + '</td></tr>';
+        }).join('');
+
+        return '<div class="sub-heading">KP Stellar Apex Suite v7 Ultimate: 6-पद्धतीय जीवन क्षेत्र निर्णय (11 Domains)</div>' +
             '<table><thead><tr><th>जीवन क्षेत्र</th><th>कस्प</th><th>CSL (SL)</th><th>CSSL (SSL)</th><th>समर्थक भाव</th><th>बाधक भाव</th><th>6-School निर्णय</th></tr></thead><tbody>' + domRows + '</tbody></table>' +
-            (psRows ? '<div class="sub-heading">4-Step Theory (Primary Significators) एवं 5-Level KP Chain</div><table><thead><tr><th>ग्रह (PS)</th><th>Step 1</th><th>Step 2</th><th>Step 3</th><th>Step 4</th><th>5-Level Chain (RL→NL→SL→SSL→SSSL)</th></tr></thead><tbody>' + psRows + '</tbody></table>' : '');
+            (psRows ? '<div class="sub-heading">4-Step Theory (Primary Significators) एवं 5-Level KP Chain</div><table><thead><tr><th>ग्रह (PS)</th><th>Step 1</th><th>Step 2</th><th>Step 3</th><th>Step 4</th><th>5-Level Chain</th></tr></thead><tbody>' + psRows + '</tbody></table>' : '') +
+            (remRows ? '<div class="sub-heading">KP-Audited वैदिक उपाय व रत्न सुरक्षा ऑडिट</div><table><thead><tr><th>ग्रह</th><th>भाव</th><th>रणनीति</th><th>रत्न सुरक्षा</th><th>मंत्र व दान</th></tr></thead><tbody>' + remRows + '</tbody></table>' : '');
     }
 
     function buildAIContext(chart, query) {
         var rp = computeLiveRulingPlanets();
         if (!chart || !chart.kp || !chart.kp.cusps) {
             return {
-                summaryText: '[KP LIVE RP] Day Lord: ' + rp.dayLord + ', Moon: ' + rp.moonDms + ' (RL:' + rp.moonSignLord + '/NL:' + rp.moonStarLord + '/SL:' + rp.moonSubLord + ')',
+                summaryText: '[KP LIVE RP] Day: ' + rp.dayLord + ', Asc: ' + rp.ascStarLord + '/' + rp.ascSignLord + ', Moon: ' + rp.moonDms,
                 htmlCard: ''
             };
         }
         var dk = detectDomainFromQuery(query);
         var ev = evaluateDomain(chart, dk, 'kp_new');
+        var rem = generateKPAuditedRemedies(ev, chart);
         var summaryText = [
-            '[KP STELLAR APEX v3 — DETERMINISTIC 6-SCHOOL DATA LOCK]',
+            '[KP STELLAR APEX v7 ULTIMATE — DETERMINISTIC DATA LOCK]',
             '- Query Domain: ' + ev.domain.label + ' (Primary Cusp: ' + ev.domain.cusp + ')',
-            '- BLUF Verdict: ' + ev.verdictHi + ' (Promise Score: ' + ev.supScore + ', Obstruction Score: ' + ev.negScore + ', Retro Delay Flag: ' + ev.retroFlag + ')',
-            '- 1. Classical KP (KSK): CSL=' + ev.cslHi + ' (NL=' + hiPlanet(ev.cslData.nl) + '), Supportive=' + (ev.supHits.join(',') || 'None') + ', Negating=' + (ev.negHits.join(',') || 'None'),
-            '- 2. Four-Step Theory: CSL PS=' + ev.cslData.isPS + ', PS Houses=[' + (ev.cslData.psHouses.join(',') || '-') + ']',
-            '- 3. S.P. Khullar (CIL): CSSL=' + ev.csslHi + ', 12th-from-cusp Negated=' + ev.twelfthNegated + ', Supportive Rel=[' + (ev.khullarSup.join(',') || '-') + ']',
-            '- 4. Nakshatra Nadi (Hit): Cusp Hits<=' + '3deg=[' + (ev.cuspHits.join(',') || 'None') + ']',
-            '- 5. K. Baskaran: Star Lord=' + ev.baskaran.starHi + ' (PS=' + ev.baskaran.isPS + '), Base=[' + (ev.baskaran.baseHouses.join(',') || '-') + ']',
-            '- 6. A. Devaraj: Chain=' + ev.cslHi + '->' + ev.csslHi + ', MicroSup=[' + (ev.devaraj.microSup.join(',') || '-') + '], MicroNeg=[' + (ev.devaraj.microNeg.join(',') || '-') + ']',
-            '- Live Ruling Planets: Day=' + rp.dayLord + ', Moon=' + rp.moonSignLord + '/' + rp.moonStarLord + '/' + rp.moonSubLord
+            '- BLUF Verdict: ' + ev.verdictHi + ' (Promise: ' + ev.supScore + ', Obstruction: ' + ev.negScore + ', Retro: ' + ev.retroFlag + ')',
+            '- 1. Classical KP: CSL=' + ev.cslHi + ' (NL=' + hiPlanet(ev.cslData.nl) + '), Sup=[' + (ev.supHits.join(',') || '-') + '], Neg=[' + (ev.negHits.join(',') || '-') + ']',
+            '- 2. Four-Step: CSL PS=' + ev.cslData.isPS + ', PS Houses=[' + (ev.cslData.psHouses.join(',') || '-') + ']',
+            '- 3. S.P. Khullar CIL: CSSL=' + ev.csslHi + ', 12thNegated=' + ev.twelfthNegated,
+            '- 4. Nakshatra Nadi: CuspHits<=' + '3deg=[' + (ev.cuspHits.join(',') || 'None') + ']',
+            '- 5. K. Baskaran: Star=' + ev.baskaran.starHi + ' (PS=' + ev.baskaran.isPS + ')',
+            '- 6. A. Devaraj: MicroSup=[' + (ev.devaraj.microSup.join(',') || '-') + '], MicroNeg=[' + (ev.devaraj.microNeg.join(',') || '-') + ']',
+            '- Intercepted Signs: [' + (ev.intercepted.intercepted.join(',') || 'None') + '], Badhaka House: ' + rem.badhakaHouse,
+            '- Live Ruling Planets: ' + rp.rpListHi.join(' → ')
         ].join('\n');
 
         var htmlCard = '<div style="margin-top:10px; padding:10px 12px; border-radius:10px; background:rgba(212,175,55,0.08); border-left:3px solid ' + ev.color + '; font-size:0.84rem; line-height:1.55;">' +
-            '<b style="color:var(--primary);">⚝ KP Stellar Apex v3 वेध (' + ev.domain.label + '):</b> ' +
+            '<b style="color:var(--primary);">⚝ KP Stellar Apex v7 वेध (' + ev.domain.label + '):</b> ' +
             '<b style="color:' + ev.color + ';">' + ev.verdictHi + '</b> (Score: ' + ev.supScore + ' vs ' + ev.negScore + ')<br>' +
-            '• <b>KSK / 4-Step:</b> कस्प ' + ev.domain.cusp + ' CSL <b>' + ev.cslHi + '</b> (' + (ev.cslData.isPS ? 'PS' : 'Tenanted') + ') → समर्थक भाव: <b>' + (ev.supHits.join(', ') || '-') + '</b> | बाधक: <b>' + (ev.negHits.join(', ') || '-') + '</b><br>' +
-            '• <b>Khullar (CIL) / Devaraj:</b> CSSL <b>' + ev.csslHi + '</b> (' + (ev.twelfthNegated ? '12वां व्यय अवरोध' : '12वां मुक्त') + ') | <b>तात्कालिक RP:</b> दिन-' + rp.dayLord + ', चन्द्र-' + rp.moonSignLord + '/' + rp.moonStarLord + '/' + rp.moonSubLord +
+            '• <b>KSK / 4-Step:</b> कस्प ' + ev.domain.cusp + ' CSL <b>' + ev.cslHi + '</b> (' + (ev.cslData.isPS ? 'PS' : 'Tenanted') + ') → समर्थक: <b>' + (ev.supHits.join(', ') || '-') + '</b> | बाधक: <b>' + (ev.negHits.join(', ') || '-') + '</b><br>' +
+            '• <b>Khullar CIL / RP:</b> CSSL <b>' + ev.csslHi + '</b> (' + (ev.twelfthNegated ? '12वां व्यय अवरोध' : '12वां मुक्त') + ') | <b>RP:</b> ' + rp.rpListHi.join(' → ') +
             '</div>';
 
         return { summaryText: summaryText, htmlCard: htmlCard };
+    }
+
+    function renderPanel(chart, containerId) {
+        var target = document.getElementById(containerId);
+        if (!target) return;
+
+        var domSelectId = containerId + '_domain';
+        var ayaSelectId = containerId + '_aya';
+        var rotSelectId = containerId + '_rot';
+        var selectedDomain = (document.getElementById(domSelectId) && document.getElementById(domSelectId).value) || 'job';
+        var selectedAya = (document.getElementById(ayaSelectId) && document.getElementById(ayaSelectId).value) || 'kp_new';
+        var selectedRot = parseInt((document.getElementById(rotSelectId) && document.getElementById(rotSelectId).value) || '1', 10);
+        var rp = computeLiveRulingPlanets();
+
+        var domainOptions = Object.keys(KP_DOMAINS).map(function (k) {
+            return '<option value="' + k + '"' + (k === selectedDomain ? ' selected' : '') + '>' + KP_DOMAINS[k].label + '</option>';
+        }).join('');
+
+        var rotOptions = '';
+        for (var rh = 1; rh <= 12; rh++) {
+            rotOptions += '<option value="' + rh + '"' + (rh === selectedRot ? ' selected' : '') + '>भाव ' + rh + ' को लग्न बनाएं</option>';
+        }
+
+        var schoolsHtml = '', rotHtml = '', btrHtml = '', advHtml = '';
+        if (!chart || !chart.kp) {
+            var emptyMsg = '<div style="padding:14px; border-radius:10px; background:rgba(212,175,55,0.08); border:1px dashed var(--border-gold); color:var(--text-secondary); font-size:0.88rem;">' +
+                '✦ सटीक KP Stellar Apex Suite v7 (6-School Matrix, BTR, Aspects, Intercepted Signs व KP-Audited Remedies) के लिए कृपया कुण्डली लोड या निर्मित करें।' +
+                '</div>';
+            schoolsHtml = emptyMsg; rotHtml = emptyMsg; btrHtml = emptyMsg; advHtml = emptyMsg;
+        } else {
+            var ev = evaluateDomain(chart, selectedDomain, selectedAya);
+            var pt = chart.planet_table || [];
+            var asc = parseSignDegToLon(chart.profile ? chart.profile.asc_sign : 'मेष', chart.profile ? chart.profile.asc_dms : '0°00');
+            var sunLon = 0, moonLon = 0;
+            for (var i = 0; i < pt.length; i++) {
+                var nm = normPlanet(pt[i].name || pt[i].p);
+                if (nm === 'Sun') sunLon = pt[i].longitude || parseSignDegToLon(pt[i].sign, pt[i].degree || pt[i].d);
+                if (nm === 'Moon') moonLon = pt[i].longitude || parseSignDegToLon(pt[i].sign, pt[i].degree || pt[i].d);
+            }
+            var fortuna = analyzeLongitude((asc + moonLon - sunLon + 360) % 360);
+
+            var psRows = Object.keys(ev.planets).map(function (pk) {
+                var p = ev.planets[pk];
+                return '<tr>' +
+                    '<td><b>' + p.hi + '</b> ' + (p.isPS ? '<span style="font-size:0.7rem; background:rgba(16,185,129,0.16); color:#10b981; padding:1px 6px; border-radius:999px; font-weight:800;">PS</span>' : '') + '</td>' +
+                    '<td>' + (p.step1.join(',') || '-') + '</td>' +
+                    '<td>' + (p.step2.join(',') || '-') + '</td>' +
+                    '<td>' + (p.step3.join(',') || '-') + '</td>' +
+                    '<td>' + (p.step4.join(',') || '-') + '</td>' +
+                    '<td style="font-size:0.76rem; font-family:var(--font-mono);">' + p.chain5.chain_hi + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            schoolsHtml =
+                '<div style="padding:12px 14px; border-radius:12px; background:var(--bg-card-alt); border:1.5px solid ' + ev.color + '; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+                '  <div>' +
+                '    <div style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">BLUF KP 6-School Verdict (' + ev.domain.cusp + 'वां कस्प: ' + ev.cslHi + ' SL / ' + ev.csslHi + ' SSL)</div>' +
+                '    <div style="font-size:1.06rem; font-weight:900; color:' + ev.color + '; margin-top:2px;">' + ev.verdictHi + '</div>' +
+                '  </div>' +
+                '  <div style="font-size:0.84rem; text-align:right;">' +
+                '    Promise: <b style="color:#10b981;">' + ev.supScore + '</b> • Obstruction: <b style="color:#ef4444;">' + ev.negScore + '</b><br>' +
+                '    <span style="font-size:0.78rem; color:var(--text-muted);">RP: ' + rp.rpListHi.join(' → ') + '</span>' +
+                '  </div>' +
+                '</div>' +
+                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:12px;">' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">1. KP Default (KSK)</b><br>CSL: <b>' + ev.cslHi + '</b> (NL: ' + hiPlanet(ev.cslData.nl) + ')<br>समर्थक: <b>' + (ev.supHits.join(',') || '-') + '</b> • बाधक: <b>' + (ev.negHits.join(',') || '-') + '</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">2. Four-Step Theory</b><br>PS Status: <b>' + (ev.cslData.isPS ? 'YES (Untenanted/Self)' : 'Tenanted') + '</b><br>PS भाव: <b>' + (ev.cslData.psHouses.join(',') || '-') + '</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">3. S.P. Khullar (CIL)</b><br>CSSL: <b>' + ev.csslHi + '</b> (' + (ev.twelfthNegated ? '<span style="color:#ef4444;">12वां व्यय!</span>' : '<span style="color:#10b981;">12वां मुक्त</span>') + ')<br>शुभ सापेक्ष: <b>' + (ev.khullarSup.slice(0, 3).join(', ') || '-') + '</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">4. Nakshatra Nadi (Hit)</b><br>कस्प Hit (≤3°): <b>' + (ev.cuspHits.join(', ') || 'कोई नहीं') + '</b><br>Fortuna: <b>' + fortuna.sign_hi + ' ' + fortuna.deg_in_sign + ' (' + hiPlanet(fortuna.sub_lord) + ' SL)</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">5. K. Baskaran Check</b><br>CSL Star Lord: <b>' + ev.baskaran.starHi + '</b> (' + (ev.baskaran.isPS ? 'PS' : 'Tenanted') + ')<br>मूल भाव: <b>' + (ev.baskaran.baseHouses.join(',') || '-') + '</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">6. A. Devaraj Check</b><br>Chain: <b>' + ev.cslHi + ' → ' + ev.csslHi + '</b><br>Micro शुभ: <b>' + (ev.devaraj.microSup.join(',') || '-') + '</b> • अवरोध: <b>' + (ev.devaraj.microNeg.join(',') || '-') + '</b></div>' +
+                '</div>' +
+                '<div style="overflow-x:auto;"><table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;"><thead><tr><th>ग्रह (PS)</th><th>Step 1</th><th>Step 2</th><th>Step 3</th><th>Step 4</th><th>5-Level Chain (RL→SSSL)</th></tr></thead><tbody>' + psRows + '</tbody></table></div>';
+
+            var rotRows = '';
+            for (var rIdx = 0; rIdx < 12; rIdx++) {
+                var origH = ((selectedRot - 1 + rIdx) % 12) + 1;
+                var c5r = analyzeLongitude(ev.cuspLons[origH - 1] || 0);
+                rotRows += '<tr><td><b>रोटेटेड ' + (rIdx + 1) + '</b> (मूल ' + origH + ')</td><td>' + c5r.sign_hi + ' ' + c5r.deg_in_sign + '</td><td style="font-family:var(--font-mono); font-size:0.78rem;">' + c5r.chain_hi + '</td></tr>';
+            }
+            rotHtml = '<div style="margin-bottom:10px;"><label style="font-size:0.82rem; color:var(--text-muted);">किस भाव से कुण्डली घुमाएं:</label> ' +
+                '<select id="' + rotSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-gold); background:var(--bg-card); color:var(--text-primary); font-weight:700;">' + rotOptions + '</select></div>' +
+                '<div style="overflow-x:auto;"><table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;"><thead><tr><th>रोटेटेड भाव</th><th>राशि व अंश</th><th>5-Level Chain</th></tr></thead><tbody>' + rotRows + '</tbody></table></div>';
+
+            // Tab 4: BTR via Ruling Planets
+            var btr = rectifyBirthTimeBTR(chart, 10);
+            var btrRows = btr.candidates.map(function (c) {
+                return '<tr><td><b>' + c.offsetStr + '</b></td><td>' + c.asc + '</td><td style="font-family:var(--font-mono); font-size:0.78rem;">' + c.chain + '</td><td><b style="color:#10b981;">' + c.score + '/12</b></td></tr>';
+            }).join('');
+            btrHtml = '<div style="margin-bottom:8px; font-size:0.84rem; color:var(--text-secondary);">तात्कालिक Ruling Planets: <b>' + btr.rp.rpListHi.join(' → ') + '</b> (±10 मिनट विंडो)</div>' +
+                '<div style="overflow-x:auto;"><table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;"><thead><tr><th>समय समायोजन</th><th>लग्न अंश</th><th>5-Level Chain</th><th>RP स्कोर</th></tr></thead><tbody>' + (btrRows || '<tr><td colspan="4">कोई उच्च-स्कोर BTR मिलान नहीं।</td></tr>') + '</tbody></table></div>';
+
+            // Tab 5: Transit, KP-Audited Remedies, Aspects & Intercepted Signs
+            var rem = generateKPAuditedRemedies(ev, chart);
+            var remRows = rem.remedies.map(function (r) {
+                return '<tr><td><b>' + r.planetHi + '</b><br><span style="font-size:0.74rem; color:var(--text-muted);">' + r.role + ' (' + r.houses + ')</span></td><td><b style="color:' + r.color + ';">' + r.strategy + '</b><br><span style="font-size:0.75rem;">' + r.gemSafe + '</span></td><td style="font-size:0.78rem;">' + r.mantra + '<br><span style="color:var(--text-muted);">' + r.daan + '</span></td></tr>';
+            }).join('');
+            var aspStr = ev.aspects.slice(0, 8).map(function (a) { return a.p1 + ' ' + a.aspect + ' ' + a.p2 + ' (' + a.orb + '°)'; }).join(' • ') || 'कोई प्रमुख दृष्टि युति नहीं';
+            advHtml =
+                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">लुप्त व द्वि-कस्प राशियाँ (Intercepted Audit)</b><br>लुप्त (Intercepted): <b>' + (ev.intercepted.intercepted.join(', ') || 'कोई नहीं') + '</b><br>द्वि-कस्प (Duplicated): <b>' + (ev.intercepted.duplicated.join(', ') || 'कोई नहीं') + '</b></div>' +
+                '  <div style="padding:10px; border-radius:10px; background:var(--bg-card-alt); border:1px solid var(--border-subtle); font-size:0.82rem;"><b style="color:var(--primary);">KP पाश्चात्य दृष्टियाँ (Exact Aspects)</b><br>' + aspStr + '</div>' +
+                '</div>' +
+                '<div style="font-size:0.84rem; font-weight:800; color:var(--primary); margin-bottom:6px;">🛡️ KP-Audited वैदिक उपाय व रत्न सुरक्षा (बाधक भाव: ' + rem.badhakaHouse + ')</div>' +
+                '<div style="overflow-x:auto;"><table class="astronomy-table m-table kp-table" style="width:100%; font-size:0.82rem;"><thead><tr><th>ग्रह व भाव</th><th>रणनीति व रत्न ऑडिट</th><th>सात्विक मंत्र व दान</th></tr></thead><tbody>' + remRows + '</tbody></table></div>';
+        }
+
+        var signOpts = SIGN_NAMES_HI.map(function (s, idx) { return '<option value="' + idx + '">' + (idx + 1) + '. ' + s + '</option>'; }).join('');
+        var fiveHtml =
+            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin-bottom:10px;">' +
+            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">राशि</label><select id="' + containerId + '_s" style="width:100%; padding:7px; border-radius:8px;">' + signOpts + '</select></div>' +
+            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">अंश (Deg)</label><input id="' + containerId + '_d" type="number" value="14" min="0" max="29" style="width:100%; padding:7px; border-radius:8px;"></div>' +
+            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">कला (Min)</label><input id="' + containerId + '_m" type="number" value="23" min="0" max="59" style="width:100%; padding:7px; border-radius:8px;"></div>' +
+            '  <div><label style="font-size:0.75rem; color:var(--text-muted);">विकला (Sec)</label><input id="' + containerId + '_sec" type="number" value="0" min="0" max="59" style="width:100%; padding:7px; border-radius:8px;"></div>' +
+            '</div>' +
+            '<button type="button" onclick="VyasKPApex.calcManual5Level(\'' + containerId + '\')" class="gold-btn btn-action" style="padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; margin-bottom:10px;">5-Level Chain निकालें</button>' +
+            '<div id="' + containerId + '_5res"></div>';
+
+        target.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+            '  <div>' +
+            '    <b style="color:var(--primary); font-size:1.02rem;">⚝ KP Stellar Apex Suite v7 Ultimate</b>' +
+            '    <div style="font-size:0.78rem; color:var(--text-muted);">6-School Matrix • 5-Level • House Rotation • BTR • Aspects • KP-Audited Remedies</div>' +
+            '  </div>' +
+            '  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
+            '    <select id="' + domSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-gold); background:var(--bg-card); color:var(--text-primary); font-size:0.82rem; font-weight:700;">' + domainOptions + '</select>' +
+            '    <select id="' + ayaSelectId + '" onchange="VyasKPApex.renderPanel(window._vyasLastKPChart, \'' + containerId + '\')" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card); color:var(--text-primary); font-size:0.82rem; font-weight:700;">' +
+            '      <option value="kp_new"' + (selectedAya === 'kp_new' ? ' selected' : '') + '>KP New</option>' +
+            '      <option value="kp_old"' + (selectedAya === 'kp_old' ? ' selected' : '') + '>KP Old (+5.5\')</option>' +
+            '      <option value="kp_straight"' + (selectedAya === 'kp_straight' ? ' selected' : '') + '>KP Straight (-2\')</option>' +
+            '    </select>' +
+            '  </div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">' +
+            '  <button type="button" id="' + containerId + '_btn_schools" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'schools\')" style="padding:6px 11px; border-radius:8px; border:1px solid var(--border-gold); background:var(--gold-gradient); color:#090d16; font-weight:800; font-size:0.8rem; cursor:pointer;">1. 6-School</button>' +
+            '  <button type="button" id="' + containerId + '_btn_five" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'five\')" style="padding:6px 11px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.8rem; cursor:pointer;">2. 5-Level</button>' +
+            '  <button type="button" id="' + containerId + '_btn_rot" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'rot\')" style="padding:6px 11px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.8rem; cursor:pointer;">3. Rotation</button>' +
+            '  <button type="button" id="' + containerId + '_btn_btr" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'btr\')" style="padding:6px 11px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.8rem; cursor:pointer;">4. BTR (RP)</button>' +
+            '  <button type="button" id="' + containerId + '_btn_adv" onclick="VyasKPApex.switchSuiteTab(\'' + containerId + '\', \'adv\')" style="padding:6px 11px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-card-alt); color:var(--text-primary); font-weight:700; font-size:0.8rem; cursor:pointer;">5. Remedies & Aspects</button>' +
+            '</div>' +
+            '<div id="' + containerId + '_tab_schools">' + schoolsHtml + '</div>' +
+            '<div id="' + containerId + '_tab_five" style="display:none;">' + fiveHtml + '</div>' +
+            '<div id="' + containerId + '_tab_rot" style="display:none;">' + rotHtml + '</div>' +
+            '<div id="' + containerId + '_tab_btr" style="display:none;">' + btrHtml + '</div>' +
+            '<div id="' + containerId + '_tab_adv" style="display:none;">' + advHtml + '</div>';
+
+        window._vyasLastKPChart = chart;
+        if (typeof window.vyasSyncThemeSurfaces === 'function') {
+            setTimeout(window.vyasSyncThemeSurfaces, 40);
+        }
     }
 
     global.VyasKPApex = {
         analyzeLongitude: analyzeLongitude,
         evaluateDomain: evaluateDomain,
         computeLiveRulingPlanets: computeLiveRulingPlanets,
+        rectifyBirthTimeBTR: rectifyBirthTimeBTR,
+        generateKPAuditedRemedies: generateKPAuditedRemedies,
         calcManual5Level: calcManual5Level,
         switchSuiteTab: switchSuiteTab,
         buildPdfSectionHtml: buildPdfSectionHtml,
