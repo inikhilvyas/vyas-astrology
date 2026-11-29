@@ -27,7 +27,7 @@
     --text-secondary: #CBD5E1;
     --text-muted: #94A3B8;
 
-    --font-sans: 'Plus Jakarta Sans', 'Poppins', 'Noto Sans Devanagari', -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-serif: 'Cinzel', Georgia, serif;
     --font-mono: 'JetBrains Mono', monospace;
 
@@ -67,19 +67,28 @@ body {
     background: var(--bg-canvas-gradient) !important;
     background-color: var(--bg-canvas) !important;
     color: var(--text-primary);
-    font-family: var(--font-sans);
+    font-family: var(--font-sans) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.35s var(--ease-luxury), color 0.25s ease;
 }
 
+html, body, button, input, select, textarea {
+    font-family: var(--font-sans) !important;
+}
+
 .brand-title,
-.brand-text-box h1 {
-    font-family: var(--font-serif);
+.brand-text-box h1,
+.font-serif {
+    font-family: var(--font-serif) !important;
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: 0.03em;
+}
+
+code, pre, .font-mono {
+    font-family: var(--font-mono) !important;
 }
 
 /* Tabular Numbers for Astronomical Precision */
