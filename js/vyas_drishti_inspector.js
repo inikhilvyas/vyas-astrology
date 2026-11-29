@@ -327,7 +327,16 @@
         if (!bar) {
             bar = document.createElement('div');
             bar.id = barId;
-            container.parentNode.insertBefore(bar, container);
+            bar.style.cssText = 'width:100%; flex:0 0 100%; box-sizing:border-box; margin-top:10px;';
+            if (container.parentNode) {
+                try {
+                    if (global.getComputedStyle && global.getComputedStyle(container.parentNode).display === 'flex') {
+                        container.parentNode.style.flexDirection = 'column';
+                        container.parentNode.style.alignItems = 'stretch';
+                    }
+                } catch (e) {}
+                container.parentNode.insertBefore(bar, container.nextSibling);
+            }
         }
 
         var chart = getActiveChart();

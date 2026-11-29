@@ -16043,24 +16043,64 @@
                     end: curDate.getFullYear()
                 });
 
-                var activeDasha = { md: DASHA_LORDS[dashaLordIdx], ad: "गुरु", pd: "शनि", sd: "बुध", pr: "केतु" };
-                var nowYear = new Date().getFullYear();
+                var activeDasha = { md: DASHA_LORDS[dashaLordIdx], ad: DASHA_LORDS[dashaLordIdx], pd: DASHA_LORDS[dashaLordIdx], sd: DASHA_LORDS[dashaLordIdx], pr: DASHA_LORDS[dashaLordIdx], end_year: String(curDate.getFullYear()) };
+                var YEAR_MS = 365.242199 * 86400000;
+                var nowMs = Date.now();
+                var mdSlots = [];
+                var firstMdTotalMs = firstLordYears * YEAR_MS;
+                var firstMdEndMs = curDate.getTime();
+                var firstMdStartMs = firstMdEndMs - firstMdTotalMs;
+                mdSlots.push({ idx: dashaLordIdx, startMs: birthDate.getTime(), endMs: firstMdEndMs, fullStartMs: firstMdStartMs, totalMs: firstMdTotalMs });
+
                 var iterDate = new Date(curDate.getTime());
                 for (var step = 1; step <= 8; step++) {
                     var nextIdx = (dashaLordIdx + step) % 9;
+                    var sMs = iterDate.getTime();
                     var sYear = iterDate.getFullYear();
-                    var durMs = DASHA_YEARS[nextIdx] * 365.25 * 86400000;
-                    iterDate = new Date(iterDate.getTime() + durMs);
+                    var durMs = DASHA_YEARS[nextIdx] * YEAR_MS;
+                    iterDate = new Date(sMs + durMs);
                     var eYear = iterDate.getFullYear();
                     dashaTimeline.push({
                         lord: DASHA_LORDS[nextIdx],
                         start: sYear,
                         end: eYear
                     });
-                    if (nowYear >= sYear && nowYear <= eYear) {
-                        activeDasha.md = DASHA_LORDS[nextIdx];
-                        activeDasha.end_year = String(eYear);
+                    mdSlots.push({ idx: nextIdx, startMs: sMs, endMs: iterDate.getTime(), fullStartMs: sMs, totalMs: durMs });
+                }
+
+                function findSubLord(parentIdx, pStartMs, pTotalMs, targetMs) {
+                    var cursor = pStartMs;
+                    for (var k = 0; k < 9; k++) {
+                        var subIdx = (parentIdx + k) % 9;
+                        var subMs = pTotalMs * (DASHA_YEARS[subIdx] / 120.0);
+                        if (targetMs < cursor + subMs || k === 8) {
+                            return { idx: subIdx, startMs: cursor, totalMs: subMs };
+                        }
+                        cursor += subMs;
                     }
+                    return { idx: parentIdx, startMs: pStartMs, totalMs: pTotalMs };
+                }
+
+                var activeMdSlot = mdSlots[mdSlots.length - 1];
+                for (var m = 0; m < mdSlots.length; m++) {
+                    if (nowMs >= mdSlots[m].startMs && nowMs < mdSlots[m].endMs) {
+                        activeMdSlot = mdSlots[m];
+                        break;
+                    }
+                }
+                if (activeMdSlot) {
+                    var adSlot = findSubLord(activeMdSlot.idx, activeMdSlot.fullStartMs, activeMdSlot.totalMs, nowMs);
+                    var pdSlot = findSubLord(adSlot.idx, adSlot.startMs, adSlot.totalMs, nowMs);
+                    var sdSlot = findSubLord(pdSlot.idx, pdSlot.startMs, pdSlot.totalMs, nowMs);
+                    var prSlot = findSubLord(sdSlot.idx, sdSlot.startMs, sdSlot.totalMs, nowMs);
+                    activeDasha = {
+                        md: DASHA_LORDS[activeMdSlot.idx],
+                        ad: DASHA_LORDS[adSlot.idx],
+                        pd: DASHA_LORDS[pdSlot.idx],
+                        sd: DASHA_LORDS[sdSlot.idx],
+                        pr: DASHA_LORDS[prSlot.idx],
+                        end_year: String(new Date(activeMdSlot.endMs).getFullYear())
+                    };
                 }
 
                 // 12. KP 249 Sub-Lord Table
@@ -16840,16 +16880,21 @@
                     if (localStorage.getItem('vyas_notif_seen_' + todayKey)) return;
                     var old = document.getElementById('vyasDailyNotifBanner');
                     if (old) old.remove();
+                    var isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('light-mode');
+                    var bgStyle = isLight ? 'background:#ffffff;color:#0f172a;border:1.5px solid #b58a45;box-shadow:0 12px 32px rgba(15,23,42,0.18);' : 'background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border:1.5px solid #d4af37;box-shadow:0 10px 30px rgba(0,0,0,0.45);';
+                    var titleCol = isLight ? '#92400e' : '#f6e05e';
+                    var bodyCol = isLight ? '#1e293b' : '#e2e8f0';
+                    var closeCol = isLight ? '#64748b' : '#94a3b8';
                     var div = document.createElement('div');
                     div.id = 'vyasDailyNotifBanner';
-                    div.style.cssText = 'position:fixed;bottom:18px;right:18px;max-width:390px;z-index:99999;background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border:1.5px solid #d4af37;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,0.45);font-family:inherit;';
+                    div.style.cssText = 'position:fixed;bottom:18px;right:18px;max-width:390px;z-index:99999;border-radius:12px;padding:14px 16px;font-family:inherit;' + bgStyle;
                     div.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-                        '<b style="color:#f6e05e;font-size:13.5px;">🔔 ' + title + '</b>' +
-                        '<button onclick="localStorage.setItem(\'vyas_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasDailyNotifBanner\').remove();" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>' +
+                        '<b style="color:' + titleCol + ' !important;font-size:13.5px;">🔔 ' + title + '</b>' +
+                        '<button onclick="localStorage.setItem(\'vyas_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasDailyNotifBanner\').remove();" style="background:none;border:none;color:' + closeCol + ' !important;font-size:16px;cursor:pointer;">✕</button>' +
                         '</div>' +
-                        '<div style="font-size:12.5px;line-height:1.6;color:#e2e8f0;white-space:pre-line;">' + body + '</div>' +
+                        '<div style="font-size:12.5px;line-height:1.6;color:' + bodyCol + ' !important;white-space:pre-line;">' + body + '</div>' +
                         '<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end;">' +
-                        '<button onclick="if(window.VyasDesktop&&VyasDesktop.switchTab)VyasDesktop.switchTab(\'daily\');localStorage.setItem(\'vyas_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasDailyNotifBanner\').remove();" style="background:#d4af37;color:#0f172a;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;">दैनिक पंचांग व फलित देखें</button>' +
+                        '<button onclick="if(window.VyasDesktop&&VyasDesktop.switchTab)VyasDesktop.switchTab(\'daily\');localStorage.setItem(\'vyas_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasDailyNotifBanner\').remove();" style="background:#d4af37;color:#0f172a !important;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;">दैनिक पंचांग व फलित देखें</button>' +
                         '</div>';
                     document.body.appendChild(div);
                     if ('Notification' in window && Notification.permission === 'granted' && !localStorage.getItem('vyas_browser_notif_' + todayKey)) {
