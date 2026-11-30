@@ -9807,7 +9807,7 @@
                         }
                         return null;
                     } catch (e) { return null; }
-                })() || (typeof SAMPLE_BUNDLE !== 'undefined' ? SAMPLE_BUNDLE : null);
+                })() || null;
 
                 // DIRECT DAIVAGYA ENGINE INTERCEPTOR (Zero Hallucination / Zero Latency Gate)
                 // If query is an astrological inquiry on an active chart, formatReading produces the
@@ -9815,30 +9815,66 @@
                 var isExplicitNatalOrUserQuery = /(मेरी|मेरा|मुझे|मेरे|my|kundli|kundali|कुण्डली|कुंडली|जन्म|पत्रिका|करियर|नौकरी|विवाह|शादी|धन|स्वास्थ्य|रोग|संतान|राजनीति|शासन|पद|दशा|महादशा|अंतर्दशा|योग|भाव|लग्न|अष्टकवर्ग|रश्मि|कालचक्र)/i.test(q);
                 var isPanchangOrAxiom = !isExplicitNatalOrUserQuery && /(एकादशी|ekadashi|द्वादशी|पारण|parana|प्रबोधिनी|देवउठनी|तुलसी विवाह|पंचांग|panchang|tithi|तिथि|मुहूर्त|muhurat|राहुकाल|चौघड़िया)/i.test(q);
 
-                if (!isPanchangOrAxiom && activeChart && window.VyasDaivagyaCore && typeof VyasDaivagyaCore.formatReading === 'function') {
-                    // Ensure activeChart has planet_table; if missing, compute it
-                    if (!activeChart.planet_table && typeof window.computeMathematicalKundli === 'function') {
-                        var pr = activeChart.profile || activeChart;
-                        if (pr && pr.dob) {
-                            activeChart = window.computeMathematicalKundli(pr.name || 'सक्रिय जातक', pr.dob, pr.tob || '12:00', pr.city || 'वाराणसी', pr.gender || 'Male', pr.lat, pr.lon);
+                if (!isPanchangOrAxiom) {
+                    var hist = (window.VyasAIEngine && window.VyasAIEngine.chatHistory) ? window.VyasAIEngine.chatHistory : [];
+                    var isGreeting = /^(hi|hello|hey|namaste|pranam|नमस्ते|प्रणाम|हेलो|हाय|बात करनी|kaise ho|कैसे हो)/i.test(q.trim());
+                    var isFollowUp = /^(kab|kaise|kyon|upay|aur|detail|haan|ji|yes|next|कब|कैसे|क्यों|उपाय|और बताओ|विस्तार|हाँ|जी)/i.test(q.trim());
+
+                    var SVG_CHAT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--accent-gold);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+                    if (!activeChart || !activeChart.profile || !activeChart.profile.dob) {
+                        var noChartMsg = SVG_CHAT + "<b>नमस्ते! मैं व्यास अस्त्र AI ज्योतिष सहायक हूँ।</b><br>" +
+                            "आपकी कुण्डली का सटीक विश्लेषण करने के लिए मुझे आपका जन्म विवरण (जन्म तिथि, समय और स्थान) चाहिए।<br><br>" +
+                            "कृपया ऊपर <b>'+ नई कुण्डली'</b> बटन पर क्लिक करके अपनी जानकारी दर्ज करें, फिर हम आपके करियर, विवाह, धन या दशा के बारे में विस्तार से बातचीत कर सकते हैं।";
+                        if (hist) { hist.push({ role: "user", content: query }); hist.push({ role: "assistant", content: noChartMsg }); }
+                        return noChartMsg;
+                    }
+
+                    var uName = activeChart.profile.name || "मित्र";
+                    var uLagna = activeChart.profile.asc_sign || "";
+                    var uDasha = (activeChart.active_dasha && activeChart.active_dasha.chain) ? activeChart.active_dasha.chain : "";
+
+                    if (isGreeting) {
+                        var greetMsg = SVG_CHAT + "<b>नमस्ते " + uName + " जी!</b><br>" +
+                            "आपकी <b>" + uLagna + " लग्न</b> की कुण्डली मेरे सामने है" + (uDasha ? " (वर्तमान दशा: <b>" + uDasha + "</b>)" : "") + "।<br><br>" +
+                            "बताइए, आज आप अपने जीवन के किस विषय पर बात करना चाहते हैं? आप मुझसे कुछ भी पूछ सकते हैं—जैसे <b>करियर, विवाह, व्यापार, स्वास्थ्य</b> या <b>आने वाला समय</b>।";
+                        if (hist) { hist.push({ role: "user", content: query }); hist.push({ role: "assistant", content: greetMsg }); }
+                        return greetMsg;
+                    }
+
+                    // Determine topic (or inherit from last user message if follow-up)
+                    var topicQuery = query;
+                    if (isFollowUp && hist.length >= 2) {
+                        for (var hi = hist.length - 1; hi >= 0; hi--) {
+                            if (hist[hi].role === "user" && !/^(kab|kaise|kyon|upay|aur|detail|haan|ji|yes|next|कब|कैसे|क्यों|उपाय|और बताओ|विस्तार|हाँ|जी)/i.test(hist[hi].content.trim())) {
+                                topicQuery = hist[hi].content + " " + query;
+                                break;
+                            }
                         }
                     }
-                    if (activeChart && activeChart.planet_table) {
+
+                    if (window.VyasDaivagyaCore && typeof VyasDaivagyaCore.formatReading === 'function') {
                         try {
-                            var verifiedReading = VyasDaivagyaCore.formatReading(query, activeChart);
-                            if (verifiedReading) {
-                                if (window.VyasKPApex && typeof window.VyasKPApex.buildAIContext === 'function') {
-                                    var kpAiCtx = window.VyasKPApex.buildAIContext(activeChart, query);
-                                    if (kpAiCtx && kpAiCtx.htmlCard) verifiedReading += kpAiCtx.htmlCard;
+                            if (!activeChart.planet_table && typeof window.computeMathematicalKundli === 'function') {
+                                var pr = activeChart.profile || activeChart;
+                                if (pr && pr.dob) {
+                                    activeChart = window.computeMathematicalKundli(pr.name || 'जातक', pr.dob, pr.tob || '12:00', pr.city || 'वाराणसी', pr.gender || 'Male', pr.lat, pr.lon);
                                 }
-                                if (window.VyasAIEngine && window.VyasAIEngine.chatHistory) {
-                                    window.VyasAIEngine.chatHistory.push({ role: "user", content: query });
-                                    window.VyasAIEngine.chatHistory.push({ role: "assistant", content: verifiedReading });
+                            }
+                            if (activeChart && activeChart.planet_table) {
+                                var verifiedReading = VyasDaivagyaCore.formatReading(topicQuery, activeChart);
+                                if (verifiedReading) {
+                                    verifiedReading += "<div style='margin-top:12px; padding-top:10px; border-top:1px dashed rgba(212,175,55,0.3); font-size:0.86rem; color:var(--accent-gold);'>" +
+                                        SVG_CHAT + "<b>आगे बात करें:</b> क्या आप इस विषय पर <i>'यह कब होगा?'</i>, <i>'इसके उपाय क्या हैं?'</i> या किसी अन्य प्रश्न पर चर्चा करना चाहेंगे?</div>";
+                                    if (hist) {
+                                        hist.push({ role: "user", content: query });
+                                        hist.push({ role: "assistant", content: verifiedReading });
+                                    }
+                                    return verifiedReading;
                                 }
-                                return verifiedReading;
                             }
                         } catch (e) {
-                            console.warn("Direct formatReading error:", e);
+                            console.warn("Conversational reading error:", e);
                         }
                     }
                 }

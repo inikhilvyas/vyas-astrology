@@ -969,7 +969,7 @@
             if (deepCard) {
                 var occupantsNarrative = '';
                 if (zPlanets.length > 0) {
-                    occupantsNarrative = '<p style="margin-bottom:8px;"><b>🪐 भाव में प्रत्यक्ष स्थित ग्रह:</b> भाव ' + z + ' में <b>' + zPlanets.join(', ') + '</b> विराजमान हैं। शास्त्रीय नियमानुसार जो ग्रह जिस भाव में बैठता है, वह उस भाव के कारकतत्वों को अपने नैसर्गिक स्वभाव के अनुरूप रंग देता है। ';
+                    occupantsNarrative = '<p style="margin-bottom:8px;"><b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--gold);"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"/></svg>भाव में प्रत्यक्ष स्थित ग्रह:</b> भाव ' + z + ' में <b>' + zPlanets.join(', ') + '</b> विराजमान हैं। शास्त्रीय नियमानुसार जो ग्रह जिस भाव में बैठता है, वह उस भाव के कारकतत्वों को अपने नैसर्गिक स्वभाव के अनुरूप रंग देता है। ';
                     if (zPlanets.indexOf('गुरु') !== -1 || zPlanets.indexOf('शुक्र') !== -1) {
                         occupantsNarrative += 'शुभ ग्रह (गुरु/शुक्र) की उपस्थिति इस भाव से मिलने वाले सुख, संपदा व मान-सम्मान में अभूतपूर्व वृद्धि करती है। ';
                     }
@@ -978,7 +978,7 @@
                     }
                     occupantsNarrative += '</p>';
                 } else {
-                    occupantsNarrative = '<p style="margin-bottom:8px;"><b>🪐 भाव में प्रत्यक्ष स्थित ग्रह:</b> भाव ' + z + ' में कोई प्रत्यक्ष ग्रह स्थित नहीं है (रिक्त भाव)। अतः इस भाव का फल पूर्णतः इसके स्वामी <b>' + zLord + '</b> की स्थिति एवं इस पर पड़ने वाली ग्रहों की दृष्टियों द्वारा संचालित होगा।</p>';
+                    occupantsNarrative = '<p style="margin-bottom:8px;"><b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--gold);"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"/></svg>भाव में प्रत्यक्ष स्थित ग्रह:</b> भाव ' + z + ' में कोई प्रत्यक्ष ग्रह स्थित नहीं है (रिक्त भाव)। अतः इस भाव का फल पूर्णतः इसके स्वामी <b>' + zLord + '</b> की स्थिति एवं इस पर पड़ने वाली ग्रहों की दृष्टियों द्वारा संचालित होगा।</p>';
                 }
 
                 var aspectsNarrative = '';
@@ -987,36 +987,36 @@
                         return '• <b>' + ap.planet + '</b> (भाव ' + ap.fromHouse + ' से ' + ap.aspectType + ')';
                     }).join('<br>');
                     aspectsNarrative = '<div style="margin-bottom:10px;">' +
-                        '<b>👁️ भाव ' + z + ' पर पड़ने वाली ग्रहों की दृष्टियाँ:</b><br>' +
+                        '<b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--sky);"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>भाव ' + z + ' पर पड़ने वाली ग्रहों की दृष्टियाँ:</b><br>' +
                         aspList + '<br>' +
                         '<span style="font-size:0.83rem; color:var(--text-secondary);">' +
                         'दृष्टि सिद्धांत अनुसार जिस भाव पर शुभ ग्रहों (गुरु, शुक्र, बुध) की दृष्टि पड़ती है, उस भाव के फलों की अमृतमय रक्षा होती है। शनि या मंगल की दृष्टि कर्मठता, पराक्रम और धैर्य की परीक्षा लेती है।' +
                         '</span></div>';
                 } else {
-                    aspectsNarrative = '<p style="margin-bottom:8px;"><b>👁️ भाव ' + z + ' पर दृष्टियाँ:</b> इस भाव पर किसी प्रमुख क्रूर ग्रह की प्रत्यक्ष वेध दृष्टि नहीं है, जिससे यह भाव अपनी नैसर्गिक शुचिता बनाए रखता है।</p>';
+                    aspectsNarrative = '<p style="margin-bottom:8px;"><b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--sky);"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>भाव ' + z + ' पर दृष्टियाँ:</b> इस भाव पर किसी प्रमुख क्रूर ग्रह की प्रत्यक्ष वेध दृष्टि नहीं है, जिससे यह भाव अपनी नैसर्गिक शुचिता बनाए रखता है।</p>';
                 }
 
-                var lordNarrative = '<p style="margin-bottom:8px;"><b>👑 भावेश (' + zLord + ') की भूमिका:</b> भाव ' + z + ' (' + zSign + ' राशि) के अधिपति <b>' + zLord + '</b> कुण्डली के भाव ' + zLordHouse + ' में स्थित हैं। ' +
+                var lordNarrative = '<p style="margin-bottom:8px;"><b><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--gold);"><path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11z"/><rect x="2" y="19" width="20" height="2" rx="1"/></svg>भावेश (' + zLord + ') की भूमिका:</b> भाव ' + z + ' (' + zSign + ' राशि) के अधिपति <b>' + zLord + '</b> कुण्डली के भाव ' + zLordHouse + ' में स्थित हैं। ' +
                     (zLordHouse === 1 || zLordHouse === 4 || zLordHouse === 7 || zLordHouse === 10 ? 'भावेश का केन्द्र भाव में होना अत्यंत बलवान योग बनाता है।' :
                     (zLordHouse === 5 || zLordHouse === 9 ? 'भावेश का त्रिकोण भाव में होना ईश्वरीय कृपा व पूर्वपुण्य की सहज प्राप्ति कराता है।' :
                     'भावेश का उपचय अथवा त्रिक भाव में होना परिश्रम व साधना के बल पर सफलता दिलाता है।')) + '</p>';
 
                 var lifeEventsNarrative = '<div style="margin-top:12px; padding:12px; background:rgba(212,175,55,0.08); border-left:3px solid var(--gold); border-radius:6px;">' +
-                    '<b style="color:var(--gold-light); font-size:0.92rem;">🎯 जातक के वास्तविक जीवन में प्रकटीकरण (Practical Life Prediction):</b><br>' +
+                    '<b style="color:var(--gold-light); font-size:0.92rem;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--gold);"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>जातक के वास्तविक जीवन में प्रकटीकरण (Practical Life Prediction):</b><br>' +
                     '<span style="font-size:0.86rem; line-height:1.7; color:var(--text-primary);">' +
                     'भाव ' + y + ' (' + BHAVA_NAMES[y] + ') का भाव ' + x + ' (' + BHAVA_NAMES[x] + ') भाव ' + z + ' (' + BHAVA_NAMES[z] + ') के रूप में फलित होता है। ' +
                     'आपकी कुण्डली में ' + zSign + ' राशि, भावेश <b>' + zLord + '</b>, कस्पल सब-लॉर्ड <b>' + zCSL + '</b> एवं SAV स्कोर <b>' + zSAV + '</b> का सामंजस्य यह संकेत देता है कि इस विषय में लिए गए साहसिक व धर्मसम्मत निर्णय आपको स्थायी प्रतिष्ठा, आर्थिक संबल एवं मानसिक शांति प्रदान करेंगे।' +
                     '</span></div>';
 
                 var remediesNarrative = '<div style="margin-top:10px; padding:10px 12px; background:rgba(56,189,248,0.08); border-left:3px solid var(--sky); border-radius:6px; font-size:0.84rem; line-height:1.65;">' +
-                    '<b style="color:var(--sky);">🛡️ अचूक सात्विक दैवज्ञ उपाय:</b><br>' +
+                    '<b style="color:var(--sky);"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--sky);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>अचूक सात्विक दैवज्ञ उपाय:</b><br>' +
                     '1. भावेश <b>' + zLord + '</b> के वैदिक बीज मंत्र का नित्य प्रातः 108 बार मानसिक जप करें।<br>' +
                     '2. कस्पल सब-लॉर्ड <b>' + zCSL + '</b> के निमित्त बुधवार/गुरुवार को गौसेवा अथवा असहाय विद्यार्थियों को शिक्षण सामग्री का दान करें।<br>' +
                     '3. ' + BHAVA_NAMES[z] + ' के अभीष्ट फल की सिद्धि हेतु कुलदेवता व इष्टदेव का विधिवत स्मरण रखें।' +
                     '</div>';
 
                 deepCard.innerHTML = '<div style="font-size:1.02rem; font-weight:800; color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:8px;">' +
-                    '<span>🔮 भावत् भावम् गहन फलकथन (Deep Synthesized Narrative)</span>' +
+                    '<span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px; margin-right:6px; color:var(--gold);"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>भावत् भावम् गहन फलकथन (Deep Synthesized Narrative)</span>' +
                     '</div>' +
                     '<div style="font-size:0.88rem; line-height:1.7; color:var(--text-secondary);">' +
                     occupantsNarrative +
