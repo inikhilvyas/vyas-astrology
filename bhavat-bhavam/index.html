@@ -853,10 +853,12 @@
             var aspectingPlanets = [];
             var getOccupants = function(h) {
                 var data = housesMap[String(h)] || [];
-                if (data.length > 0 && typeof data[0] === 'number') {
-                    return data.slice(1);
+                if (data.length > 0 && !isNaN(parseInt(data[0], 10)) && String(parseInt(data[0], 10)) === String(data[0]).trim()) {
+                    data = data.slice(1);
                 }
-                return data;
+                return data.filter(function(item) {
+                    return item && typeof item === 'string' && item.trim() !== '' && isNaN(Number(item.trim()));
+                });
             };
 
             // Helper to clean planet name
