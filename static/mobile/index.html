@@ -57,11 +57,9 @@
             href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
     </noscript>
 
+    <link rel="stylesheet" href="../css/elite-theme.css">
     <style>
         :root {
-            --bg-canvas: #060a12;
-            --bg-surface: #0e172a;
-            --bg-card: #131d35;
             --bg-card-alt: #182442;
             --bg-hover: #1e2c52;
             --primary: #d4af37;
@@ -71,15 +69,9 @@
             --border-gold: #d4af37;
             --border-gold-soft: rgba(212, 175, 55, 0.35);
             --border-subtle: rgba(255, 255, 255, 0.08);
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --gold-gradient: linear-gradient(135deg, #fcedaa 0%, #d4af37 50%, #aa8214 100%);
             --navy-gradient: linear-gradient(135deg, #1B2E4B 0%, #0d1726 100%);
             --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
-            --font-sans: 'Poppins', 'Plus Jakarta Sans', system-ui, sans-serif;
-            --font-hindi: 'Mukta', 'Noto Sans Devanagari', sans-serif;
-            --font-serif: 'Cinzel', Georgia, serif;
+            --font-hindi: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             --tab-height: 46px;
             --header-height: 52px;
@@ -89,24 +81,24 @@
         }
 
         [data-theme="light"] {
-            --bg-canvas: #FBF9F4;
-            --bg-surface: #F3EFE6;
+            --bg-canvas: #F4F6F9;
+            --bg-surface: #FFFFFF;
             --bg-card: #FFFFFF;
-            --bg-card-alt: #F7F4EC;
-            --bg-hover: #EBE5D8;
-            --primary: #8C6D37;
+            --bg-card-alt: #F8FAFC;
+            --bg-hover: #E2E8F0;
+            --primary: #92400E;
             --primary-light: #B58A45;
-            --primary-navy: #1B2E4B;
-            --accent-gold: #8C6D37;
+            --primary-navy: #0F172A;
+            --accent-gold: #92400E;
             --border-gold: #B58A45;
             --border-gold-soft: rgba(181, 138, 69, 0.35);
-            --border-subtle: #E2DBD0;
-            --text-primary: #1B2E4B;
-            --text-secondary: #4A5568;
-            --text-muted: #718096;
+            --border-subtle: #CBD5E1;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            --text-muted: #334155;
             --gold-gradient: linear-gradient(135deg, #D6BD8A 0%, #B58A45 50%, #8C6D37 100%);
             --navy-gradient: linear-gradient(135deg, #F3EFE6 0%, #FFFFFF 100%);
-            --card-shadow: 0 4px 16px rgba(27, 46, 75, 0.08);
+            --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -124,8 +116,8 @@
             background: var(--bg-canvas);
             color: var(--text-primary);
             font-family: var(--font-hindi), var(--font-sans);
-            font-size: 15.5px;
-            line-height: 1.45;
+            font-size: 16px;
+            line-height: 1.5;
         }
 
         /* App Layout Shell */
@@ -147,10 +139,12 @@
             z-index: 1000;
             background: var(--bg-surface);
             border-bottom: 1.5px solid var(--border-gold);
-            padding: calc(var(--safe-top) + 6px) 12px 6px 12px;
+            padding: calc(var(--safe-top) + 8px) 10px 8px 10px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 6px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
 
@@ -158,12 +152,13 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
 
         .brand-icon-box {
             width: 34px;
             height: 34px;
-            border-radius: 8px;
+            border-radius: 9px;
             background: var(--primary-navy);
             border: 1px solid var(--border-gold);
             color: #d4af37;
@@ -177,38 +172,44 @@
 
         .brand-text-box h1 {
             font-family: var(--font-serif);
-            font-size: 0.95rem;
+            font-size: 1.02rem;
             font-weight: 800;
             color: var(--primary);
             letter-spacing: 0.4px;
-            line-height: 1.1;
+            line-height: 1.15;
+            white-space: nowrap;
         }
 
         .brand-text-box p {
-            font-size: 0.65rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
             font-weight: 600;
+            display: none;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
             gap: 5px;
+            max-width: 100%;
         }
 
         .hdr-pill-btn {
             background: var(--bg-card);
             border: 1.5px solid var(--border-gold-soft);
             color: var(--text-primary);
-            padding: 6px 12px;
-            border-radius: 20px;
+            padding: 6px 10px;
+            border-radius: 10px;
             font-size: 0.84rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             white-space: nowrap;
+            min-height: 36px;
             transition: all 0.2s ease;
         }
 
@@ -422,14 +423,16 @@
             border-radius: 8px;
             border: 1px solid var(--border-subtle);
             margin-top: 6px;
+            position: relative;
         }
 
         .m-table,
         .astronomy-table {
             width: 100%;
-            min-width: 440px;
-            border-collapse: collapse;
-            font-size: 0.68rem;
+            min-width: 480px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.65rem;
             text-align: center;
         }
 
@@ -437,12 +440,12 @@
         .astronomy-table th {
             background: var(--bg-surface);
             color: var(--primary);
-            padding: 6px 3px !important;
+            padding: 5px 3px !important;
             font-weight: 800;
             border-bottom: 1px solid var(--border-gold-soft);
             white-space: nowrap;
             text-align: center !important;
-            font-size: 0.68rem !important;
+            font-size: 0.65rem !important;
         }
 
         .m-table td,
@@ -452,7 +455,19 @@
             color: var(--text-primary);
             white-space: nowrap;
             text-align: center !important;
-            font-size: 0.68rem !important;
+            font-size: 0.65rem !important;
+        }
+
+        /* Sticky first column so planet names stay locked on mobile horizontal scroll */
+        .m-table-wrap table th:first-child,
+        .m-table-wrap table td:first-child {
+            position: sticky;
+            left: 0;
+            background: var(--bg-surface) !important;
+            z-index: 3;
+            font-weight: 800;
+            border-right: 1.5px solid var(--border-gold-soft);
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
         }
 
         /* Ashtakavarga Grids */
@@ -907,12 +922,7 @@
         /* =========================================================================
    ADX MOBILE LUXURY ELEVATIONS
    ========================================================================= */
-        body {
-            background: radial-gradient(circle at 20% 10%, rgba(29, 78, 216, 0.15), transparent 45%),
-                radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.12), transparent 40%),
-                #040711 !important;
-            background-color: #040711 !important;
-        }
+/* body background handled by elite-theme.css */
 
         .m-header {
             background: rgba(8, 14, 28, 0.88) !important;
@@ -943,7 +953,24 @@
             font-family: 'Cinzel', serif !important;
             color: #d4af37 !important;
             letter-spacing: 0.02em !important;
-            font-size: 0.84rem !important;
+            font-size: 0.98rem !important;
+            font-weight: 800 !important;
+        }
+        .m-card {
+            padding: 14px !important;
+        }
+        .m-card p, .m-card li, .m-card td, .m-card div {
+            font-size: max(0.88rem, 14px);
+        }
+        .pillar-tab {
+            font-size: 0.9rem !important;
+            padding: 9px 6px !important;
+            min-height: 38px !important;
+        }
+        .nav-tab {
+            font-size: 0.88rem !important;
+            padding: 9px 14px !important;
+            min-height: 38px !important;
         }
 
         .bottom-nav {
@@ -963,13 +990,303 @@
         }
 
         .gold-btn {
-            background: linear-gradient(135deg, #fff3bf 0%, #d4af37 50%, #996515 100%) !important;
-            color: #000 !important;
+            background: linear-gradient(135deg, #E6C775 0%, #C59B27 100%) !important;
+            color: #0B1120 !important;
             font-weight: 800 !important;
             border: none !important;
-            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35) !important;
+            border-radius: 10px !important;
+            min-height: 44px;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28) !important;
         }
-    </style>
+        .app-top-header {
+            background: rgba(8, 13, 26, 0.9) !important;
+            backdrop-filter: blur(18px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2) !important;
+        }
+        [data-theme="light"] .app-top-header {
+            background: rgba(252, 250, 246, 0.94) !important;
+        }
+        .m-card {
+            border-radius: 14px !important;
+            border: 1px solid rgba(212, 175, 55, 0.16) !important;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+        }
+        .hdr-pill-btn {
+            min-height: 36px;
+            border-radius: 10px !important;
+            border: 1px solid rgba(212, 175, 55, 0.22) !important;
+        }
+        .m-bell-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            color: #f6e05e;
+            cursor: pointer;
+        }
+        .m-bell-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .m-notif-drawer {
+            display: none;
+            position: fixed;
+            top: 58px;
+            left: 10px;
+            right: 10px;
+            max-height: 75vh;
+            overflow-y: auto;
+            background: rgba(11, 17, 32, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+            z-index: 999999;
+            padding: 14px;
+            color: #f8fafc;
+        }
+        [data-theme="light"] .m-notif-drawer {
+            background: #ffffff;
+            color: #1b2e4b;
+        }
+        /* Mobile 4-Pillar Segmented Navigation & Hero Strip */
+        .m-pillar-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin: 8px 10px 4px 10px;
+            padding: 4px;
+            background: rgba(8, 13, 26, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 12px;
+        }
+        [data-theme="light"] .m-pillar-bar {
+            background: #f3efe6;
+            border-color: rgba(181, 138, 69, 0.3);
+        }
+        .m-pillar-btn {
+            padding: 8px 4px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+        .m-pillar-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.08));
+            border-color: rgba(212, 175, 55, 0.45);
+            color: #f6e05e;
+        }
+        [data-theme="light"] .m-pillar-btn { color: #475569; }
+        [data-theme="light"] .m-pillar-btn.active {
+            background: #ffffff;
+            color: #8c6d37;
+            border-color: #b58a45;
+        }
+        /* Mobile Light Mode Complete Overrides */
+        [data-theme="light"] body, [data-theme="light"] #mobileAppRoot {
+            background: #F4F6F9 !important;
+            color: #0F172A !important;
+        }
+        [data-theme="light"] .m-card, [data-theme="light"] .profile-strip, [data-theme="light"] .tab-layout-bar {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        [data-theme="light"] .tab-btn {
+            color: #334155 !important;
+        }
+        [data-theme="light"] .tab-btn.active {
+            color: #8C6D37 !important;
+            border-bottom-color: #B58A45 !important;
+        }
+        [data-theme="light"] .hdr-pill-btn {
+            background: #F8FAFC !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        [data-theme="light"] .bottom-nav {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-top: 1px solid #CBD5E1 !important;
+        }
+        [data-theme="light"] .m-card [style*="color:#E2E8F0"],
+        [data-theme="light"] .m-card [style*="color:#cbd5e1"],
+        [data-theme="light"] .m-card [style*="color:#94A3B8"],
+        [data-theme="light"] .m-card [style*="color:#f8fafc"] {
+            color: #1E293B !important;
+        }
+        [data-theme="light"] .m-card [style*="background:rgba(15,23,42"],
+        [data-theme="light"] .m-card [style*="background:rgba(0,0,0"] {
+            background: #F8FAFC !important;
+            border-color: #CBD5E1 !important;
+        }
+    
+        /* =========================================================================
+           UNICORN ROYAL APP LUXURY SYSTEM (v2)
+           ========================================================================= */
+        .profile-strip {
+            margin: 10px 12px 6px 12px !important;
+            border-radius: 16px !important;
+            padding: 12px 14px !important;
+            background: linear-gradient(135deg, rgba(22, 34, 64, 0.96) 0%, rgba(11, 18, 36, 0.98) 100%) !important;
+            border: 1px solid rgba(212, 175, 55, 0.38) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 4px !important;
+            position: relative;
+        }
+        .profile-strip::after {
+            content: '›';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+        .profile-strip-name {
+            font-size: 0.98rem !important;
+            font-weight: 800 !important;
+            padding-right: 20px;
+            flex-wrap: wrap;
+        }
+        .profile-strip-meta {
+            font-size: 0.84rem !important;
+            color: #cbd5e1 !important;
+            padding-right: 20px;
+            line-height: 1.4;
+        }
+        .m-pillar-bar {
+            margin: 4px 12px 6px 12px !important;
+            padding: 4px !important;
+            border-radius: 14px !important;
+            background: rgba(15, 23, 42, 0.92) !important;
+            border: 1px solid rgba(212, 175, 55, 0.22) !important;
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 4px !important;
+        }
+        .m-pillar-btn {
+            border-radius: 10px !important;
+            padding: 9px 4px !important;
+            font-size: 0.88rem !important;
+            font-weight: 700 !important;
+            border: none !important;
+            background: transparent !important;
+            color: #94a3b8 !important;
+            transition: all 0.2s ease !important;
+        }
+        .m-pillar-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(180, 134, 11, 0.14)) !important;
+            color: #fde68a !important;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.18), inset 0 0 0 1px rgba(212, 175, 55, 0.4) !important;
+        }
+        .tab-layout-bar {
+            background: transparent !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16) !important;
+            padding: 6px 12px 10px 12px !important;
+            gap: 8px !important;
+        }
+        .tab-btn {
+            border-radius: 20px !important;
+            padding: 8px 14px !important;
+            font-size: 0.86rem !important;
+            font-weight: 700 !important;
+            background: rgba(15, 23, 42, 0.78) !important;
+            border: 1px solid rgba(148, 163, 184, 0.2) !important;
+            color: #cbd5e1 !important;
+            white-space: nowrap !important;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #e6c775 0%, #c59b27 100%) !important;
+            color: #090d16 !important;
+            border-color: #fde68a !important;
+            font-weight: 800 !important;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28) !important;
+        }
+        .app-main-viewport {
+            padding: 8px 12px 92px 12px !important;
+        }
+        .m-card {
+            border-radius: 18px !important;
+            padding: 16px !important;
+            margin-bottom: 14px !important;
+            background: linear-gradient(165deg, rgba(16, 24, 44, 0.94) 0%, rgba(10, 15, 29, 0.97) 100%) !important;
+            border: 1px solid rgba(212, 175, 55, 0.24) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        }
+        .m-card-title {
+            font-size: 1.02rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 12px !important;
+            padding-bottom: 8px !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.14) !important;
+        }
+        [data-theme="light"] body {
+            background: #f7f4ec !important;
+            background-color: #f7f4ec !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light"] .profile-strip {
+            background: linear-gradient(135deg, #fffdf8 0%, #f7efe0 100%) !important;
+            border-color: rgba(180, 134, 11, 0.45) !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+        }
+        [data-theme="light"] .profile-strip-meta {
+            color: #334155 !important;
+        }
+        [data-theme="light"] .m-pillar-bar {
+            background: #ece6d8 !important;
+            border-color: rgba(180, 134, 11, 0.28) !important;
+        }
+        [data-theme="light"] .m-pillar-btn {
+            color: #475569 !important;
+        }
+        [data-theme="light"] .m-pillar-btn.active {
+            background: #ffffff !important;
+            color: #92400e !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
+        }
+        [data-theme="light"] .tab-btn {
+            background: #ffffff !important;
+            color: #334155 !important;
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+        [data-theme="light"] .m-card {
+            background: #ffffff !important;
+            border-color: rgba(180, 134, 11, 0.28) !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+        }
+        [data-theme="light"] .m-card-title {
+            color: #92400e !important;
+        }
+        </style>
+    <link rel="stylesheet" href="../css/elite-theme.css">
     <script src="https://accounts.google.com/gsi/client" async defer>
         window.useCurrentMobileGPS = function (targetInputId) {
             var input = document.getElementById(targetInputId);
@@ -1055,6 +1372,13 @@
             </div>
 
             <div class="header-actions">
+                <button class="m-bell-btn" id="mVyasBellBtn" onclick="toggleMobileNotifDrawer()" title="दैनिक पंचांग व भविष्यफल सूचनाएं">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="m-bell-badge" id="mVyasBellBadge">2</span>
+                </button>
                 <button class="hdr-pill-btn gold" onclick="VyasMobile.openNewProfileModal()" title="नई कुण्डली">
                     <span>+ नई</span>
                 </button>
@@ -1076,8 +1400,11 @@
                 <button class="hdr-pill-btn" onclick="VyasMobile.openSavedProfilesModal()" title="कुण्डलियाँ">
                     <span>कुण्डलियाँ</span>
                 </button>
-                <button class="hdr-pill-btn" id="mThemeToggle" onclick="VyasMobile.toggleTheme()">
-                    <span id="mThemeIcon"></span>
+                <button class="hdr-pill-btn" id="mLangBtn" onclick="toggleMobileLanguage()" title="Language / भाषा">
+                    <span id="mLangText">EN</span>
+                </button>
+                <button class="hdr-pill-btn" id="mThemeToggle" onclick="VyasMobile.toggleTheme()" title="थीम बदलें">
+                    <span id="mThemeIcon" style="display:inline-flex;align-items:center;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg></span>
                 </button>
             </div>
         </header>
@@ -1093,7 +1420,15 @@
             </div>
         </div>
 
-        <!-- 2. ANDROID-STYLE HORIZONTAL SCROLLABLE TAB BAR (14 DISTINCT TABS) -->
+        <!-- 4-PILLAR SEGMENTED NAVIGATION -->
+        <div class="m-pillar-bar" id="mPillarBar">
+            <button class="m-pillar-btn active" data-pillar="today" onclick="selectMobilePillar('today')">आज</button>
+            <button class="m-pillar-btn" data-pillar="charts" onclick="selectMobilePillar('charts')">कुण्डली</button>
+            <button class="m-pillar-btn" data-pillar="predictions" onclick="selectMobilePillar('predictions')">फलित</button>
+            <button class="m-pillar-btn" data-pillar="tools" onclick="selectMobilePillar('tools')">रिपोर्ट/टूल्स</button>
+        </div>
+
+        <!-- 2. ANDROID-STYLE HORIZONTAL SCROLLABLE TAB BAR (FILTERED BY PILLAR) -->
         <nav class="tab-layout-bar" id="mScrollTabBar">
             <button class="tab-btn active" data-tab="home" onclick="VyasMobile.switchTab('home')">
                 <span>होम / राशिफल</span>
@@ -1165,65 +1500,65 @@
                 <!-- Cosmic Score Card -->
                 <div class="m-card">
                     <div class="m-card-title"
-                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                        <span>जातक का व्यक्तिगत दैनिक राशिफल</span>
-                        <span style="font-size:0.70rem; color:#10b981;">नवतारा + गोचर + दशा</span>
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                        <span>✨ दैनिक वैदिक राशिफल</span>
+                        <span style="font-size:0.78rem; color:#10b981; background:rgba(16,185,129,0.12); padding:3px 9px; border-radius:999px; border:1px solid rgba(16,185,129,0.28);">नवतारा + गोचर</span>
                     </div>
-                    <button id="mBtnEnablePushAlerts" onclick="VyasPushEngine.subscribeUser()"
-                        style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.75rem; margin-bottom:10px; width:100%; display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 2px 6px rgba(16,185,129,0.3);">🔔
-                        दैनिक पंचांग व पर्व सूचनाएं चालू करें</button>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); margin-bottom:14px;">
                         <div>
-                            <div style="font-size:1.8rem; font-weight:900; color:var(--primary); font-family:var(--font-serif);"
+                            <div style="font-size:2.1rem; font-weight:900; color:var(--primary); font-family:var(--font-serif); line-height:1;"
                                 id="mDayIndex">--</div>
-                            <div style="font-size:0.80rem; color:var(--text-muted); font-weight:700;" id="mDaySub">
+                            <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-top:4px;" id="mDaySub">
                                 कुण्डली आवश्यक</div>
                         </div>
-                        <div style="text-align:right; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;">
-                            सक्रिय दशा: <b id="mActiveDashaHeader" style="color:var(--primary);">कुण्डली बनाएं</b><br>
-                            शुभ मुहूर्त: <b>अभिजित 11:58 AM - 12:44 PM</b>
+                        <div style="text-align:right; font-size:0.88rem; color:var(--text-secondary); line-height:1.55;">
+                            दशा: <b id="mActiveDashaHeader" style="color:var(--primary);">कुण्डली बनाएं</b><br>
+                            शुभ मुहूर्त: <b>11:58 AM - 12:44 PM</b>
                         </div>
                     </div>
 
                     <!-- 4 Stambh Grid (Live Astronomical & Natal Synthesis) -->
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;"
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;"
                         id="mDaily4Pillars">
                         <div
-                            style="background:var(--bg-card-alt); padding:10px; border-radius:8px; border:1px solid var(--border-subtle);">
-                            <b style="color:var(--primary); font-size:0.84rem;">धन व वाणी विचार</b>
+                            style="background:var(--bg-card-alt); padding:12px; border-radius:14px; border:1px solid rgba(212,175,55,0.22);">
+                            <b style="color:var(--primary); font-size:0.94rem; display:block;">💰 धन व वाणी</b>
                             <p id="mDailyDhana"
-                                style="font-size:0.80rem; color:var(--text-secondary); margin-top:4px; line-height:1.5;">
+                                style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">
                                 आर्थिक लेन-देन में विवेक रखें। स्पष्ट व मधुर वाणी लाभ देगी।</p>
                         </div>
                         <div
-                            style="background:var(--bg-card-alt); padding:10px; border-radius:8px; border:1px solid var(--border-subtle);">
-                            <b style="color:var(--primary); font-size:0.84rem;">कर्मक्षेत्र व आजीविका</b>
+                            style="background:var(--bg-card-alt); padding:12px; border-radius:14px; border:1px solid rgba(212,175,55,0.22);">
+                            <b style="color:var(--primary); font-size:0.94rem; display:block;">💼 कर्म व आजीविका</b>
                             <p id="mDailyKarma"
-                                style="font-size:0.80rem; color:var(--text-secondary); margin-top:4px; line-height:1.5;">
+                                style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">
                                 वर्तमान गोचर अनुसार कर्मक्षेत्र में अनुशासन व सात्विक निष्ठा से सफलता मिलेगी।</p>
                         </div>
                         <div
-                            style="background:var(--bg-card-alt); padding:10px; border-radius:8px; border:1px solid var(--border-subtle);">
-                            <b style="color:var(--primary); font-size:0.84rem;">❤️ संबंध व परिवार</b>
+                            style="background:var(--bg-card-alt); padding:12px; border-radius:14px; border:1px solid rgba(212,175,55,0.22);">
+                            <b style="color:var(--primary); font-size:0.94rem; display:block;">❤️ संबंध व परिवार</b>
                             <p id="mDailyFamily"
-                                style="font-size:0.80rem; color:var(--text-secondary); margin-top:4px; line-height:1.5;">
+                                style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">
                                 पारिवारिक सामंजस्य रहेगा। जीवनसाथी व परिजनों के परामर्श का सम्मान करें।</p>
                         </div>
                         <div
-                            style="background:var(--bg-card-alt); padding:10px; border-radius:8px; border:1px solid var(--border-subtle);">
-                            <b style="color:var(--primary); font-size:0.84rem;">🌿 स्वास्थ्य एवं ऊर्जा</b>
+                            style="background:var(--bg-card-alt); padding:12px; border-radius:14px; border:1px solid rgba(212,175,55,0.22);">
+                            <b style="color:var(--primary); font-size:0.94rem; display:block;">🌿 स्वास्थ्य व ऊर्जा</b>
                             <p id="mDailyHealth"
-                                style="font-size:0.80rem; color:var(--text-secondary); margin-top:4px; line-height:1.5;">
+                                style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">
                                 हल्का सात्विक भोजन, पर्याप्त जल ग्रहण करें तथा सूर्य उपासना से आत्मबल बढ़ाएं।</p>
                         </div>
                     </div>
 
                     <!-- Daily Target Remedy -->
                     <div
-                        style="background:rgba(212,175,55,0.1); border:1px solid var(--border-gold); padding:8px 10px; border-radius:8px; font-size:0.74rem;">
-                        <b>आज का अचूक उपाय:</b> सूर्यनारायण को तांबे के लोटे से अर्घ्य दें। <i>"ॐ घृणि सूर्याय नमः"</i>
-                        का जप करें।
+                        style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.35); padding:10px 12px; border-radius:12px; font-size:0.88rem; line-height:1.5; margin-bottom:10px;">
+                        <b>🪔 आज का अचूक उपाय:</b> सूर्यनारायण को तांबे के लोटे से अर्घ्य दें। <i>"ॐ घृणि सूर्याय नमः"</i> का जप करें।
                     </div>
+
+                    <button id="mBtnEnablePushAlerts" onclick="VyasPushEngine.subscribeUser()"
+                        style="background:rgba(16,185,129,0.14); color:#34d399; border:1px solid rgba(16,185,129,0.35); padding:10px 14px; border-radius:12px; font-weight:700; font-size:0.88rem; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;">🔔
+                        दैनिक पंचांग व पर्व अलर्ट चालू करें</button>
                 </div>
 
                 <!-- Fast Shortcuts Grid (Like Nakshatra Tak Pro) -->
@@ -1233,39 +1568,39 @@
                     </div>
                     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center;">
                         <div onclick="VyasMobile.switchTab('kundli')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
-                            <div style="font-size:1.3rem;"></div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
+                            <div style="font-size:1.5rem;">☸️</div>
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 लग्न चक्र</div>
                         </div>
                         <div onclick="VyasMobile.switchTab('dasha')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
                             <div style="font-size:1.3rem;">⏳</div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 दशा चक्र</div>
                         </div>
                         <div onclick="VyasMobile.switchTab('predictions')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
-                            <div style="font-size:1.3rem;"></div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
+                            <div style="font-size:1.5rem;">📜</div>
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 फलादेश</div>
                         </div>
                         <div onclick="VyasMobile.switchTab('ashtakavarga')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
                             <div style="font-size:1.3rem;">⊞</div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 अष्टकवर्ग</div>
                         </div>
                         <div onclick="VyasMobile.switchTab('transit')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
                             <div style="font-size:1.3rem;">🌌</div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 गोचर 2026</div>
                         </div>
                         <div onclick="VyasMobile.switchTab('chat')"
-                            style="background:var(--bg-card-alt); padding:10px 4px; border-radius:8px; cursor:pointer; border:1px solid var(--border-subtle);">
+                            style="background:var(--bg-card-alt); padding:14px 6px; border-radius:14px; cursor:pointer; border:1px solid rgba(212,175,55,0.22);">
                             <div style="font-size:1.3rem;"></div>
-                            <div style="font-size:0.72rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-top:5px;">
                                 व्यास AI</div>
                         </div>
                     </div>
@@ -1934,6 +2269,7 @@
                         </table>
                     </div>
                 </div>
+                <div class="m-card" id="kpStellarApexMobileBox"></div>
             </section>
 
             <!-- TAB 9.5: BHAVAT BHAVAM (12x12 = 144 COMBINATIONS) & SHODH GRANTH -->
@@ -2435,10 +2771,10 @@
                         सम्पूर्ण 16 वर्ग कुण्डली, अष्टकवर्ग (SAV/BAV), केपी, जैमिनी, साढ़ेसाती एवं 100 वर्ष की विंशोत्तरी
                         दशा का आधिकारिक शोध प्रतिवेदन।
                     </p>
-                    <a href="/vyas_vip_pro_report.pdf" download="vyas_vip_pro_report.pdf" class="gold-btn"
-                        style="display:inline-block; text-decoration:none; width:auto; padding:10px 24px; margin-bottom:8px;">
-                        📥 55-पृष्ठ VIP Pro PDF डाउनलोड करें
-                    </a>
+                    <button onclick="VyasMobile.generateLivePdfReport()" class="gold-btn"
+                        style="display:inline-block; width:auto; padding:10px 24px; margin-bottom:8px; cursor:pointer;">
+                        📥 जातक की 56-पृष्ठ VIP Pro PDF डाउनलोड करें
+                    </button>
                     <br>
                     <a href="/dossier_56_pages.html" target="_blank"
                         style="color:var(--primary); font-size:0.75rem; font-weight:700;">
@@ -2644,7 +2980,7 @@
                     ✓ यह संभावित समय स्वीकार करें और कुण्डली अपडेट करें
                 </button>
             </div>
-        </div>>
+        </div>
 
         <!-- 3. VIRAL COSMIC SHARE CARD MODAL (MOBILE) -->
         <div id="mShareCardModal" class="m-modal-overlay">
@@ -2683,7 +3019,7 @@
                 </div>
                 <div id="mSavedProfilesList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
                 </div>
-                <button onclick="VyasMobile.openNewProfileModal()" class="gold-btn"
+                <button onclick="VyasMobile.closeModals(); VyasMobile.openNewProfileModal()" class="gold-btn"
                     style="font-size:0.82rem; padding:10px; width:100%;">
                     + नई कुण्डली बनाएँ (निःशुल्क)
                 </button>
@@ -6407,6 +6743,7 @@
                         "- तात्कालिक आकाश गोचर वेध (18 Nov 2026): देवगुरु बृहस्पति (वृषभ 23°), शनिदेव (कुंभ/मीन संधि 26°), राहु (कुंभ), केतु (सिंह)",
                         "- जन्मकालीन 0.0000° ग्रह निर्देशांक:",
                         "- " + planets,
+                        ((window.VyasKPApex && typeof window.VyasKPApex.buildAIContext === "function") ? window.VyasKPApex.buildAIContext(activeChart, query).summaryText : ""),
                         "═════════════════════════════════════════════════════════════════",
                         "",
                         "दैवज्ञ दृष्टि एवं फलकथन मर्यादा (Astrological Reasoning Directives):",
@@ -6782,7 +7119,7 @@
                 }
             },
             generateLivePdfReport: function () {
-                var chart = this.activeChart || window.AUTHENTIC_BUNDLE;
+                var chart = this.activeChart || this.activeChartData || window.AUTHENTIC_BUNDLE || null;
                 var prof = (chart && chart.profile) ? chart.profile : { name: "अतिथि जातक", dob: "2000-01-01", tob: "12:00 PM", city: "नई दिल्ली", asc_sign: "मेष" };
                 var planets = (chart && chart.planet_table) ? chart.planet_table : [];
                 var dasha = (chart && chart.active_dasha) ? chart.active_dasha : { md: "शुक्र", ad: "शनि", pd: "मंगल", sd: "चन्द्र", pr: "बुध", end_year: "2027" };
@@ -6793,66 +7130,370 @@
                     return;
                 }
 
+                // Helper: Force light theme while generating print-ready SVGs with unique gradient IDs
+                var self = this;
+                var prevTheme = document.documentElement.getAttribute('data-theme');
+                function makePrintSvg(housesObj, size, title, uid) {
+                    if (!housesObj || typeof self.generateDiamondSVG !== 'function') return '';
+                    try {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                        var raw = self.generateDiamondSVG(housesObj, size || 300, title || '');
+                        if (!raw) return '';
+                        raw = raw.replace(/id="(cBg|gLine|tShd|mBg|mLn|mShd)"/g, 'id="$1_' + uid + '"')
+                                 .replace(/url\(#(cBg|gLine|tShd|mBg|mLn|mShd)\)/g, 'url(#$1_' + uid + ')');
+                        return raw;
+                    } catch (e) {
+                        return '';
+                    } finally {
+                        if (prevTheme) document.documentElement.setAttribute('data-theme', prevTheme);
+                        else document.documentElement.removeAttribute('data-theme');
+                    }
+                }
+
+                var d1H = (chart && chart.charts && chart.charts.d1 && chart.charts.d1.houses) ? chart.charts.d1.houses : (chart && chart.houses ? chart.houses : null);
+                var d9H = (chart && chart.charts && chart.charts.d9 && chart.charts.d9.houses) ? chart.charts.d9.houses : null;
+                var d10H = (chart && chart.charts && chart.charts.d10 && chart.charts.d10.houses) ? chart.charts.d10.houses : null;
+                var chalitH = (chart && chart.charts && chart.charts.chalit && chart.charts.chalit.houses) ? chart.charts.chalit.houses : null;
+                var d60H = (chart && chart.charts && chart.charts.d60 && chart.charts.d60.houses) ? chart.charts.d60.houses : null;
+                var d2H = (chart && chart.charts && chart.charts.d2 && chart.charts.d2.houses) ? chart.charts.d2.houses : null;
+                var d7H = (chart && chart.charts && chart.charts.d7 && chart.charts.d7.houses) ? chart.charts.d7.houses : null;
+                var d12H = (chart && chart.charts && chart.charts.d12 && chart.charts.d12.houses) ? chart.charts.d12.houses : null;
+
+                var d1Svg = makePrintSvg(d1H, 300, 'D-1 लग्न कुण्डली', 'd1');
+                var d9Svg = makePrintSvg(d9H, 300, 'D-9 नवमांश कुण्डली', 'd9');
+                var d10Svg = makePrintSvg(d10H, 300, 'D-10 दशमांश कुण्डली', 'd10');
+                var chalitSvg = makePrintSvg(chalitH, 300, 'भाव चलित चक्र', 'ch');
+                var d60Svg = makePrintSvg(d60H, 300, 'D-60 षष्ट्यंश कुण्डली', 'd60');
+                var d2Svg = makePrintSvg(d2H, 260, 'D-2 होरा (धन)', 'd2');
+                var d7Svg = makePrintSvg(d7H, 260, 'D-7 सप्तमांश (संतान)', 'd7');
+                var d12Svg = makePrintSvg(d12H, 260, 'D-12 द्वादशांश (माता-पिता)', 'd12');
+
                 var pRows = '';
                 for (var i = 0; i < planets.length; i++) {
                     var p = planets[i];
                     pRows += '<tr>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0; font-weight:700;">' + (p.planet || p.name || '') + '</td>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0;">' + (p.sign || p.rashi || '') + '</td>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0; font-family:monospace;">' + (p.degree || p.dms || '') + '</td>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0;">' + (p.nakshatra || '') + '</td>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0; text-align:center;">' + (p.house || '') + '</td>' +
-                        '<td style="padding:6px 10px; border-bottom:1px solid #e2e8f0;">' + (p.dignity || p.state || 'सम') + '</td>' +
+                        '<td style="font-weight:700;">' + (p.planet || p.name || p.p || '') + '</td>' +
+                        '<td>' + (p.sign || p.rashi || p.r || '') + '</td>' +
+                        '<td style="font-family:monospace;">' + (p.degree || p.dms || p.d || '') + '</td>' +
+                        '<td>' + (p.nakshatra || p.n || '') + (p.pada ? (' (चरण ' + p.pada + ')') : '') + '</td>' +
+                        '<td style="text-align:center;">भाव ' + (p.house || p.h || '') + '</td>' +
+                        '<td>' + (p.rl || '-') + ' / ' + (p.nl || p.nakshatra_lord || '-') + ' / ' + (p.sl || p.sub_lord || '-') + '</td>' +
+                        '<td>' + (p.dignity || p.state || p.s || 'सम') + '</td>' +
                         '</tr>';
                 }
+
+                var shadbalaList = (chart && chart.shadbala) ? chart.shadbala : [];
+                var shadbalaHtml = '';
+                if (shadbalaList.length > 0) {
+                    var sbRows = '';
+                    for (var si = 0; si < shadbalaList.length; si++) {
+                        var sr = shadbalaList[si];
+                        sbRows += '<tr>' +
+                            '<td style="font-weight:700;">' + (sr.planet || '') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.sthana || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.dig || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.kala || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.chesta || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.naisargika || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.drik || '-') + '</td>' +
+                            '<td style="font-family:monospace; font-weight:800;">' + (sr.virupas || '-') + '</td>' +
+                            '<td style="font-family:monospace;">' + (sr.rupas || '-') + '</td>' +
+                            '<td><b>रैंक ' + (sr.rank || '-') + '</b> (' + (sr.verdict || '') + ')</td>' +
+                            '</tr>';
+                    }
+                    shadbalaHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">चतुर्थ खण्ड: षड्बल ग्रह सामर्थ्य तालिका (Shadbala Six-Fold Strength)</div>' +
+                        '<table><thead><tr><th>ग्रह</th><th>स्थान</th><th>दिग</th><th>काल</th><th>चेष्टा</th><th>नैसर्गिक</th><th>दृक</th><th>कुल विरूपा</th><th>रूपा</th><th>रैंक व निर्णय</th></tr></thead>' +
+                        '<tbody>' + sbRows + '</tbody></table>';
+                }
+
+                var SIGNS_ORDER = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुंभ', 'मीन'];
+                var av = (chart && chart.ashtakavarga) ? chart.ashtakavarga : {};
+                var savData = av.sav || {};
+                var ascIdx = SIGNS_ORDER.indexOf((prof.asc_sign || 'मेष').split(' ')[0].trim());
+                if (ascIdx === -1) ascIdx = 0;
+                var savH1to12 = '';
+                var totalSav = 0;
+                for (var hIdx = 1; hIdx <= 12; hIdx++) {
+                    var rIdx = (ascIdx + hIdx - 1) % 12;
+                    var pts = (savData[rIdx] !== undefined) ? savData[rIdx] : (savData[hIdx] !== undefined ? savData[hIdx] : 28);
+                    totalSav += pts;
+                    savH1to12 += '<td style="padding:8px 4px; text-align:center; border:1px solid #cbd5e1; font-weight:700; color:' + (pts >= 28 ? '#15803d' : '#b91c1c') + ';">भाव ' + hIdx + '<br><small style="color:#475569;">' + SIGNS_ORDER[rIdx] + '</small><br><span style="font-size:15px;">' + pts + '</span></td>';
+                }
+                var bavRowsHtml = '';
+                if (av.bav) {
+                    var bavPlanets = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+                    var bavHi = { Sun: 'सूर्य', Moon: 'चन्द्र', Mars: 'मंगल', Mercury: 'बुध', Jupiter: 'गुरु', Venus: 'शुक्र', Saturn: 'शनि' };
+                    for (var bi = 0; bi < bavPlanets.length; bi++) {
+                        var bp = bavPlanets[bi];
+                        var brow = av.bav[bp] || [];
+                        var bSum = 0;
+                        bavRowsHtml += '<tr><td style="font-weight:700;">' + bavHi[bp] + '</td>';
+                        for (var bs = 0; bs < 12; bs++) {
+                            var bv = brow[bs] || 0;
+                            bSum += bv;
+                            bavRowsHtml += '<td style="text-align:center;">' + bv + '</td>';
+                        }
+                        bavRowsHtml += '<td style="text-align:center; font-weight:800;">' + bSum + '</td></tr>';
+                    }
+                }
+                var pindaHtml = '';
+                if (av.pindas) {
+                    var pNamesMap = { Sun: 'सूर्य', Moon: 'चन्द्र', Mars: 'मंगल', Mercury: 'बुध', Jupiter: 'गुरु', Venus: 'शुक्र', Saturn: 'शनि' };
+                    var pKeys = Object.keys(av.pindas);
+                    for (var pki = 0; pki < pKeys.length; pki++) {
+                        var pk = pKeys[pki];
+                        var pv = av.pindas[pk];
+                        pindaHtml += '<tr><td><b>' + (pNamesMap[pk] || pk) + '</b></td><td>' + pv.rashi_pinda + '</td><td>' + pv.graha_pinda + '</td><td><b>' + pv.shodhya_pinda + '</b></td></tr>';
+                    }
+                }
+
+                var kpHtml = '';
+                if (chart && chart.kp) {
+                    var cuspRows = '';
+                    if (chart.kp.cusps && chart.kp.cusps.length > 0) {
+                        for (var ci = 0; ci < chart.kp.cusps.length; ci++) {
+                            var c = chart.kp.cusps[ci];
+                            if (!c) continue;
+                            cuspRows += '<tr><td><b>कस्प ' + (c.cusp || c.house || (ci + 1)) + '</b></td><td>' + (c.sign || '-') + '</td><td style="font-family:monospace;">' + (c.deg || '-') + '</td><td>' + (c.rl || '-') + '</td><td>' + (c.nl || c.star || '-') + '</td><td><b>' + (c.sl || c.subLord || '-') + '</b></td><td>' + (c.ssl || '-') + '</td></tr>';
+                        }
+                    }
+                    var kpPlRows = '';
+                    var kpPls = (chart.kp.planets && chart.kp.planets.length > 0) ? chart.kp.planets : [];
+                    for (var kpi = 0; kpi < kpPls.length; kpi++) {
+                        var kpP = kpPls[kpi];
+                        if (!kpP) continue;
+                        kpPlRows += '<tr><td><b>' + (kpP.planet || kpP.name || '-') + '</b></td><td>' + (kpP.sign || '-') + ' ' + (kpP.deg || kpP.degree || '') + '</td><td>' + (kpP.rl || '-') + '</td><td>' + (kpP.nl || '-') + '</td><td><b>' + (kpP.sl || '-') + '</b></td><td>' + (kpP.ssl || '-') + '</td><td>' + (kpP.significator || ('भाव ' + (kpP.h || (kpi + 1)))) + '</td></tr>';
+                    }
+                    kpHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">षष्ठ खण्ड: कृष्णमूर्ति पद्धति (KP Placidus 12 Cusps & 4-Step Significators)</div>' +
+                        (cuspRows ? '<table><thead><tr><th>कस्प</th><th>राशि</th><th>अंश</th><th>राशि स्वामी</th><th>नक्षत्र स्वामी</th><th>उप-स्वामी (CSL)</th><th>सूक्ष्म स्वामी (SSL)</th></tr></thead><tbody>' + cuspRows + '</tbody></table>' : '') +
+                        (kpPlRows ? '<div class="sub-heading">केपी ग्रह सिग्निफिकेटर तालिका</div><table><thead><tr><th>ग्रह</th><th>राशि व अंश</th><th>RL</th><th>NL</th><th>SL</th><th>SSL</th><th>कार्येश भाव</th></tr></thead><tbody>' + kpPlRows + '</tbody></table>' : '') +
+                        ((window.VyasKPApex && typeof window.VyasKPApex.buildPdfSectionHtml === 'function') ? window.VyasKPApex.buildPdfSectionHtml(chart) : '');
+                }
+
+                var jaiminiHtml = '';
+                if (chart && chart.jaimini && chart.jaimini.karakas) {
+                    var jRows = '';
+                    var kList = Array.isArray(chart.jaimini.karakas) ? chart.jaimini.karakas : Object.values(chart.jaimini.karakas);
+                    var seenAbbr = {};
+                    for (var ji = 0; ji < kList.length; ji++) {
+                        var jk = kList[ji];
+                        if (!jk || !jk.karaka || seenAbbr[jk.abbr]) continue;
+                        seenAbbr[jk.abbr] = true;
+                        jRows += '<tr><td><b>' + (jk.abbr || '-') + '</b></td><td>' + (jk.karaka || '-') + '</td><td><b>' + (jk.planet || '-') + '</b></td><td>' + (jk.sign || '-') + '</td><td style="font-family:monospace;">' + (jk.deg || '-') + '</td><td>' + (jk.signification || '-') + '</td></tr>';
+                    }
+                    jaiminiHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">सप्तम खण्ड: जैमिनी सूत्र एवं सप्त चर कारक (Jaimini Karakas & Karakamsha)</div>' +
+                        '<div class="info-grid" style="margin-bottom:14px;">' +
+                        '<div class="info-item"><b>आत्मकारक (Atmakaraka):</b> ' + (chart.jaimini.atmakaraka || '-') + '</div>' +
+                        '<div class="info-item"><b>कारकांश लग्न (Karakamsha):</b> ' + (chart.jaimini.karakamsha || '-') + '</div>' +
+                        '</div>' +
+                        '<table><thead><tr><th>संकेत</th><th>कारक</th><th>ग्रह</th><th>राशि</th><th>अंश</th><th>शास्त्रीय कारकत्व</th></tr></thead><tbody>' + jRows + '</tbody></table>';
+                }
+
+                var sphutasHtml = '';
+                if (chart && chart.sphutas) {
+                    var sNames = {
+                        indu_lagna: "इन्दु लग्न (Indu Lagna)",
+                        sri_lagna: "श्री लग्न (Sri Lagna)",
+                        hora_lagna: "होरा लग्न (Hora Lagna)",
+                        ghatika_lagna: "घटिका लग्न (Ghatika Lagna)",
+                        gulika: "गुलिक स्फुट (Gulika)",
+                        mandi: "मांदि स्फुट (Mandi)",
+                        beejasphuta: "बीज स्फुट (Beeja Sphuta)",
+                        bhrigu_bindu: "भृगु बिन्दु (Bhrigu Bindu)"
+                    };
+                    var spRows = '';
+                    var spKeys = Object.keys(chart.sphutas);
+                    for (var spi = 0; spi < spKeys.length; spi++) {
+                        var spk = spKeys[spi];
+                        var spv = chart.sphutas[spk];
+                        if (!spv) continue;
+                        spRows += '<tr><td><b>' + (sNames[spk] || spk) + '</b></td><td>' + (spv.sign_hi || spv.sign || '-') + '</td><td style="font-family:monospace;">' + (spv.dms || '-') + '</td><td>भाव ' + (spv.house || '-') + '</td></tr>';
+                    }
+                    if (spRows) {
+                        sphutasHtml = '<div class="section-title">अष्टम खण्ड: विशेष लग्न एवं सूक्ष्म खगोलीय स्फुट (Sensitive Sphutas)</div>' +
+                            '<table><thead><tr><th>विशेष लग्न / स्फुट</th><th>राशि</th><th>स्पष्ट अंश</th><th>भाव</th></tr></thead><tbody>' + spRows + '</tbody></table>';
+                    }
+                }
+
+                var dashaTimelineHtml = '';
+                var timeline = (dasha && dasha.timeline && dasha.timeline.length > 0) ? dasha.timeline : null;
+                if (timeline) {
+                    var dRows = '';
+                    for (var di = 0; di < timeline.length; di++) {
+                        var dt = timeline[di];
+                        dRows += '<tr><td><b>' + dt.lord + ' महादशा</b></td><td>' + dt.start + '</td><td>' + dt.end + '</td><td>' + (dt.years || '-') + ' वर्ष</td></tr>';
+                    }
+                    dashaTimelineHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">नवम खण्ड: सम्पूर्ण १२०-वर्षीय विंशोत्तरी महादशा चक्र</div>' +
+                        '<table><thead><tr><th>महादशा स्वामी</th><th>आरम्भ वर्ष</th><th>समाप्ति वर्ष</th><th>अवधि</th></tr></thead><tbody>' + dRows + '</tbody></table>';
+                }
+
+                var nadiHtml = '';
+                if (chart && chart.nadi && chart.nadi.combinations && chart.nadi.combinations.length > 0) {
+                    nadiHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">दशम खण्ड: भृगु नन्दी नाड़ी एवं १-५-९ त्रिकोण योग</div>';
+                    for (var ni = 0; ni < chart.nadi.combinations.length; ni++) {
+                        var nc = chart.nadi.combinations[ni];
+                        nadiHtml += '<div class="card-box"><b>✦ ' + nc.title + '</b> (' + nc.relation + ')<br>' +
+                            '<i style="color:#854d0e;">"' + nc.sutra + '"</i><p style="margin:6px 0 0 0;">' + nc.impact + '</p></div>';
+                    }
+                }
+
+                var bhavasHtml = '';
+                var bhavasList = (chart && chart.predictions && chart.predictions.bhavas) ? chart.predictions.bhavas : [];
+                if (bhavasList.length > 0) {
+                    bhavasHtml = '<div class="page-break"></div>' +
+                        '<div class="section-title">एकादश खण्ड: द्वादश भाव सम्पूर्ण जीवन फलादेश (12 Houses Comprehensive Predictions)</div>';
+                    for (var bhi = 0; bhi < bhavasList.length; bhi++) {
+                        var bh = bhavasList[bhi];
+                        if (bhi > 0 && bhi % 2 === 0) bhavasHtml += '<div class="page-break"></div>';
+                        bhavasHtml += '<div class="card-box" style="margin-bottom:18px; page-break-inside:avoid;">' +
+                            '<div style="font-size:16px; font-weight:800; color:#1e3a8a; border-bottom:1.5px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;">' +
+                            'भाव ' + bh.bhava_num + ': ' + bh.title +
+                            '</div>' +
+                            '<div style="display:flex; gap:18px; font-size:13px; color:#475569; margin-bottom:10px;">' +
+                            '<span><b>स्थित राशि:</b> ' + bh.rashi + '</span>' +
+                            '<span><b>भावेश (स्वामी):</b> ' + bh.lord + '</span>' +
+                            '<span><b>भाव वर्ग:</b> ' + bh.strength_type + '</span>' +
+                            '</div>' +
+                            '<p style="margin:0; font-size:14.5px; line-height:1.85; color:#1e293b;">' + bh.analysis + '</p>' +
+                            '</div>';
+                    }
+                }
+
+                var essayHtml = '';
+                try {
+                    if (window.VyasDaivagyaVision && window.VyasDaivagyaVision.synthesizeConsolidatedPhalitEssay) {
+                        essayHtml = '<div class="page-break"></div>' +
+                            '<div class="section-title">द्वादश खण्ड: आचार्य व्यास १०-अध्यायीय सम्पूर्ण वैदिक फलित महा-निबंध</div>' +
+                            '<div class="print-essay">' + window.VyasDaivagyaVision.synthesizeConsolidatedPhalitEssay(chart) + '</div>';
+                    }
+                } catch (e) { }
+
+                var sutrasHtml = '';
+                try {
+                    if (window.VyasDaivagyaVision && window.VyasDaivagyaVision.generateExhaustiveSutraAnalysis) {
+                        var allSutras = window.VyasDaivagyaVision.generateExhaustiveSutraAnalysis(chart) || [];
+                        if (allSutras.length > 0) {
+                            sutrasHtml = '<div class="page-break"></div>' +
+                                '<div class="section-title">त्रयोदश खण्ड: शास्त्रीय सूत्र डेटाबैंक (भृगु संहिता, बृहत्पाराशर, फलदीपिका एवं योग)</div>';
+                            for (var sti = 0; sti < allSutras.length; sti++) {
+                                var st = allSutras[sti];
+                                if (sti > 0 && sti % 4 === 0) sutrasHtml += '<div class="page-break"></div>';
+                                sutrasHtml += '<div class="card-box" style="margin-bottom:14px; page-break-inside:avoid;">' +
+                                    '<div style="font-size:12px; font-weight:800; color:#b45309;">' + (st.system || '') + ' • ' + (st.ref || '') + '</div>' +
+                                    '<div style="font-size:15px; font-weight:800; color:#1e3a8a; margin:4px 0;">' + (st.title || '') + '</div>' +
+                                    (st.shloka ? '<div style="font-style:italic; color:#854d0e; background:#fefce8; padding:6px 10px; border-left:3px solid #ca8a04; margin:6px 0;">"' + st.shloka + '"</div>' : '') +
+                                    '<p style="margin:4px 0 0 0; font-size:14px; color:#1e293b;">' + (st.meaning || '') + '</p>' +
+                                    '</div>';
+                            }
+                        }
+                    }
+                } catch (e) { }
 
                 var html = '<!DOCTYPE html><html><head><title>VYAS ASTRA • ' + prof.name + ' जन्मपत्रिका महा-दस्तावेज़</title>' +
                     '<meta charset="utf-8">' +
                     '<style>' +
-                    '@page { size: A4; margin: 15mm; }' +
-                    'body { font-family: system-ui, -apple-system, sans-serif; color: #1e293b; background: #fff; margin:0; padding:20px; }' +
-                    '.doc-header { text-align:center; border-bottom:2px solid #b45309; padding-bottom:12px; margin-bottom:20px; }' +
-                    '.doc-title { font-size:24px; font-weight:900; color:#1e3a8a; letter-spacing:1px; }' +
-                    '.doc-sub { font-size:12px; color:#b45309; font-weight:700; margin-top:4px; }' +
-                    '.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:20px; }' +
-                    '.info-item { font-size:13px; line-height:1.6; }' +
-                    '.info-item b { color:#0f172a; }' +
-                    '.section-title { font-size:15px; font-weight:800; color:#1e3a8a; border-left:4px solid #b45309; padding-left:8px; margin:20px 0 10px 0; }' +
-                    'table { width:100%; border-collapse:collapse; font-size:12px; }' +
-                    'th { background:#f1f5f9; padding:8px 10px; border-bottom:2px solid #cbd5e1; text-align:left; color:#334155; }' +
-                    '.dasha-box { background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:12px; font-size:13px; }' +
-                    '@media print { .no-print { display:none; } }' +
+                    '@page { size: A4 portrait; margin: 14mm 15mm; }' +
+                    'body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif; color: #0f172a; background: #ffffff; margin:0; padding:16px; font-size:14.5px; line-height:1.8; }' +
+                    '.page-break { page-break-before: always; break-before: page; }' +
+                    '.doc-header { text-align:center; border-bottom:3px solid #b45309; padding-bottom:14px; margin-bottom:20px; }' +
+                    '.doc-title { font-size:24px; font-weight:900; color:#1e3a8a; letter-spacing:0.5px; }' +
+                    '.doc-sub { font-size:12.5px; color:#b45309; font-weight:700; margin-top:5px; }' +
+                    '.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:14px 18px; margin-bottom:20px; page-break-inside:avoid; }' +
+                    '.info-item { font-size:14px; line-height:1.7; }' +
+                    '.section-title { font-size:17px; font-weight:800; color:#1e3a8a; border-left:5px solid #b45309; padding-left:12px; margin:20px 0 14px 0; page-break-after:avoid; break-after:avoid; }' +
+                    '.sub-heading { font-size:15px; font-weight:800; color:#854d0e; margin:16px 0 8px 0; page-break-after:avoid; }' +
+                    '.card-box { background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #b45309; border-radius:8px; padding:12px 16px; margin-bottom:12px; page-break-inside:avoid; }' +
+                    'table { width:100%; border-collapse:collapse; font-size:13px; page-break-inside:avoid; margin-bottom:18px; }' +
+                    'th { background:#f1f5f9; padding:8px 10px; border:1px solid #cbd5e1; text-align:left; color:#1e3a8a; font-weight:800; }' +
+                    'td { padding:7px 10px; border:1px solid #e2e8f0; color:#0f172a; }' +
+                    '.dasha-box { background:#fef3c7; border:1.5px solid #f59e0b; border-radius:10px; padding:14px 18px; font-size:14px; margin-bottom:20px; page-break-inside:avoid; }' +
+                    '.chart-pair { display:flex; justify-content:space-around; align-items:flex-start; flex-wrap:wrap; gap:16px; margin:14px 0 22px 0; page-break-inside:avoid; }' +
+                    '.chart-card { text-align:center; background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; }' +
+                    '.chart-label { font-size:14px; font-weight:800; color:#1e3a8a; margin-bottom:6px; }' +
+                    '.print-essay, .print-essay * { color:#1e293b !important; text-shadow:none !important; box-shadow:none !important; }' +
+                    '.print-essay [style*="background"] { background:#f8fafc !important; border-color:#cbd5e1 !important; }' +
+                    '.print-essay h3 { font-size:19px !important; color:#1e3a8a !important; }' +
+                    '.print-essay h4 { font-size:16px !important; color:#854d0e !important; border-bottom:2px solid #b45309 !important; padding-bottom:6px !important; margin:16px 0 10px 0 !important; page-break-after:avoid; }' +
+                    '.print-essay p, .print-essay li, .print-essay div { font-size:14px !important; line-height:1.8 !important; }' +
+                    '.print-essay > div > div { page-break-inside:avoid; margin-bottom:16px !important; border:1px solid #cbd5e1 !important; border-radius:8px !important; padding:14px !important; }' +
+                    '@media print { .no-print { display:none !important; } }' +
                     '</style></head><body>' +
-                    '<div class="no-print" style="margin-bottom:15px; text-align:right;">' +
-                    '<button onclick="window.print()" style="padding:10px 20px; background:#1e3a8a; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">🖨️ अभी प्रिंट / PDF सेव करें (Print to PDF)</button>' +
+                    '<div class="no-print" style="margin-bottom:15px; text-align:right; position:sticky; top:10px; z-index:99;">' +
+                    '<button onclick="window.print()" style="padding:12px 24px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.2);">🖨️ सम्पूर्ण महा-दस्तावेज़ प्रिंट / PDF सेव करें (Print to PDF)</button>' +
                     '</div>' +
                     '<div class="doc-header">' +
-                    '<div class="doc-title">✦ व्यास अस्त्र • वैदिक कुण्डली महा-शोध ग्रंथ ✦</div>' +
-                    '<div class="doc-sub">Vedic Yield Astronomy Systems • NASA JPL & Swiss Ephemeris 0.001″ High-Precision Standard</div>' +
-                    '<div style="margin-top:6px; font-size:12px; color:#1e3a8a; font-weight:700;">संस्थापक (Founder): <b style="color:#b45309;">निखिल व्यास</b> • M.A. (ज्योतिष), LL.B • पाली (राजस्थान) • 📞 9414121172 • ✉️ inikhilvyas@gmail.com • 🌐 vyasastro.in</div>' +
+                    '<div style="font-size:14px; color:#b45309; font-weight:800;">|| श्री गणेशाय नमः ||</div>' +
+                    '<div class="doc-title">✦ व्यास अस्त्र • वैदिक कुण्डली महा-शोध ग्रंथ (VIP PRO) ✦</div>' +
+                    '<div class="doc-sub">Vedic Yield Astronomy Systems • NASA JPL DE431/441 & Swiss Ephemeris 0.001″ Standard</div>' +
+                    '<div style="margin-top:8px; font-size:13px; color:#1e3a8a; font-weight:700;">संस्थापक: <b style="color:#b45309;">निखिल व्यास</b> • M.A. (ज्योतिष), LL.B • पाली (राजस्थान) • 📞 9414121172 • ✉️ inikhilvyas@gmail.com • 🌐 vyasastro.in</div>' +
                     '</div>' +
                     '<div class="info-grid">' +
                     '<div class="info-item"><b>जातक का नाम:</b> ' + (prof.name || 'अतिथि') + '</div>' +
-                    '<div class="info-item"><b>लग्न राशि:</b> ' + (prof.asc_sign || 'मेष') + ' लग्न</div>' +
+                    '<div class="info-item"><b>लग्न राशि:</b> ' + (prof.asc_sign || 'मेष') + ' (' + (prof.asc_dms || '') + ')</div>' +
                     '<div class="info-item"><b>जन्म दिनांक:</b> ' + (prof.dob || '2000-01-01') + '</div>' +
-                    '<div class="info-item"><b>चन्द्र राशि:</b> ' + (prof.moon_sign || 'वृश्चिक') + '</div>' +
-                    '<div class="info-item"><b>जन्म समय:</b> ' + (prof.tob || '12:00 PM') + ' (12-घंटे प्रारूप)</div>' +
+                    '<div class="info-item"><b>चन्द्र राशि:</b> ' + (prof.moon_sign || '-') + '</div>' +
+                    '<div class="info-item"><b>जन्म समय:</b> ' + (prof.tob || '12:00 PM') + '</div>' +
                     '<div class="info-item"><b>जन्म स्थान:</b> ' + (prof.city || 'नई दिल्ली') + '</div>' +
+                    '<div class="info-item"><b>अयनांश (Ayanamsa):</b> ' + (prof.ayanamsa_dms || 'लाहिड़ी चित्रपक्ष') + '</div>' +
+                    '<div class="info-item"><b>गणना पद्धति:</b> ' + (prof.house_system || 'श्रीपति / Placidus KP') + '</div>' +
                     '</div>' +
-                    '<div class="section-title">वर्तमान सक्रिय विंशोत्तरी 5-स्तरीय दशा कालखंड</div>' +
+                    '<div class="section-title">प्रथम खण्ड: वर्तमान सक्रिय विंशोत्तरी ५-स्तरीय दशा कालखंड</div>' +
                     '<div class="dasha-box">' +
-                    '<b>महादशा:</b> ' + (dasha.md || 'शुक्र') + ' &nbsp;➔&nbsp; ' +
-                    '<b>अन्तर्दशा:</b> ' + (dasha.ad || 'शनि') + ' &nbsp;➔&nbsp; ' +
-                    '<b>प्रत्यन्तर्दशा:</b> ' + (dasha.pd || 'मंगल') + ' &nbsp;➔&nbsp; ' +
-                    '<b>सूक्ष्मदशा:</b> ' + (dasha.sd || 'चन्द्र') + ' &nbsp;➔&nbsp; ' +
-                    '<b>प्राणदशा:</b> ' + (dasha.pr || 'बुध') + '<br>' +
-                    '<span style="font-size:11px; color:#78350f;">सक्रिय दशा समाप्ति कालखंड: ' + (dasha.end_year || '2027') + ' • सूक्ष्म खगोलीय मान</span>' +
+                    '<b>महादशा:</b> ' + (dasha.md || '-') + ' &nbsp;➔&nbsp; ' +
+                    '<b>अन्तर्दशा:</b> ' + (dasha.ad || '-') + ' &nbsp;➔&nbsp; ' +
+                    '<b>प्रत्यन्तर्दशा:</b> ' + (dasha.pd || '-') + ' &nbsp;➔&nbsp; ' +
+                    '<b>सूक्ष्मदशा:</b> ' + (dasha.sd || '-') + ' &nbsp;➔&nbsp; ' +
+                    '<b>प्राणदशा:</b> ' + (dasha.pr || '-') + '<br>' +
+                    '<span style="font-size:13px; color:#78350f; font-weight:700;">सक्रिय दशा समाप्ति कालखंड: ' + (dasha.end_year || '2027') + '</span>' +
                     '</div>' +
-                    '<div class="section-title">खगोलीय स्पष्ट ग्रह स्थिति एवं नक्षत्र तालिका</div>' +
-                    '<table><thead><tr><th>ग्रह</th><th>राशि</th><th>स्पष्ट अंश</th><th>नक्षत्र</th><th>भाव</th><th>अवस्था</th></tr></thead>' +
+                    ((d1Svg || d9Svg) ? '<div class="page-break"></div><div class="section-title">द्वितीय खण्ड: जन्म लग्न (D-1) एवं नवमांश (D-9) चक्र</div><div class="chart-pair">' +
+                        (d1Svg ? '<div class="chart-card"><div class="chart-label">✦ D-1 जन्म लग्न कुण्डली</div>' + d1Svg + '</div>' : '') +
+                        (d9Svg ? '<div class="chart-card"><div class="chart-label">✦ D-9 नवमांश कुण्डली</div>' + d9Svg + '</div>' : '') +
+                        '</div>' : '') +
+                    ((d10Svg || chalitSvg || d60Svg) ? '<div class="page-break"></div><div class="section-title">तृतीय खण्ड: दशमांश (D-10), भाव चलित एवं षष्ट्यंश (D-60) चक्र</div><div class="chart-pair">' +
+                        (d10Svg ? '<div class="chart-card"><div class="chart-label">✦ D-10 दशमांश (कर्म)</div>' + d10Svg + '</div>' : '') +
+                        (chalitSvg ? '<div class="chart-card"><div class="chart-label">✦ भाव चलित चक्र</div>' + chalitSvg + '</div>' : '') +
+                        (d60Svg ? '<div class="chart-card"><div class="chart-label">✦ D-60 षष्ट्यंश (प्रारब्ध)</div>' + d60Svg + '</div>' : '') +
+                        (d2Svg ? '<div class="chart-card"><div class="chart-label">✦ D-2 होरा (धन)</div>' + d2Svg + '</div>' : '') +
+                        (d7Svg ? '<div class="chart-card"><div class="chart-label">✦ D-7 सप्तमांश (संतान)</div>' + d7Svg + '</div>' : '') +
+                        (d12Svg ? '<div class="chart-card"><div class="chart-label">✦ D-12 द्वादशांश</div>' + d12Svg + '</div>' : '') +
+                        '</div>' : '') +
+                    '<div class="page-break"></div>' +
+                    '<div class="section-title">खगोलीय स्पष्ट ग्रह स्थिति, नक्षत्र एवं केपी उप-स्वामी तालिका</div>' +
+                    '<table><thead><tr><th>ग्रह</th><th>राशि</th><th>स्पष्ट अंश</th><th>नक्षत्र (पद)</th><th>भाव</th><th>RL / NL / SL</th><th>अवस्था</th></tr></thead>' +
                     '<tbody>' + pRows + '</tbody></table>' +
-                    '<div style="margin-top:25px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:11px; color:#64748b; text-align:center;">' +
-                    'प्रमाणित दस्तावेज़ • संस्थापक: निखिल व्यास (M.A. ज्योतिष, LL.B, पाली राजस्थान) • 📞 9414121172 • inikhilvyas@gmail.com • vyasastro.in • सर्वाधिकार सुरक्षित' +
+                    shadbalaHtml +
+                    '<div class="page-break"></div>' +
+                    '<div class="section-title">पंचम खण्ड: सर्वाष्टकवर्ग (SAV: ' + totalSav + ' बिंदु) एवं भिन्नाष्टकवर्ग (BAV)</div>' +
+                    '<table><tr>' + savH1to12 + '</tr></table>' +
+                    (bavRowsHtml ? '<div class="sub-heading">भिन्नाष्टकवर्ग (BAV) १२ राशियों में ग्रह बिंदु</div><table><thead><tr><th>ग्रह</th><th>मेष</th><th>वृष</th><th>मिथुन</th><th>कर्क</th><th>सिंह</th><th>कन्या</th><th>तुला</th><th>वृश्चि</th><th>धनु</th><th>मकर</th><th>कुंभ</th><th>मीन</th><th>योग</th></tr></thead><tbody>' + bavRowsHtml + '</tbody></table>' : '') +
+                    (pindaHtml ? '<div class="sub-heading">शोध्य पिण्ड तालिका (Shodhya Pindas)</div><table><thead><tr><th>ग्रह</th><th>राशि पिण्ड</th><th>ग्रह पिण्ड</th><th>कुल शोध्य पिण्ड</th></tr></thead><tbody>' + pindaHtml + '</tbody></table>' : '') +
+                    kpHtml +
+                    jaiminiHtml +
+                    sphutasHtml +
+                    dashaTimelineHtml +
+                    nadiHtml +
+                    bhavasHtml +
+                    essayHtml +
+                    sutrasHtml +
+                    '<div class="page-break"></div>' +
+                    '<div style="margin-top:40px; padding:24px; border:2px solid #b45309; border-radius:12px; background:#fefce8; text-align:center; page-break-inside:avoid;">' +
+                    '<div style="font-size:19px; font-weight:900; color:#1e3a8a; margin-bottom:10px;">✦ आधिकारिक शोधपीठ प्रमाणीकरण एवं मुहर ✦</div>' +
+                    '<div style="font-size:14.5px; color:#334155; line-height:1.85; max-width:650px; margin:0 auto 18px;">' +
+                    'यह सम्पूर्ण जन्मपत्रिका महा-दस्तावेज़ व्यास अस्त्र (Vedic Yield Astronomy Systems) के 0.001″ नासा JPL एवं स्विस एफिमेरिस गणितीय इंजन तथा आचार्य व्यास (v12.0) गुरुकुल दैवज्ञ तर्क प्रणाली द्वारा पूर्णतः परीक्षित एवं प्रमाणित है।' +
+                    '</div>' +
+                    '<div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:20px; margin-top:20px; border-top:1px dashed #ca8a04; padding-top:16px;">' +
+                    '<div><span style="font-size:13px; color:#64748b;">संस्थापक:</span><br><b style="font-size:15px; color:#0f172a;">निखिल व्यास (M.A. ज्योतिष, LL.B)</b><br><span style="font-size:12px; color:#64748b;">पाली, राजस्थान • 9414121172</span></div>' +
+                    '<div><span style="font-size:13px; color:#64748b;">शोधपीठ प्रमाणन:</span><br><b style="font-size:16px; color:#1e3a8a;">व्यास अस्त्र वैदिक शोध संस्थान</b><br><span style="font-size:12px; color:#64748b;">vyasastro.in</span></div>' +
+                    '<div><span style="font-size:13px; color:#64748b;">सत्यापन स्थिति:</span><br><span style="background:#16a34a; color:#fff; padding:3px 12px; border-radius:12px; font-size:12px; font-weight:800;">100% NASA JPL शुद्ध</span></div>' +
+                    '</div></div>' +
+                    '<div style="margin-top:25px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:12px; color:#64748b; text-align:center;">' +
+                    'प्रमाणित शोध दस्तावेज़ • संस्थापक: निखिल व्यास (पाली, राजस्थान) • सम्पर्क: 9414121172 • inikhilvyas@gmail.com • vyasastro.in' +
                     '</div></body></html>';
 
                 printWin.document.open();
@@ -7032,13 +7673,17 @@
                             parsed.email === 'nikhil@gmail.com' ||
                             parsed.email === 'user@gmail.com' ||
                             parsed.email === 'user@vyasastro.in' ||
-                            (parsed.name && parsed.name.indexOf('वैदिक जातक') !== -1)) {
+                            parsed.email === 'pro.member@vyasastro.in' ||
+                            String(parsed.sub).indexOf('vyas_vip_') === 0 ||
+                            (parsed.name && (parsed.name.indexOf('वैदिक जातक') !== -1 || parsed.name.indexOf('सत्यापित VIP जातक') !== -1))) {
                             console.warn("Purged unverified or simulated user profile:", parsed);
                             localStorage.removeItem('vyas_google_user');
                             localStorage.removeItem('vyas_g_jwt');
                             this.googleUser = null;
                         } else {
                             this.googleUser = parsed;
+                            var selfAuth = this;
+                            setTimeout(function () { if (selfAuth.syncCloudProfiles) selfAuth.syncCloudProfiles(); }, 250);
                         }
                         this.updateGoogleAuthUI();
                     } else {
@@ -7116,25 +7761,6 @@
                 }
             },
 
-            enableGuestProAccess: function (userName) {
-                var name = userName || "सत्यापित VIP जातक";
-                this.googleUser = {
-                    name: name,
-                    email: "pro.member@vyasastro.in",
-                    sub: "vyas_vip_" + Date.now(),
-                    isVerified: true,
-                    isPro: true,
-                    picture: "logo_icon.png"
-                };
-                try {
-                    localStorage.setItem('vyas_google_user', JSON.stringify(this.googleUser));
-                } catch (e) { }
-                this.updateGoogleAuthUI();
-                this.closeModals();
-                if (window.Android && typeof window.Android.showToast === 'function') {
-                    window.Android.showToast("✨ VIP PRO सदस्यता सक्रिय!");
-                }
-            },
 
             handleOAuthDeepLink: function (dataUrl) {
                 try {
@@ -7193,9 +7819,9 @@
                     "&nonce=" + encodeURIComponent(state) +
                     "&prompt=select_account";
 
-                // If running inside Android Native App WebView, launch system browser and close modal
+                // If running inside Android Native App WebView, launch hosted GIS OAuth bridge on vyasastro.in
                 if (window.Android && typeof window.Android.openExternalUrl === 'function') {
-                    window.Android.openExternalUrl(authUrl);
+                    window.Android.openExternalUrl("https://vyasastro.in/oauth-mobile.html");
                     self.closeModals();
                     if (window.Android.showToast) {
                         window.Android.showToast("Google साइन-इन हेतु ब्राउज़र खोला गया है...");
@@ -7354,15 +7980,84 @@
                 if (this.activeChartData) {
                     this.loadProfile();
                     this.renderChart(this.currentVarga || 'd1');
-
                     this.renderPlanetTable();
                     this.renderPredictions();
                     this.renderDashaTree();
-                } else {
-                    this.openNewProfileModal();
                 }
 
-                alert("✓ स्वागतम् " + this.googleUser.name + " जी! Google प्रमाणीकरण सफल। PRO एक्सेस सक्रिय है।");
+                // Sync saved Kundlis from Hostinger Cloud Vault for this Google email
+                this.syncCloudProfiles(true);
+                alert("✓ स्वागतम् " + this.googleUser.name + " जी! Google प्रमाणीकरण सफल। आपकी सुरक्षित कुण्डलियाँ क्लाउड से लोड की जा रही हैं...");
+            },
+
+            syncCloudProfiles: async function (autoLoadIfEmpty) {
+                try {
+                    if (!this.googleUser || !this.googleUser.email) return [];
+                    var email = String(this.googleUser.email).toLowerCase().trim();
+                    var custom = [];
+                    var fam = [];
+                    try { custom = JSON.parse(localStorage.getItem('vyas_custom_profiles') || '[]') || []; } catch (e) { }
+                    try { fam = JSON.parse(localStorage.getItem('vyas_family_vault') || '[]') || []; } catch (e) { }
+
+                    // Deduplicate local profiles
+                    var localMap = {};
+                    var localList = [];
+                    custom.concat(fam).forEach(function (p) {
+                        if (!p || !p.name || !p.dob) return;
+                        var key = (String(p.name).trim() + '|' + String(p.dob).trim()).toLowerCase();
+                        if (!localMap[key]) {
+                            localMap[key] = true;
+                            localList.push({
+                                name: p.name,
+                                dob: p.dob,
+                                tob: p.tob || '12:00 PM',
+                                city: p.city || 'Pali, Rajasthan',
+                                gender: p.gender || 'Male',
+                                asc_sign: p.asc_sign || '',
+                                lat: p.lat || null,
+                                lon: p.lon || null,
+                                tz: p.tz || 5.5
+                            });
+                        }
+                    });
+
+                    var resp = await fetch("https://vyasastro.in/api/kundli_vault.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email: email, action: "merge", profiles: localList })
+                    });
+                    if (!resp.ok) return localList;
+                    var data = await resp.json();
+                    if (data && data.success && Array.isArray(data.profiles)) {
+                        var merged = data.profiles;
+                        try {
+                            localStorage.setItem('vyas_custom_profiles', JSON.stringify(merged));
+                            localStorage.setItem('vyas_user_vault_' + email, JSON.stringify(merged));
+                        } catch (e) { }
+
+                        if (!this.activeChartData && merged.length > 0 && typeof this.computeMathematicalKundli === 'function') {
+                            var first = merged[0];
+                            var chart = this.computeMathematicalKundli(first.name, first.dob, first.tob || '12:00 PM', first.city || '', first.gender || 'Male', first.lat, first.lon);
+                            if (chart) {
+                                this.activeChartData = chart;
+                                this.activeChart = chart;
+                                try { localStorage.setItem('vyas_active_profile', JSON.stringify(chart)); } catch (e) { }
+                                this.loadProfile();
+                                this.renderChart(this.currentVarga || 'd1');
+                                this.renderPlanetTable();
+                                this.renderPredictions();
+                                this.renderDashaTree();
+                                if (typeof this.renderAshtakavarga === 'function') this.renderAshtakavarga();
+                            }
+                        } else if (autoLoadIfEmpty && !this.activeChartData && merged.length === 0) {
+                            this.openNewProfileModal();
+                        }
+                        return merged;
+                    }
+                } catch (err) {
+                    console.warn("Cloud vault sync error:", err);
+                }
+                return [];
             },
 
             signOutGoogleUser: function () {
@@ -7544,15 +8239,26 @@
                         var saved = localStorage.getItem('vyas_active_profile');
                         if (saved) {
                             chart = JSON.parse(saved);
-                            if (chart && (!chart._engine_ver || chart._engine_ver < 5.2 || (chart.kp && chart.kp.cusps && chart.kp.cusps.length >= 2 && chart.kp.cusps[0].deg === chart.kp.cusps[1].deg))) {
-                                if (chart.profile && chart.profile.dob && typeof this.computeMathematicalKundli === 'function') {
-                                    chart = this.computeMathematicalKundli(chart.profile.name, chart.profile.dob, chart.profile.tob || '12:00', chart.profile.city || '', chart.profile.gender || 'Male', chart.profile.lat, chart.profile.lon);
+                            var needsRecompute = !chart || !chart._engine_ver || chart._engine_ver < 7.0;
+                            if (chart && chart.profile) {
+                                var p = chart.profile;
                                 }
+                            if (needsRecompute && chart && chart.profile && chart.profile.dob && typeof this.computeMathematicalKundli === 'function') {
+                                chart = this.computeMathematicalKundli(chart.profile.name, chart.profile.dob, chart.profile.tob || '12:00 PM', chart.profile.city || '', chart.profile.gender || 'Male', chart.profile.lat, chart.profile.lon);
+                                localStorage.setItem('vyas_active_profile', JSON.stringify(chart));
                             }
                         }
                     } catch (e) { }
                 }
-                if (chart && chart.profile && chart.profile.name && chart.profile.name !== 'अतिथि जातक (Guest)') {
+                // Do NOT pre-seed any personal Kundli when logged out; purge leaked pre-seed if unauthenticated
+                if (chart && chart.profile && chart.profile.name === 'निखिल व्यास (Nikhil Vyas)' && !this.googleUser) {
+                    chart = null;
+                    try { localStorage.removeItem('vyas_active_profile'); } catch (e) { }
+                }
+                if (chart && chart.profile && chart.profile.name === 'अतिथि जातक (Guest)') {
+                    chart = null;
+                }
+                if (chart && chart.profile && chart.profile.name) {
                     this.activeChartData = chart;
                     this.activeChart = chart;
                 } else {
@@ -8448,6 +9154,10 @@
                     }
                 }
 
+                if (window.VyasKPApex && typeof window.VyasKPApex.renderPanel === 'function') {
+                    try { window.VyasKPApex.renderPanel(this.activeChartData || (window.AUTHENTIC_BUNDLE || null), 'kpStellarApexMobileBox'); } catch (e) { console.warn('KP Apex mobile error:', e); }
+                }
+
                 var kp = (this.activeChartData && this.activeChartData.kp && this.activeChartData.kp.cusps) ? this.activeChartData.kp : (window.AUTHENTIC_BUNDLE ? window.AUTHENTIC_BUNDLE.kp : null);
                 var cBody = document.getElementById('mKpCuspsBody') || document.getElementById('kpCuspsTableBody');
                 if (cBody) {
@@ -9112,7 +9822,17 @@
                     if (fam) familyProfiles = JSON.parse(fam);
                 } catch (e) { }
 
-                var allProfiles = customProfiles.concat(familyProfiles);
+                var seenMap = {};
+                var allProfiles = [];
+                customProfiles.concat(familyProfiles).forEach(function (p) {
+                    if (!p || !p.name) return;
+                    var k = (String(p.name).trim() + '|' + String(p.dob || '').trim()).toLowerCase();
+                    if (!seenMap[k]) {
+                        seenMap[k] = true;
+                        allProfiles.push(p);
+                    }
+                });
+                this._cachedSavedProfiles = allProfiles;
 
                 if (allProfiles.length > 0) {
                     for (var i = 0; i < allProfiles.length; i++) {
@@ -9122,7 +9842,7 @@
                             '<b style="color:var(--primary); font-size:0.95rem;">' + (p.name || 'सुरक्षित जातक') + '</b><br>' +
                             '<span style="font-size:0.82rem; color:var(--text-muted);">' + (p.dob || '') + ' ' + (p.tob || '') + ' • ' + (p.city || '') + '</span>' +
                             '</div>' +
-                            '<button onclick="VyasMobile.loadFamilyMember(' + i + '); VyasMobile.closeModals();" class="gold-btn" style="padding:6px 14px; font-size:0.84rem; font-weight:700; border-radius:8px;">लोड करें</button>' +
+                            '<button onclick="VyasMobile.loadCombinedProfile(' + i + '); VyasMobile.closeModals();" class="gold-btn" style="padding:6px 14px; font-size:0.84rem; font-weight:700; border-radius:8px;">लोड करें</button>' +
                             '</div>';
                     }
                 } else {
@@ -9133,13 +9853,39 @@
                         '</div>';
                 }
                 html += '<div style="margin-top:14px;">' +
-                    '<button onclick="VyasMobile.openNewProfileModal(); VyasMobile.closeModals();" class="gold-btn" style="width:100%; padding:12px; font-size:0.95rem; font-weight:700; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:8px;">' +
+                    '<button onclick="VyasMobile.closeModals(); VyasMobile.openNewProfileModal();" class="gold-btn" style="width:100%; padding:12px; font-size:0.95rem; font-weight:700; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:8px;">' +
                     '<span>+</span> नई कुण्डली प्रविष्ट करें' +
                     '</button>' +
                     '</div>';
 
                 list.innerHTML = html;
-                modal.style.display = 'flex';
+                this.closeModals();
+                modal.classList.add('active');
+                modal.style.setProperty('display', 'flex', 'important');
+                if (this.googleUser && this.googleUser.email && typeof this.syncCloudProfiles === 'function' && !this._cloudRefreshedInModal) {
+                    var selfM = this;
+                    this._cloudRefreshedInModal = true;
+                    this.syncCloudProfiles(false).then(function () {
+                        setTimeout(function () { selfM._cloudRefreshedInModal = false; }, 3000);
+                    });
+                }
+            },
+
+            loadCombinedProfile: function (index) {
+                var list = this._cachedSavedProfiles || [];
+                var p = list[index];
+                if (!p) return;
+                var chart = p.chartData || this.computeMathematicalKundli(p.name, p.dob, p.tob || '12:00 PM', p.city || '', p.gender || 'Male', p.lat, p.lon);
+                if (!chart) return;
+                this.activeChartData = chart;
+                this.activeChart = chart;
+                try { localStorage.setItem('vyas_active_profile', JSON.stringify(chart)); } catch (e) { }
+                this.loadProfile();
+                this.renderChart(this.currentVarga || 'd1');
+                this.renderPlanetTable();
+                this.renderPredictions();
+                this.renderDashaTree();
+                if (typeof this.renderAshtakavarga === 'function') this.renderAshtakavarga();
             },
 
 
@@ -9894,11 +10640,19 @@
                 document.getElementById('m_inp_dob').value = prof.dob || "";
 
                 var tobVal = prof.tob || "";
-                var mMatch = tobVal.match(/^(\d+:\d+(?::\d+)?)\s*(AM|PM)?$/i);
+                var mMatch = tobVal.match(/^(\d+):(\d+)(?::(\d+))?\s*(AM|PM)?$/i);
                 if (mMatch) {
-                    document.getElementById('m_inp_tob').value = mMatch[1] || "";
-                    if (mMatch[2]) {
-                        document.getElementById('m_inp_ampm').value = mMatch[2].toUpperCase();
+                    var rh = parseInt(mMatch[1], 10);
+                    var rm = mMatch[2] || "00";
+                    if (rh > 12) {
+                        document.getElementById('m_inp_tob').value = (rh - 12 < 10 ? "0" + (rh - 12) : (rh - 12)) + ":" + rm;
+                        document.getElementById('m_inp_ampm').value = "PM";
+                    } else if (rh === 12) {
+                        document.getElementById('m_inp_tob').value = "12:" + rm;
+                        document.getElementById('m_inp_ampm').value = mMatch[4] ? mMatch[4].toUpperCase() : "PM";
+                    } else {
+                        document.getElementById('m_inp_tob').value = (rh < 10 ? "0" + rh : rh) + ":" + rm;
+                        document.getElementById('m_inp_ampm').value = mMatch[4] ? mMatch[4].toUpperCase() : "AM";
                     }
                 } else {
                     document.getElementById('m_inp_tob').value = tobVal;
@@ -9911,7 +10665,9 @@
                     if (typeof prof.lon === 'number' && !isNaN(prof.lon)) cityInp.setAttribute('data-lon', prof.lon);
                 }
                 document.getElementById('m_inp_gender').value = prof.gender || "Male";
+                this.closeModals();
                 m.classList.add('active');
+                m.style.setProperty('display', 'flex', 'important');
             },
 
             openNewProfileModal() {
@@ -9984,8 +10740,19 @@
 
                 try {
                     var saved = JSON.parse(localStorage.getItem('vyas_custom_profiles') || '[]');
-                    saved.push(newChart.profile);
+                    saved.unshift(newChart.profile);
                     localStorage.setItem('vyas_custom_profiles', JSON.stringify(saved));
+                    if (typeof this.syncCloudProfiles === 'function') {
+                        this.syncCloudProfiles(false);
+                    }
+                    try {
+                        var req = indexedDB.open('VyasKundliVaultDB', 1);
+                        req.onupgradeneeded = function (e) { if (!e.target.result.objectStoreNames.contains('vault')) e.target.result.createObjectStore('vault', { keyPath: 'k' }); };
+                        req.onsuccess = function (e) {
+                            var tx = e.target.result.transaction('vault', 'readwrite');
+                            tx.objectStore('vault').put({ k: 'vyas_custom_profiles', v: JSON.stringify(saved), ts: Date.now() });
+                        };
+                    } catch (e) {}
                 } catch (e) { }
 
                 this.loadProfile();
@@ -10260,7 +11027,6 @@
                         mn = cleanTp[1] || 0;
                     }
                 }
-
                 // 1. Julian Day & Epoch T (TT)
                 var decHr = hr + mn / 60.0 - tz;
                 var y = mo <= 2 ? yr - 1 : yr;
@@ -11126,7 +11892,7 @@
                 }
 
                 var finalBundle = {
-                    _engine_ver: 6.0,
+                    _engine_ver: 7.0,
                     bhavat_bhavam: (typeof window !== 'undefined' && window.VyasBhavatBhavam && typeof window.VyasBhavatBhavam.evaluateAll === 'function') ? window.VyasBhavatBhavam.evaluateAll({ charts: builtCharts, planet_table: pTable, kp: { cusps: kpCusps, planets: kpPlanets } }) : null,
                     profile: {
                         name: name, dob: dobStr, tob: tobStr, city: cityStr, gender: gender,
@@ -11201,6 +11967,10 @@
 
                 try {
                     var resp = await window.VyasAIEngine.askSage(text, this.activeChartData);
+                    if (resp && this.activeChartData && window.VyasKPApex && typeof window.VyasKPApex.buildAIContext === 'function') {
+                        var kpMobCtx = window.VyasKPApex.buildAIContext(this.activeChartData, text);
+                        if (kpMobCtx && kpMobCtx.htmlCard) resp += kpMobCtx.htmlCard;
+                    }
                     var elem = document.getElementById(thinkId);
                     if (elem) elem.innerHTML = resp;
                 } catch (e) {
@@ -11234,7 +12004,185 @@
 
             window.VyasMobile = VyasMobile;
             VyasMobile.init();
+            setTimeout(function () { selectMobilePillar('today', true); initVyasMobileDailyNotifications(window.VyasMobile); }, 1200);
+            setInterval(function () { initVyasMobileDailyNotifications(window.VyasMobile); }, 1800000);
         });
+
+        var M_PILLAR_MAP = {
+            today: ['home', 'transit', 'prashna'],
+            charts: ['kundli', 'shadbala', 'ashtakavarga', 'vargas', 'sphutas'],
+            predictions: ['dasha', 'predictions', 'kp', 'bhavatbhavam', 'nadi', 'jaimini', 'lalkitab', 'remedies'],
+            tools: ['pdf', 'match']
+        };
+
+        function selectMobilePillar(pillarKey, skipTabSwitch) {
+            try {
+                var btns = document.querySelectorAll('#mPillarBar .m-pillar-btn');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('active', btns[i].getAttribute('data-pillar') === pillarKey);
+                }
+                var allowed = M_PILLAR_MAP[pillarKey] || [];
+                var subBtns = document.querySelectorAll('#mScrollTabBar .tab-btn');
+                var firstKey = null;
+                for (var j = 0; j < subBtns.length; j++) {
+                    var key = subBtns[j].getAttribute('data-tab') || '';
+                    var show = allowed.indexOf(key) !== -1;
+                    subBtns[j].style.display = show ? 'inline-flex' : 'none';
+                    if (show && !firstKey) firstKey = key;
+                }
+                if (!skipTabSwitch && firstKey && window.VyasMobile && typeof VyasMobile.switchTab === 'function') {
+                    VyasMobile.switchTab(firstKey);
+                }
+            } catch (e) { }
+        }
+
+        window.__mIsEnglish = false;
+        function toggleMobileLanguage() {
+            window.__mIsEnglish = !window.__mIsEnglish;
+            var isEn = window.__mIsEnglish;
+            var lt = document.getElementById('mLangText');
+            if (lt) lt.textContent = isEn ? 'HI' : 'EN';
+            var mTabs = {
+                home: ['होम / राशिफल', 'Home / Daily'], kundli: ['लग्न चक्र', 'Lagna Chart'],
+                shadbala: ['षड्बल सामर्थ्य', 'Shadbala'], match: ['36 गुण मिलान', '36 Guna Match'],
+                prashna: ['1-249 होरारी प्रश्न', '1-249 Prashna'], remedies: ['रत्न व अचूक उपाय', 'Remedies'],
+                sphutas: ['विशेष लग्न व स्फुट', 'Special Sphutas'], dasha: ['विंशोत्तरी 5-स्तरीय दशा', '5-Tier Dasha'],
+                predictions: ['12 भाव फलादेश', '12 Houses'], ashtakavarga: ['अष्टकवर्ग (SAV 337)', 'Ashtakavarga'],
+                transit: ['गोचर व साढ़ेसाती', 'Transits'], vargas: ['षोडशवर्ग (16 चक्र)', '16 Vargas'],
+                kp: ['केपी कृष्णमूर्ति पद्धति', 'KP System'], bhavatbhavam: ['भावात् भावम् (144 संयोजन)', 'Bhavat Bhavam'],
+                nadi: ['भृगु नंदी नाड़ी', 'BNN Nadi'], jaimini: ['जैमिनी चर दशा', 'Jaimini'],
+                lalkitab: ['लाल किताब फरमान', 'Lal Kitab'], pdf: ['56-पेज PDF', '56-Page PDF']
+            };
+            var btns = document.querySelectorAll('#mScrollTabBar .tab-btn');
+            for (var i = 0; i < btns.length; i++) {
+                var k = btns[i].getAttribute('data-tab');
+                if (k && mTabs[k]) btns[i].querySelector('span').textContent = isEn ? mTabs[k][1] : mTabs[k][0];
+            }
+            var mPhrases = [
+                ['आज', 'Today'], ['कुण्डली', 'Charts'], ['फलित', 'Predictions'], ['रिपोर्ट/टूल्स', 'Reports/Tools'],
+                ['+ नई', '+ New'], ['लॉगिन', 'Login'], ['कुण्डलियाँ', 'Charts']
+            ];
+            var els = document.querySelectorAll('.m-pillar-btn, .hdr-pill-btn span');
+            for (var j = 0; j < els.length; j++) {
+                var t = (els[j].textContent || '').trim();
+                for (var p = 0; p < mPhrases.length; p++) {
+                    if (isEn && t === mPhrases[p][0]) { els[j].textContent = mPhrases[p][1]; break; }
+                    if (!isEn && t === mPhrases[p][1]) { els[j].textContent = mPhrases[p][0]; break; }
+                }
+            }
+        }
+
+        function initVyasMobileDailyNotifications(appRef) {
+            try {
+                var now = new Date();
+                var hr = now.getHours();
+                var slot = (hr >= 21) ? '9pm' : (hr >= 7 ? '7am' : '9pm');
+                var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate() + '_' + slot;
+                var chart = (appRef && (appRef.activeChart || appRef.activeChartData)) ? (appRef.activeChart || appRef.activeChartData) : (window.AUTHENTIC_BUNDLE || null);
+                var prof = (chart && chart.profile) ? chart.profile : { name: 'जातक', asc_sign: 'मेष', moon_sign: 'वृश्चिक' };
+                var dasha = (chart && chart.active_dasha) ? chart.active_dasha : {};
+                var dashaStr = [dasha.md, dasha.ad, dasha.pd, dasha.sd].filter(Boolean).join(' → ') || 'विंशोत्तरी दशा सक्रिय';
+
+                var fallback9pmTitle = '🌙 कल का दैनिक पंचांग एवं व्यक्तिगत भविष्यफल';
+                var fallback9pmBody = prof.name + ' (' + (prof.asc_sign || 'मेष') + ' लग्न • ' + (prof.moon_sign || '') + ' राशि) • सूक्ष्म दशा: ' + dashaStr;
+                var fallback7amTitle = '☀️ आज का प्रातःकालीन पंचांग एवं व्यक्तिगत भविष्यफल';
+                var fallback7amBody = fallback9pmBody;
+
+                function syncNativeBridge(t9, b9, t7, b7) {
+                    try {
+                        if (window.VyasNativeBridge && typeof window.VyasNativeBridge.syncDailyNotifications === 'function') {
+                            window.VyasNativeBridge.syncDailyNotifications(t9, b9, t7, b7);
+                        }
+                    } catch (e) {}
+                }
+
+                function showMobileBanner(title, body) {
+                    if (localStorage.getItem('vyas_m_notif_seen_' + todayKey)) return;
+                    var old = document.getElementById('vyasMobileDailyBanner');
+                    if (old) old.remove();
+                    var div = document.createElement('div');
+                    div.id = 'vyasMobileDailyBanner';
+                    div.style.cssText = 'position:fixed;bottom:74px;left:12px;right:12px;z-index:99999;background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border:1.5px solid #d4af37;border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,0.55);';
+                    div.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
+                        '<b style="color:#f6e05e;font-size:13px;">🔔 ' + title + '</b>' +
+                        '<button onclick="localStorage.setItem(\'vyas_m_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasMobileDailyBanner\').remove();" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>' +
+                        '</div>' +
+                        '<div style="font-size:12px;line-height:1.55;color:#e2e8f0;white-space:pre-line;">' + body + '</div>' +
+                        '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
+                        '<button onclick="if(window.VyasMobile&&VyasMobile.switchTab)VyasMobile.switchTab(\'daily\');localStorage.setItem(\'vyas_m_notif_seen_' + todayKey + '\',\'1\');this.closest(\'#vyasMobileDailyBanner\').remove();" style="background:#d4af37;color:#0f172a;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;">पंचांग व भविष्यफल देखें</button>' +
+                        '</div>';
+                    document.body.appendChild(div);
+                }
+
+                syncNativeBridge(fallback9pmTitle, fallback9pmBody, fallback7amTitle, fallback7amBody);
+                fetch('https://raw.githubusercontent.com/vyasbilawas-ctrl/vyas-astrology/main/data/daily_notifications_feed.json', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (feed) {
+                        window.__mVyasNotifFeed = feed;
+                        renderMobileNotifDrawer(feed, prof, dashaStr);
+                        var s9 = (feed && feed.slots && feed.slots['9pm']) ? feed.slots['9pm'] : null;
+                        var s7 = (feed && feed.slots && feed.slots['7am']) ? feed.slots['7am'] : null;
+                        var cur = (slot === '9pm' ? s9 : s7) || (feed && feed.latest ? feed.latest : null);
+                        syncNativeBridge(
+                            (s9 && s9.title) ? s9.title : fallback9pmTitle,
+                            (s9 && s9.short_body) ? s9.short_body : fallback9pmBody,
+                            (s7 && s7.title) ? s7.title : fallback7amTitle,
+                            (s7 && s7.short_body) ? s7.short_body : fallback7amBody
+                        );
+                        showMobileBanner(
+                            (cur && cur.title) ? cur.title : (slot === '9pm' ? fallback9pmTitle : fallback7amTitle),
+                            (cur && cur.short_body) ? cur.short_body : fallback7amBody
+                        );
+                    })
+                    .catch(function () {
+                        renderMobileNotifDrawer(null, prof, dashaStr);
+                        showMobileBanner(slot === '9pm' ? fallback9pmTitle : fallback7amTitle, fallback7amBody);
+                    });
+            } catch (e) { }
+        }
+
+        function ensureMobileNotifDrawer() {
+            var dr = document.getElementById('mVyasNotifDrawer');
+            if (!dr) {
+                dr = document.createElement('div');
+                dr.id = 'mVyasNotifDrawer';
+                dr.className = 'm-notif-drawer';
+                document.body.appendChild(dr);
+            }
+            return dr;
+        }
+
+        function renderMobileNotifDrawer(feed, prof, dashaStr) {
+            var dr = ensureMobileNotifDrawer();
+            var s7 = (feed && feed.slots && feed.slots['7am']) ? feed.slots['7am'] : null;
+            var s9 = (feed && feed.slots && feed.slots['9pm']) ? feed.slots['9pm'] : null;
+            var pName = (prof && prof.name) ? prof.name : 'जातक';
+            var lagna = (prof && prof.asc_sign) ? prof.asc_sign : 'मेष';
+            dr.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:8px;margin-bottom:10px;">' +
+                '<div style="font-weight:800;font-size:13.5px;color:#d4af37;">🔔 दैनिक पंचांग व भविष्यफल अलर्ट</div>' +
+                '<button onclick="toggleMobileNotifDrawer()" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>' +
+                '</div>' +
+                '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:10px;margin-bottom:8px;">' +
+                '<div style="font-size:11.5px;font-weight:800;color:#fbbf24;margin-bottom:4px;">☀️ प्रातः 7:00 AM • आज का पंचांग व फलित</div>' +
+                '<div style="font-size:12px;line-height:1.55;">' + (s7 ? (s7.short_body + (s7.festival ? '<br>🎊 <b>पर्व:</b> ' + s7.festival : '')) : (pName + ' (' + lagna + ' लग्न) • दशा: ' + dashaStr)) + '</div>' +
+                '</div>' +
+                '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:10px;margin-bottom:10px;">' +
+                '<div style="font-size:11.5px;font-weight:800;color:#60a5fa;margin-bottom:4px;">🌙 रात्रि 9:00 PM • कल का पूर्व-संध्या अलर्ट</div>' +
+                '<div style="font-size:12px;line-height:1.55;">' + (s9 ? (s9.short_body + (s9.festival ? '<br>🎊 <b>पर्व:</b> ' + s9.festival : '')) : ('कल के पंचांग, नवतारा व सर्वतोभद्र वेध की तैयारी')) + '</div>' +
+                '</div>' +
+                '<button onclick="if(window.VyasMobile&&VyasMobile.switchTab)VyasMobile.switchTab(\'daily\');toggleMobileNotifDrawer();" style="width:100%;padding:9px;background:linear-gradient(135deg,#e6c775,#c59b27);color:#0f172a;border:none;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;">पूरा पंचांग व राशिफल देखें</button>';
+        }
+
+        function toggleMobileNotifDrawer() {
+            var dr = ensureMobileNotifDrawer();
+            var isOpen = dr.style.display === 'block';
+            dr.style.display = isOpen ? 'none' : 'block';
+            var badge = document.getElementById('mVyasBellBadge');
+            if (!isOpen && badge) badge.style.display = 'none';
+            if (!isOpen && !dr.innerHTML) {
+                renderMobileNotifDrawer(window.__mVyasNotifFeed || null, { name: 'जातक', asc_sign: 'मेष' }, 'विंशोत्तरी दशा सक्रिय');
+            }
+        }
     </script>
 
     <!-- GOOGLE VIP SIGN-IN MODAL (MOBILE) -->
@@ -11291,11 +12239,6 @@
                     <span>Google खाते से साइन-इन करें</span>
                 </button>
 
-                <!-- 1-Click Instant PRO VIP Access -->
-                <button type="button" onclick="VyasMobile.enableGuestProAccess()"
-                    style="width:100%; margin-top:10px; background:linear-gradient(135deg, #d4af37, #b8860b); border:none; border-radius:24px; padding:11px 16px; color:#030712; font-weight:800; font-size:0.86rem; cursor:pointer; box-shadow:0 2px 8px rgba(212,175,55,0.35);">
-                    ✨ 1-क्लिक त्वरित प्रो एक्सेस (VIP Mode)
-                </button>
 
                 <button type="button" onclick="VyasMobile.closeModals()"
                     style="width:100%; margin-top:10px; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.25); border-radius:24px; padding:10px 16px; color:#cbd5e1; font-weight:600; font-size:0.82rem; cursor:pointer;">
@@ -11862,6 +12805,95 @@
     <script src="../js/vyas_treatise_engine.js"
         onerror="this.onerror=null;this.src='/js/vyas_treatise_engine.js';"></script>
     <script src="/js/vyas_swipe_navigation.js"></script>
+
+<script>
+(function () {
+    var _syncTimer = null;
+    function parseRgb(str) {
+        if (!str) return null;
+        var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+        if (!m) return null;
+        return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    }
+    function lum(c) {
+        return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+    }
+    window.vyasSyncThemeSurfaces = function () {
+        var isLight = (document.documentElement.getAttribute('data-theme') === 'light') ||
+                      (document.body && document.body.getAttribute('data-theme') === 'light');
+        var nodes = document.querySelectorAll('section, div, table, thead, tbody, tr, th, td, nav, header, footer, aside, article, p, span, b, strong, h1, h2, h3, h4, label, li, button, input, select, textarea');
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.closest && el.closest('svg')) continue;
+            if (el.classList && (el.classList.contains('gold-btn') || el.classList.contains('badge-tag') || el.classList.contains('badge-exalted'))) continue;
+
+            if (isLight) {
+                var cs = window.getComputedStyle(el);
+                var bg = parseRgb(cs.backgroundColor);
+                if (bg && bg.a > 0.35 && lum(bg) < 0.22) {
+                    if (!el.hasAttribute('data-vyas-orig-bg')) {
+                        el.setAttribute('data-vyas-orig-bg', el.style.background || '');
+                        el.setAttribute('data-vyas-orig-bgc', el.style.backgroundColor || '');
+                    }
+                    var tag = el.tagName;
+                    var targetBg = (tag === 'TH' || tag === 'THEAD') ? '#F1EDE2' : (tag === 'TD' || tag === 'TR' ? 'transparent' : '#FFFFFF');
+                    el.style.setProperty('background', targetBg, 'important');
+                    el.style.setProperty('background-color', targetBg, 'important');
+                    if (el.style.borderColor || cs.borderTopWidth !== '0px') {
+                        el.style.setProperty('border-color', 'rgba(180, 134, 11, 0.24)', 'important');
+                    }
+                }
+                var fg = parseRgb(cs.color);
+                if (fg && fg.a > 0.4 && lum(fg) > 0.68) {
+                    if (!el.hasAttribute('data-vyas-orig-col')) {
+                        el.setAttribute('data-vyas-orig-col', el.style.color || '');
+                    }
+                    el.style.setProperty('color', '#0F172A', 'important');
+                }
+            } else {
+                if (el.hasAttribute('data-vyas-orig-bg')) {
+                    el.style.background = el.getAttribute('data-vyas-orig-bg');
+                    el.style.backgroundColor = el.getAttribute('data-vyas-orig-bgc');
+                    el.style.removeProperty('border-color');
+                    el.removeAttribute('data-vyas-orig-bg');
+                    el.removeAttribute('data-vyas-orig-bgc');
+                }
+                if (el.hasAttribute('data-vyas-orig-col')) {
+                    el.style.color = el.getAttribute('data-vyas-orig-col');
+                    el.removeAttribute('data-vyas-orig-col');
+                }
+            }
+        }
+    };
+    function scheduleSync() {
+        clearTimeout(_syncTimer);
+        _syncTimer = setTimeout(window.vyasSyncThemeSurfaces, 80);
+    }
+    window.addEventListener('DOMContentLoaded', function () {
+        scheduleSync();
+        var obs = new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+                if (muts[i].attributeName === 'data-theme' || muts[i].type === 'childList') {
+                    scheduleSync();
+                    break;
+                }
+            }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        if (document.body) {
+            obs.observe(document.body, { attributes: true, attributeFilter: ['data-theme'], childList: true, subtree: true });
+        }
+    });
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.tab-btn, .m-pillar-btn, .nav-tab, .pillar-btn, #mThemeToggle, #themeToggleBtn, [data-tab], [data-pillar]')) {
+            setTimeout(window.vyasSyncThemeSurfaces, 60);
+        }
+    });
+})();
+</script>
+
+    <script src="../js/kp-stellar-apex.js"></script>
+    <script src="../js/vyas_drishti_inspector.js?v=1.0"></script>
 </body>
 
 </html>

@@ -9820,7 +9820,7 @@
                     var isGreeting = /^(hi|hello|hey|namaste|pranam|नमस्ते|प्रणाम|हेलो|हाय|बात करनी|kaise ho|कैसे हो)/i.test(q.trim());
                     var isFollowUp = /^(kab|kaise|kyon|upay|aur|detail|haan|ji|yes|next|कब|कैसे|क्यों|उपाय|और बताओ|विस्तार|हाँ|जी)/i.test(q.trim());
 
-                    var SVG_CHAT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:5px; color:var(--accent-gold);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+                    var SVG_CHAT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-4px; margin-right:7px; color:var(--accent-gold); filter:drop-shadow(0 0 4px rgba(212,175,55,0.4));"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 
                     if (!activeChart || !activeChart.profile || !activeChart.profile.dob) {
                         var noChartMsg = SVG_CHAT + "<b>नमस्ते! मैं व्यास अस्त्र AI ज्योतिष सहायक हूँ।</b><br>" +
@@ -14951,7 +14951,7 @@
 
             loadKalapurushaChart() {
                 localStorage.removeItem('vyas_active_profile');
-                this.activeChartData = (typeof SAMPLE_BUNDLE !== 'undefined') ? SAMPLE_BUNDLE : null;
+                this.activeChartData = null;
                 this.loadStoredProfile();
                 this.renderChart('d1');
                 this.renderPlanetTable();

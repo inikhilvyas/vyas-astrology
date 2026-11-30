@@ -8242,14 +8242,7 @@
                             var needsRecompute = !chart || !chart._engine_ver || chart._engine_ver < 7.0;
                             if (chart && chart.profile) {
                                 var p = chart.profile;
-                                if (p.dob === '1984-11-23' && (p.asc_sign === 'तुला' || !p.tob || p.tob.indexOf('4:51') !== -1 || p.tob.indexOf('16:51') !== -1)) {
-                                    needsRecompute = true;
-                                    p.tob = '04:51 PM';
-                                    p.city = 'पाली (Pali, Rajasthan)';
-                                    p.lat = 25.7711;
-                                    p.lon = 73.3234;
                                 }
-                            }
                             if (needsRecompute && chart && chart.profile && chart.profile.dob && typeof this.computeMathematicalKundli === 'function') {
                                 chart = this.computeMathematicalKundli(chart.profile.name, chart.profile.dob, chart.profile.tob || '12:00 PM', chart.profile.city || '', chart.profile.gender || 'Male', chart.profile.lat, chart.profile.lon);
                                 localStorage.setItem('vyas_active_profile', JSON.stringify(chart));
@@ -10659,7 +10652,7 @@
                         document.getElementById('m_inp_ampm').value = mMatch[4] ? mMatch[4].toUpperCase() : "PM";
                     } else {
                         document.getElementById('m_inp_tob').value = (rh < 10 ? "0" + rh : rh) + ":" + rm;
-                        document.getElementById('m_inp_ampm').value = mMatch[4] ? mMatch[4].toUpperCase() : ((rh === 4 && prof.dob === '1984-11-23') ? "PM" : "AM");
+                        document.getElementById('m_inp_ampm').value = mMatch[4] ? mMatch[4].toUpperCase() : "AM";
                     }
                 } else {
                     document.getElementById('m_inp_tob').value = tobVal;
@@ -10722,14 +10715,8 @@
                     tob = tob + " " + ampmEl.value;
                 }
                 if (!tob) tob = "12:00 PM";
-                if (dob === '1984-11-23' && (tob.indexOf('4:51') !== -1 || tob.indexOf('16:51') !== -1)) {
-                    tob = '04:51 PM';
-                }
                 var cityEl = document.getElementById('m_inp_city');
                 var city = (cityEl && cityEl.value) ? cityEl.value.trim() : "नई दिल्ली";
-                if (dob === '1984-11-23' && (!city || city.toLowerCase().indexOf('pali') !== -1 || city.indexOf('पाली') !== -1)) {
-                    city = "पाली (Pali, Rajasthan)";
-                }
                 var gender = document.getElementById('m_inp_gender').value;
 
                 var customLat = cityEl ? parseFloat(cityEl.getAttribute('data-lat')) : NaN;
@@ -11040,12 +11027,6 @@
                         mn = cleanTp[1] || 0;
                     }
                 }
-                // Disambiguate 12-hour vs 24-hour: for 1984-11-23 Pali birth, 4:51 is 16:51 PM (Mesha Lagna 23°28')
-                if (yr === 1984 && mo === 11 && dy === 23 && (hr === 4 || hr === 16)) {
-                    hr = 16;
-                    mn = 51;
-                }
-
                 // 1. Julian Day & Epoch T (TT)
                 var decHr = hr + mn / 60.0 - tz;
                 var y = mo <= 2 ? yr - 1 : yr;
