@@ -101,7 +101,8 @@
             // Build model directly from the active Varga (D-9, D-10, etc.)
             var planets = {};
             for (var vh = 1; vh <= 12; vh++) {
-                var arr = vargaHouses[String(vh)] || vargaHouses[vh] || [];
+                var rawH = vargaHouses[String(vh)] || vargaHouses[vh];
+                var arr = Array.isArray(rawH) ? rawH : (rawH && Array.isArray(rawH.planets) ? [rawH.sign || vh].concat(rawH.planets) : []);
                 if (arr.length > 0) {
                     var rNum = parseInt(arr[0], 10);
                     if (!isNaN(rNum) && rNum >= 1 && rNum <= 12) {
