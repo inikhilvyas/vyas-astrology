@@ -3513,7 +3513,7 @@
                 <div class="vyas-tools-menu" id="vyasToolsMenu" onclick="this.style.display='none';">
                     <button class="vyas-tools-item" onclick="VyasDesktop.openFamilyVaultModal()">👥 परिवार वॉल्ट</button>
                     <button class="vyas-tools-item" onclick="VyasDesktop.openBTRModal()">⏱️ BTR समय सुधार</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openShareCardModal()">✨ शेयर कार्ड बनाएं</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openShareCardModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>शेयर कार्ड बनाएं</button>
                     <button class="vyas-tools-item" onclick="VyasDesktop.openProModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2.1"><polygon points="6 3 18 3 22 9 12 21 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="21" x2="8" y2="9"/><line x1="12" y1="21" x2="16" y2="9"/></svg>PRO सदस्यता</button>
                 </div>
             </div>
@@ -3937,7 +3937,7 @@
                             </div>
                             <div
                                 style="background:var(--bg-card); border:1px solid var(--border-subtle); padding:10px; border-radius:8px;">
-                                <b style="font-size:0.80rem; color:var(--primary-navy);">❤️ संबंध व परिवार
+                                <b style="font-size:0.80rem; color:var(--primary-navy);"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#ec4899" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>संबंध व परिवार
                                     (Relationships)</b>
                                 <p style="font-size:0.74rem; color:var(--text-secondary); margin-top:4px;"
                                     id="dhRelationsText">
@@ -3946,7 +3946,7 @@
                             </div>
                             <div
                                 style="background:var(--bg-card); border:1px solid var(--border-subtle); padding:10px; border-radius:8px;">
-                                <b style="font-size:0.80rem; color:var(--primary-navy);">🌿 स्वास्थ्य एवं ऊर्जा
+                                <b style="font-size:0.80rem; color:var(--primary-navy);"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>स्वास्थ्य एवं ऊर्जा
                                     (Health)</b>
                                 <p style="font-size:0.74rem; color:var(--text-secondary); margin-top:4px;"
                                     id="dhHealthText">
@@ -8217,8 +8217,8 @@
                     // SPECIAL CHAPTER: Goodh Diagnostics Matrix
                     if (diag) {
                         var gHtml = (gHits.length > 0) ?
-                            ('<div style="margin-top:6px; padding:8px 12px; background:rgba(239,68,68,0.12); border-left:3px solid #ef4444; border-radius:6px; font-size:0.88rem; color:#fca5a5;">⚠️ <b>' + gHits.map(function (g) { return g.planet + ': ' + g.insight_hi; }).join('<br>') + '</b></div>') :
-                            ('<div style="color:#34D399; font-size:0.86rem; margin-top:4px;">✅ कोई ग्रह जल-अग्नि गण्डान्त सन्धि पर नहीं है। चेतना संतुलित व स्थिर है।</div>');
+                            ('<div style="margin-top:6px; padding:8px 12px; background:rgba(239,68,68,0.12); border-left:3px solid #ef4444; border-radius:6px; font-size:0.88rem; color:#fca5a5;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><b>' + gHits.map(function (g) { return g.planet + ': ' + g.insight_hi; }).join('<br>') + '</b></div>') :
+                            ('<div style="color:#34D399; font-size:0.86rem; margin-top:4px;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>कोई ग्रह जल-अग्नि गण्डान्त सन्धि पर नहीं है। चेतना संतुलित व स्थिर है।</div>');
 
                         var dHtml = (dagdha.length > 0) ?
                             ('<span style="color:#F59E0B; font-weight:700;">' + dagdha.join(' • ') + '</span>') :
@@ -8336,7 +8336,7 @@
                         'रोगेश (६ठे भाव के स्वामी) <b>' + d6Lord + '</b> हैं। २२वें द्रेष्काण (खरेश) के अधिपति <b>' + khara.drekkana_22_lord + '</b> हैं तथा ६४वें नवांश स्वामी <b>' + khara.navamsha_64_lord + '</b> हैं।' +
                         '</p>' +
                         '<div style="background:rgba(239,68,68,0.08); border-left:3px solid #EF4444; padding:10px 14px; border-radius:6px; color:#FCA5A5;">' +
-                        '⚠️ <b>संवेदनशील अंग व अंग-सुरक्षा:</b> ' + (khara.protective_guidance_hi || ('लग्नेश व खरेश की स्थिति अनुसार उदर, रक्तचाप अथवा वात-विकार के प्रति सतर्क रहें। नियमित प्राणायाम व आहार संतुलन अनिवार्य है।')) +
+                        '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><b>संवेदनशील अंग व अंग-सुरक्षा:</b> ' + (khara.protective_guidance_hi || ('लग्नेश व खरेश की स्थिति अनुसार उदर, रक्तचाप अथवा वात-विकार के प्रति सतर्क रहें। नियमित प्राणायाम व आहार संतुलन अनिवार्य है।')) +
                         '</div>' +
                         '</div>';
 
@@ -8373,7 +8373,7 @@
                         '</div>' +
                         '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">' +
                         '<div style="background:rgba(15,23,42,0.7); border:1px solid rgba(52,211,153,0.3); border-radius:8px; padding:12px 14px;">' +
-                        '<b style="color:#34D399; font-size:0.90rem;">🌟 १. ऊर्जा वर्धन (Vardhana — Amplification):</b><br>' +
+                        '<b style="color:#34D399; font-size:0.90rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>१. ऊर्जा वर्धन (Vardhana — Amplification):</b><br>' +
                         '<span style="font-size:0.78rem; color:#94A3B8;">लग्नेश, भाग्येश एवं योगकारक शक्तियों का संवर्धन:</span>' +
                         '<ul style="margin:6px 0 0 0; padding-left:16px; font-size:0.84rem; line-height:1.65; color:#E2E8F0;">' +
                         '<li>प्रातः सूर्योदय पूर्व जागरण, तांबे के पात्र से भगवान सूर्यनारायण को कुंकुम-युक्त अर्घ्य तथा नित्य <i>आदित्य हृदय स्तोत्र</i> का १ पाठ।</li>' +
@@ -9387,7 +9387,7 @@
                     var sunObj = pMap["सूर्य"] || { sign: "अज्ञात", house: 1, dignity: "सम" };
 
                     return "<div class='shastra-verdict-box' style='background:rgba(212,175,55,0.06); border-left:3px solid var(--accent-gold); padding:12px; margin-bottom:12px;'>" +
-                        "<span style='color:var(--accent-gold); font-weight:700; font-size:0.85rem;'>🏛️ शासन, राजनीति व उच्च पद प्राप्ति मीमांसा (Political & Executive Authority)</span>" +
+                        "<span style='color:var(--accent-gold); font-weight:700; font-size:0.85rem;'><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>शासन, राजनीति व उच्च पद प्राप्ति मीमांसा (Political & Executive Authority)</span>" +
                         "</div>" +
                         "<b>१. शास्त्रीय आधार एवं आपकी कुण्डली के प्रत्यक्ष निर्देशांक:</b><br>" +
                         "• <i>" + this.shastras.bphs + " (दशम भाव मीमांसा):</i> आपकी कुण्डली में दशम भाव में <b>" + l10.sign + "</b> राशि है जिसके स्वामी <b>" + l10.lord + "</b> हैं। दशम भाव में स्थित ग्रह: <b>" + h10Text + "</b>।<br>" +
@@ -9407,7 +9407,7 @@
                     var h6Text = h6Planets.length > 0 ? h6Planets.map(function (p) { return p.name + " (" + p.sign + ")"; }).join(", ") : "रिक्त";
 
                     return "<div class='shastra-verdict-box' style='background:rgba(59,130,246,0.06); border-left:3px solid #3b82f6; padding:12px; margin-bottom:12px;'>" +
-                        "<span style='color:#60a5fa; font-weight:700; font-size:0.85rem;'>💼 करियर, व्यापार विस्तार व पदोन्नति समय (Career Elevation & Enterprise Matrix)</span>" +
+                        "<span style='color:#60a5fa; font-weight:700; font-size:0.85rem;'><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>करियर, व्यापार विस्तार व पदोन्नति समय (Career Elevation & Enterprise Matrix)</span>" +
                         "</div>" +
                         "<b>१. शास्त्रीय आधार एवं प्रत्यक्ष कर्म भाव स्थिति:</b><br>" +
                         "• <i>" + this.shastras.phaladeepika + " (कर्मभावाध्याय):</i> आपकी कुण्डली में दशम कर्म भाव में <b>" + l10.sign + "</b> राशि है जिसके अधिपति <b>" + l10.lord + "</b> हैं। दशम भाव में ग्रह: <b>" + h10Text + "</b>।<br>" +
@@ -9427,7 +9427,7 @@
                     var jup = pMap["गुरु"] || { sign: "अज्ञात", house: 1, dignity: "सम" };
 
                     return "<div class='shastra-verdict-box' style='background:rgba(16,185,129,0.06); border-left:3px solid #10b981; padding:12px; margin-bottom:12px;'>" +
-                        "<span style='color:#34d399; font-weight:700; font-size:0.85rem;'>💰 आर्थिक समृद्धि, धन लाभ व संपत्ति योग (Dhana Yogas & Asset Vault)</span>" +
+                        "<span style='color:#34d399; font-weight:700; font-size:0.85rem;'><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>आर्थिक समृद्धि, धन लाभ व संपत्ति योग (Dhana Yogas & Asset Vault)</span>" +
                         "</div>" +
                         "<b>१. शास्त्रीय आधार एवं धन-लाभ भाव स्थिति:</b><br>" +
                         "• <i>" + this.shastras.bphs + " (धनयोगाध्याय):</i> आपकी कुण्डली में द्वितीय (धन) भाव में <b>" + l2.sign + "</b> राशि (स्वामी: <b>" + l2.lord + "</b>) तथा एकादश (लाभ) भाव में <b>" + l11.sign + "</b> राशि (स्वामी: <b>" + l11.lord + "</b>) है।<br>" +
@@ -9462,7 +9462,7 @@
                     var h8Text = h8Planets.length > 0 ? h8Planets.map(function (p) { return p.name; }).join(", ") : "रिक्त";
 
                     return "<div class='shastra-verdict-box' style='background:rgba(16,185,129,0.06); border-left:3px solid #10b981; padding:12px; margin-bottom:12px;'>" +
-                        "<span style='color:#34d399; font-weight:700; font-size:0.85rem;'>🌿 स्वास्थ्य, जीवनी शक्ति व आरोग्य मीमांसा (Vitality & Health Shielder)</span>" +
+                        "<span style='color:#34d399; font-weight:700; font-size:0.85rem;'><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>स्वास्थ्य, जीवनी शक्ति व आरोग्य मीमांसा (Vitality & Health Shielder)</span>" +
                         "</div>" +
                         "<b>१. शास्त्रीय स्वास्थ्य परीक्षण:</b><br>" +
                         "• <i>लग्न व लग्नेश:</i> आपका लग्न <b>" + lagna + "</b> है जिसके स्वामी <b>" + l1.lord + "</b> हैं। लग्नेश का बल मूल जीवनी शक्ति (Vitality) व रोग-प्रतिरोधक क्षमता का मुख्य आधार है।<br>" +
@@ -10145,7 +10145,7 @@
                         ((window.VyasKPApex && typeof window.VyasKPApex.buildAIContext === "function") ? window.VyasKPApex.buildAIContext(activeChart, query).summaryText : ""),
                         "",
                         "═════════════════════════════════════════════════════════════════",
-                        "🏛️ D-10 दशमांश चक्र (DASHAMSHA — करियर, पद, आजीविका व प्रतिष्ठा):",
+                        "<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>D-10 दशमांश चक्र (DASHAMSHA — करियर, पद, आजीविका व प्रतिष्ठा):",
                         (function () {
                             var d10 = (activeChart && activeChart.charts && (activeChart.charts.d10 || activeChart.charts.D10)) ||
                                 (typeof window !== 'undefined' && window.SHODASHAVARGA_DATA && (window.SHODASHAVARGA_DATA.D10 || window.SHODASHAVARGA_DATA.d10)) || null;
@@ -10179,7 +10179,7 @@
                         "═════════════════════════════════════════════════════════════════",
                         drishtiLines.join('\n'),
                         "",
-                        "⚠️ अपरिवर्तनीय शास्त्रीय दृष्टि पाबंदी (STRICT ASPECT LAWS):",
+                        "<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>अपरिवर्तनीय शास्त्रीय दृष्टि पाबंदी (STRICT ASPECT LAWS):",
                         "1. शनिदेव की केवल 3री, 7वीं एवं 10वीं पूर्ण दृष्टि होती है। शनि की 4थी, 5वीं, 8वीं या 9वीं दृष्टि कभी नहीं होती।",
                         "2. मंगलदेव की केवल 4थी, 7वीं व 8वीं दृष्टि होती है।",
                         "3. गुरु, राहु एवं केतु की केवल 5वीं, 7वीं व 9वीं दृष्टि होती है।",
@@ -10187,7 +10187,7 @@
                         "5. केवल और केवल जातक की कुण्डली के दिए गए वास्तविक 'दृष्टि चक्र' में उल्लिखित दृष्टियों के आधार पर ही फलकथन करें। किसी अन्य कुण्डली या पूर्व डेटा को कदापि न जोड़ें।",
                         "═════════════════════════════════════════════════════════════════",
                         "",
-                        "🏛️ आचार्य व्यास (v12.0) गुरुकुल दैवज्ञ तर्क एवं अनिवार्य फलकथन मर्यादा:",
+                        "<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>आचार्य व्यास (v12.0) गुरुकुल दैवज्ञ तर्क एवं अनिवार्य फलकथन मर्यादा:",
                         "1. बहु-वर्गीय परीक्षण एवं पोर्टफोलियो प्रधानता नियम (Portfolio Primacy Rule):",
                         "   - लग्न (D-1) का उच्च या बली ग्रह केवल तभी स्थायी फल देगा जब वह संबंधित वर्ग (D-9/D-10) में भी बली हो।",
                         "   - यदि दशमेश D-1 में उच्च हो पर दशमांश (D-10) में नीच/त्रिक हो तो फल विलंबित व कड़े संघर्ष के बाद ही मिलेगा।",
@@ -10202,7 +10202,7 @@
                         "   ⏱️ ५. काल-खंड: यह फल कब फलीभूत होगा? (Timeline via Vimshottari & Double Transit Guru-Shani 2026-2027)।",
                         "",
                         "3. सर्व-दोष निवारण महायंत्र: ऊर्जा वर्धन बनाम ऊर्जा शमन (Vardhana vs. Shaman):",
-                        "   - 🌟 ऊर्जा वर्धन (Vardhana): केवल लग्नेश, भाग्येश, पंचमेश व योगकारक के लिए (रत्न/बीज मंत्र/सूर्य अर्घ्य)।",
+                        "   - <svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>ऊर्जा वर्धन (Vardhana): केवल लग्नेश, भाग्येश, पंचमेश व योगकारक के लिए (रत्न/बीज मंत्र/सूर्य अर्घ्य)।",
                         "   - 🛡️ ऊर्जा शमन (Shaman): केवल त्रिक भाव (६/८/१२), खरेश व राहु-केतु के लिए (सप्तधान्य/काले कुत्ते को रोटी/तिल दान/महामृत्युंजय)।",
                         "",
                         "4. भाषा अत्यंत आदरपूर्ण, विद्वतापूर्ण, शास्त्रीय एवं निर्भीक हो (Zero Sycophancy)। सत्य का दर्पण दिखाएं किंतु जातक को आशा एवं आध्यात्मिक संबल दें।",
@@ -12380,7 +12380,7 @@
                     '<div style="font-size:14px; color:#b45309; font-weight:800;">|| श्री गणेशाय नमः ||</div>' +
                     '<div class="doc-title">✦ व्यास अस्त्र • वैदिक कुण्डली महा-शोध ग्रंथ (VIP PRO) ✦</div>' +
                     '<div class="doc-sub">Vedic Yield Astronomy Systems • NASA JPL DE431/441 & Swiss Ephemeris 0.001″ Standard</div>' +
-                    '<div style="margin-top:8px; font-size:13px; color:#1e3a8a; font-weight:700;">संस्थापक: <b style="color:#b45309;">निखिल व्यास</b> • M.A. (ज्योतिष), LL.B • पाली (राजस्थान) • 📞 9414121172 • ✉️ inikhilvyas@gmail.com • 🌐 vyasastro.in</div>' +
+                    '<div style="margin-top:8px; font-size:13px; color:#1e3a8a; font-weight:700;">संस्थापक: <b style="color:#b45309;">निखिल व्यास</b> • M.A. (ज्योतिष), LL.B • पाली (राजस्थान) • 9414121172 • inikhilvyas@gmail.com • vyasastro.in</div>' +
                     '</div>' +
                     '<div class="info-grid">' +
                     '<div class="info-item"><b>जातक का नाम:</b> ' + (prof.name || 'अतिथि') + '</div>' +
@@ -14258,7 +14258,7 @@
                         '</div>' +
                         '<div style="background:rgba(59,130,246,0.06); border-left:3px solid ' + statusCol + '; padding:10px 12px; border-radius:6px; font-size:0.78rem; color:var(--text-primary); line-height:1.6;">' +
                         '<b>✦ शास्त्रीय केपी 5-स्कूल निर्णय:</b> <span style="font-weight:800; color:' + statusCol + ';">' + v.judgment + '</span><br>' +
-                        '<b>✦ 5-पद्धति सर्वसम्मति:</b> 4-Step: ' + (res.consensus.gondhalekar_4step ? '✅' : '⚠️') + ' | Stellar Nadi: ' + (res.consensus.stellar_nadi ? '✅' : '⚠️') + ' | S.P. Khullar CIL: ✅ | KB: ' + (res.consensus.k_baskaran_kb ? '✅' : '⚠️') + ' | A. Devaraj: ✅ (' + res.consensus.approving_schools + ')<br>' +
+                        '<b>✦ 5-पद्धति सर्वसम्मति:</b> 4-Step: ' + (res.consensus.gondhalekar_4step ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | Stellar Nadi: ' + (res.consensus.stellar_nadi ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | S.P. Khullar CIL: <svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>| KB: ' + (res.consensus.k_baskaran_kb ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | A. Devaraj: <svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>(' + res.consensus.approving_schools + ')<br>' +
                         '<b>✦ मुख्य कस्प (' + res.primary_cusp_eval.primary_cusp + 'th CSL):</b> <b style="color:var(--accent-gold);">' + res.primary_cusp_eval.sub_lord_hi + '</b> • अनुकूल भाव: [' + res.primary_cusp_eval.favorable_houses.join(', ') + '], अवरोधक: [' + res.primary_cusp_eval.detrimental_houses.join(', ') + ']<br>' +
                         '<p style="margin-top:6px; font-size:0.76rem; color:var(--text-secondary);">' + v.detailed_prediction_hi + '</p>' +
                         '</div>' +
@@ -14550,7 +14550,7 @@
                         '</p>' +
                         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">' +
                         '<div style="background:rgba(15,23,42,0.45); border:1px solid var(--border-subtle); border-radius:8px; padding:12px;">' +
-                        '<b style="color:var(--primary-navy); font-size:0.84rem;">💼 दशम कस्प (आजीविका, पद व मान-सम्मान):</b><br>' +
+                        '<b style="color:var(--primary-navy); font-size:0.84rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>दशम कस्प (आजीविका, पद व मान-सम्मान):</b><br>' +
                         '<span style="font-size:0.75rem; color:#10b981; font-weight:700;">10th CSL: ' + c10.sl + ' (कस्प भोगांश: ' + c10.deg + ')</span>' +
                         '<p style="font-size:0.73rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">' +
                         '<b>ग्रन्थ प्रमाण (KP Reader 3 - Stellar Astrology):</b> दशम भाव का उप-स्वामी <b>' + c10.sl + '</b> अपने नक्षत्र स्वामी <b>' + c10.nl + '</b> के माध्यम से 2, 6, 10, 11 भावों से सम्बद्ध होकर स्वतंत्र सत्ता, नेतृत्व, प्रशासनिक प्राधिकार व स्थायी यश का पूर्ण वचन (Promise) देता है।' +
@@ -14564,7 +14564,7 @@
                         '</p>' +
                         '</div>' +
                         '<div style="background:rgba(15,23,42,0.45); border:1px solid var(--border-subtle); border-radius:8px; padding:12px;">' +
-                        '<b style="color:var(--primary-navy); font-size:0.84rem;">💰 द्वितीय व एकादश कस्प (धन संग्रह व सर्वकार्य सिद्धि):</b><br>' +
+                        '<b style="color:var(--primary-navy); font-size:0.84rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>द्वितीय व एकादश कस्प (धन संग्रह व सर्वकार्य सिद्धि):</b><br>' +
                         '<span style="font-size:0.75rem; color:#f59e0b; font-weight:700;">2nd CSL: ' + c2.sl + ' • 11th CSL: ' + c11.sl + '</span>' +
                         '<p style="font-size:0.73rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">' +
                         '<b>ग्रन्थ प्रमाण (KP Reader 2):</b> 2nd CSL व 11th CSL का परस्पर वेध सुनिश्चित करता है कि जातक के जीवन में धन प्रवाह कभी अवरुद्ध नहीं होगा। संकट के समय भी गुप्त आय के स्रोत खुलेंगे।' +
@@ -14678,14 +14678,14 @@
                         '</p>' +
                         '</div>' +
                         '<div style="background:rgba(15,23,42,0.45); border:1px solid var(--border-subtle); border-radius:8px; padding:12px;">' +
-                        '<b style="color:var(--primary-navy); font-size:0.84rem;">💼 अमात्यकारक (AmK - Ministerial Authority):</b><br>' +
+                        '<b style="color:var(--primary-navy); font-size:0.84rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>अमात्यकारक (AmK - Ministerial Authority):</b><br>' +
                         '<span style="font-size:0.75rem; color:#38bdf8; font-weight:700;">' + amk.planet + ' (' + amk.sign + ' राशि • ' + amk.deg + ')</span>' +
                         '<p style="font-size:0.73rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">' +
                         '<b>जैमिनी सूत्र (१/२/४० - अमात्येन संबन्धे राजयोगः):</b> अमात्यकारक <b>' + amk.planet + '</b> जातक की सर्वोच्च कर्म शक्ति है। इसका आत्मकारक से शुभ दृष्टि सम्बंध उच्च कोटि का <i>जैमिनी राजयोग</i> उत्पन्न करता है, जिससे प्रशासनिक ख्याति मिलती है।' +
                         '</p>' +
                         '</div>' +
                         '<div style="background:rgba(15,23,42,0.45); border:1px solid var(--border-subtle); border-radius:8px; padding:12px;">' +
-                        '<b style="color:var(--primary-navy); font-size:0.84rem;">🏛️ आरूढ़ लग्न (AL) बनाम सत्य लग्न:</b><br>' +
+                        '<b style="color:var(--primary-navy); font-size:0.84rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#d4af37" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>आरूढ़ लग्न (AL) बनाम सत्य लग्न:</b><br>' +
                         '<span style="font-size:0.75rem; color:#f59e0b; font-weight:700;">पद लग्न (माया प्रतिबिंब): सामाजिक प्रतिष्ठा</span>' +
                         '<p style="font-size:0.73rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">' +
                         '<b>ग्रन्थ प्रमाण (K.N. Rao - Predicting through Jaimini Chara Dasha):</b> आरूढ़ लग्न (AL) से एकादश भाव में शुभ ग्रह जातक को समाज में धनाढ्य, प्रतिष्ठित और प्रभावशाली व्यक्तित्व के रूप में स्थापित करते हैं।' +
@@ -14771,7 +14771,7 @@
                         '</p>' +
                         '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">' +
                         '<div style="background:rgba(15,23,42,0.45); border:1px solid var(--border-subtle); border-radius:8px; padding:12px;">' +
-                        '<b style="color:var(--primary-navy); font-size:0.84rem;">🌟 धर्म-कर्माधिपति नाड़ी योग (जीव गुरु + कर्म शनि):</b><br>' +
+                        '<b style="color:var(--primary-navy); font-size:0.84rem;"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>धर्म-कर्माधिपति नाड़ी योग (जीव गुरु + कर्म शनि):</b><br>' +
                         '<span style="font-size:0.75rem; color:#10b981; font-weight:700;">त्रिकोण 1-5-9 दिक-संयोग</span>' +
                         '<p style="font-size:0.73rem; color:var(--text-secondary); margin-top:6px; line-height:1.5;">' +
                         '<b>भृगु नंदी नाड़ी (सूत्र पृष्ठ 48):</b> <i>जीव-कर्म संयोगे धर्म-कर्माधिपति योगः प्राप्नोति।</i> जब जीव कारक गुरु और कर्म कारक शनि एक ही दिशा (अग्नि, पृथ्वी, वायु, या जल) में स्थित हों, तो जातक समाज में सम्मानित, नीतिवान, न्यायिक एवं स्थायी आजीविका का स्वामी बनता है।' +
@@ -18142,7 +18142,7 @@
                     </div>
                     <div
                         style="padding:10px 12px; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,55,0.2); border-radius:8px;">
-                        <b style="color:#f1d797; display:block; margin-bottom:2px;">🔒 फैमिली क्लाउड वॉल्ट</b>
+                        <b style="color:#f1d797; display:block; margin-bottom:2px;">फैमिली क्लाउड वॉल्ट</b>
                         परिवार व मित्रों की असीमित कुण्डली संग्रह
                     </div>
                 </div>
@@ -18269,7 +18269,7 @@
             <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(212,175,55,0.25); border-radius:10px; padding:12px 16px; margin-bottom:18px; font-size:0.78rem; color:#cbd5e1; line-height:1.6;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                     <div>
-                        <b style="color:#d4af37;">📞 संस्थापक एवं सदस्यता सहायता (Founder Support):</b><br>
+                        <b style="color:#d4af37;">संस्थापक एवं सदस्यता सहायता (Founder Support):</b><br>
                         <b>निखिल व्यास (पाली, राजस्थान)</b> • WhatsApp: <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="color:#f1d797; text-decoration:none; font-weight:700;">+91 9414121172</a> • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#f1d797; text-decoration:none; font-weight:700;">inikhilvyas@gmail.com</a>
                     </div>
                     <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="background:#25D366; color:#fff; padding:6px 14px; border-radius:20px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-size:0.76rem;">
@@ -18306,7 +18306,7 @@
             वैदिक शोध पीठ: <b>व्यास अस्त्र वैदिक शोध संस्थान (VYAS Research Foundation)</b> • NASA JPL 0.001″ परिशुद्धता
         </div>
         <div style="margin-bottom:8px; font-size:0.88rem; color:#CBD5E1;">
-            📞 मोबाइल / WhatsApp: <a href="tel:9414121172" style="color:#38BDF8; font-weight:800; text-decoration:none;">+91 9414121172</a> (9414121172) • ✉️ ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • 🌐 वेबसाइट: <a href="https://vyasastro.in" target="_blank" style="color:#fcd34d; font-weight:800; text-decoration:none;">vyasastro.in</a>
+            मोबाइल / WhatsApp: <a href="tel:9414121172" style="color:#38BDF8; font-weight:800; text-decoration:none;">+91 9414121172</a> (9414121172) • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • वेबसाइट: <a href="https://vyasastro.in" target="_blank" style="color:#fcd34d; font-weight:800; text-decoration:none;">vyasastro.in</a>
         </div>
         <div style="font-size:0.75rem; color:#64748B; margin-top:6px;">
             © 2026 VYAS ASTRA • सर्वाधिकार सुरक्षित • NASA JPL Swiss Ephemeris 0.001" विशुद्ध खगोलीय परिशुद्धता।

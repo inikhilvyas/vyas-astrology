@@ -41,6 +41,36 @@ button:active, .btn-action:active, .portal-pill:active {
   cursor: wait;
 }
 
+/* 3D Depth & Elevated Card Surfaces */
+.card, .bezel-card, .m-card {
+  transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), border-color 240ms ease;
+}
+@media (hover: hover) {
+  .card:hover, .bezel-card:hover, .m-card:hover {
+    transform: perspective(900px) translateY(-2px) translateZ(4px);
+    box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.12), 0 18px 40px -14px rgba(0, 0, 0, 0.75) !important;
+  }
+}
+
+/* 3D Pop-out, Enlighten & Color-Shift Animated SVG Icons */
+@keyframes vyasIconEnlighten {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.35)); }
+  50% { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75)); }
+}
+
+.vyas-prem-icon, .portal-pill svg, .btn-action svg, .rail-btn svg {
+  transition: transform 220ms var(--ease-out-expo), filter 220ms ease, stroke 220ms ease;
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) {
+  .portal-pill:hover svg, .btn-action:hover svg, .vyas-prem-icon:hover {
+    transform: perspective(600px) translateZ(8px) scale(1.18);
+    filter: drop-shadow(0 0 8px var(--accent));
+    stroke: #38bdf8;
+  }
+}
+
 /* Performance: content-visibility on heavy sections */
 .astronomy-table, .kp-table, .matrix-table {
   content-visibility: auto;
