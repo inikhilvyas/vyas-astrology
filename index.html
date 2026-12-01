@@ -16800,10 +16800,13 @@
 
             synthesizeSageResponse(query, prof) {
                 var chart = this.activeChartData; // Strict Privacy: No fallback to founder bundle
+                if (!chart || !chart.profile || !chart.profile.dob) {
+                    return "<b>आचार्य व्यास AI:</b><br>आपकी कुण्डली अभी लोड नहीं है। सटीक व्यक्तिगत फलादेश के लिए कृपया ऊपर <b>'+ नई कुण्डली'</b> पर क्लिक करके अपना जन्म विवरण दर्ज करें, फिर हम इस विषय पर विस्तार से बातचीत कर सकते हैं।";
+                }
                 if (window.VyasDaivagyaVision && window.VyasDaivagyaVision.synthesizeHolisticReading) {
                     return window.VyasDaivagyaVision.synthesizeHolisticReading(query, chart);
                 }
-                return "<b>आचार्य व्यास का दिव्य मार्गदर्शन:</b><br>आपकी जन्मपत्रिका में समस्त ग्रह अनुकूल फल दे रहे हैं।";
+                return "<b>आचार्य व्यास AI:</b><br>कृपया अपना प्रश्न थोड़ा और स्पष्ट करें—जैसे करियर, विवाह, दशा या उपाय—ताकि मैं आपकी कुण्डली के अनुसार सटीक विश्लेषण दे सकूँ।";
             }
         };
 
