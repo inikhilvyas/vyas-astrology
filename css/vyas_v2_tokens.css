@@ -1,4 +1,4 @@
-/* VYAS ASTRA — Premium Web Studio v2 (2026 -> 2050 -> 2100) Token Contract */
+/* VYAS ASTRA — Unicorn Design Studio v2 (Warm Alabaster Light Default + Obsidian Dark) */
 :root {
   color-scheme: light dark;
   --canvas:        oklch(11% 0.006 270);
@@ -15,13 +15,51 @@
   --dur-ui:        240ms;
 }
 
-@supports not (color: oklch(0% 0 0)) {
-  :root {
-    --canvas: #0b0c10;
-    --surface-1: #13151a;
-    --text-1: #f3f4f7;
-    --accent: #d4af37;
-  }
+/* Warm Alabaster Editorial Luxury (Light Default) */
+[data-theme="light"] {
+  --bg-canvas:     #F7F4EC !important;
+  --bg-surface:    #FFFFFF !important;
+  --bg-card:       #FFFFFF !important;
+  --text-primary:  #172235 !important;
+  --text-secondary:#334155 !important;
+  --text-muted:    #617087 !important;
+  --accent-gold:   #A77A31 !important;
+  --border-gold:   #E5DED1 !important;
+  --border-subtle: #E5DED1 !important;
+}
+
+[data-theme="light"] body {
+  background-color: #F7F4EC !important;
+  background-image: radial-gradient(circle at 15% 10%, rgba(167, 122, 49, 0.06), transparent 45%),
+                    radial-gradient(circle at 85% 90%, rgba(28, 92, 89, 0.05), transparent 45%) !important;
+  color: #172235 !important;
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .panel,
+[data-theme="light"] .bezel-card,
+[data-theme="light"] .m-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E5DED1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px -6px rgba(23, 34, 53, 0.07) !important;
+}
+
+[data-theme="light"] .master-header,
+[data-theme="light"] .vyas-portal-pill-strip {
+  background: rgba(247, 244, 236, 0.92) !important;
+  border-bottom: 1px solid #E5DED1 !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* Smooth Page-Enter Motion */
+@keyframes vyasPageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+main, .kp-container, .bb-container, .container {
+  animation: vyasPageEnter 280ms var(--ease-out-expo) both;
 }
 
 /* 8-State Interactive FSM: Focus-Visible, Active, Loading */
@@ -48,16 +86,10 @@ button:active, .btn-action:active, .portal-pill:active {
 @media (hover: hover) {
   .card:hover, .bezel-card:hover, .m-card:hover {
     transform: perspective(900px) translateY(-2px) translateZ(4px);
-    box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.12), 0 18px 40px -14px rgba(0, 0, 0, 0.75) !important;
   }
 }
 
 /* 3D Pop-out, Enlighten & Color-Shift Animated SVG Icons */
-@keyframes vyasIconEnlighten {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.35)); }
-  50% { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75)); }
-}
-
 .vyas-prem-icon, .portal-pill svg, .btn-action svg, .rail-btn svg {
   transition: transform 220ms var(--ease-out-expo), filter 220ms ease, stroke 220ms ease;
   transform-style: preserve-3d;
@@ -67,7 +99,7 @@ button:active, .btn-action:active, .portal-pill:active {
   .portal-pill:hover svg, .btn-action:hover svg, .vyas-prem-icon:hover {
     transform: perspective(600px) translateZ(8px) scale(1.18);
     filter: drop-shadow(0 0 8px var(--accent));
-    stroke: #38bdf8;
+    stroke: #1C5C59;
   }
 }
 
