@@ -62,12 +62,21 @@
         return s;
     }
 
-    function getAspectsForPlanet(pHi) {
-        if (pHi === 'मंगल') return [4, 7, 8];
-        if (pHi === 'गुरु' || pHi === 'बृहस्पति') return [5, 7, 9];
-        if (pHi === 'शनि') return [3, 7, 10];
-        if (pHi === 'राहु' || pHi === 'केतु') return [5, 7, 9];
-        return [7];
+    function getAspectsForPlanet(pHi, fromHouse) {
+        var offsets = [7];
+        if (pHi === 'मंगल') offsets = [4, 7, 8];
+        else if (pHi === 'गुरु' || pHi === 'बृहस्पति') offsets = [5, 7, 9];
+        else if (pHi === 'शनि') offsets = [3, 7, 10];
+        else if (pHi === 'राहु' || pHi === 'केतु') offsets = [5, 7, 9];
+        if (!fromHouse || fromHouse < 1 || fromHouse > 12) {
+            return offsets.map(function (off) { return { offset: off, target: 1 }; });
+        }
+        return offsets.map(function (off) {
+            return {
+                offset: off,
+                target: ((fromHouse - 1 + off - 1) % 12) + 1
+            };
+        });
     }
 
     function getActiveChart() {
@@ -128,7 +137,7 @@
                             nak: '',
                             pada: '',
                             owned: owned,
-                            aspects: getAspectsForPlanet(pHi)
+                            aspects: getAspectsForPlanet(pHi, vh)
                         };
                     }
                 }
@@ -147,6 +156,18 @@
 
         var planets = {};
         var pt = chart.planet_table || [];
+        if ((!pt || pt.length === 0) && chart.kp && Array.isArray(chart.kp.planets)) {
+            pt = chart.kp.planets.map(function (kpRow) {
+                var hMatch = String(kpRow.significator || '').match(/(\d+)/);
+                return {
+                    name: kpRow.name || kpRow.planet || '',
+                    house: kpRow.house || (hMatch ? parseInt(hMatch[1], 10) : 1),
+                    deg: kpRow.deg || kpRow.degree || '',
+                    nakshatra: kpRow.nakshatra || kpRow.star_lord || '',
+                    pada: kpRow.pada || ''
+                };
+            });
+        }
         for (var j = 0; j < pt.length; j++) {
             var row = pt[j];
             var pHi = normPlanetHi(row.name || row.planet || row.p || '');
@@ -170,7 +191,7 @@
                 nak: nakStr,
                 pada: padaVal,
                 owned: owned,
-                aspects: getAspectsForPlanet(pHi)
+                aspects: getAspectsForPlanet(pHi, pHouse)
             };
         }
         return { houses: houses, planets: planets };
