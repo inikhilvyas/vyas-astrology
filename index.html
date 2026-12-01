@@ -2711,6 +2711,25 @@
             transform: scale(0.98);
         }
 
+    
+        /* --- VYAS ASTRA NEXTJS SAAS OKLCH & HARDWARE-CARD BEZEL TOKENS --- */
+        :root {
+            --vyas-oklch-canvas: oklch(12% 0.005 270);
+            --vyas-oklch-surface: oklch(16% 0.005 270);
+            --vyas-oklch-gold: oklch(75% 0.15 85);
+        }
+        .hardware-card {
+            padding: 6px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(24px);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .hardware-card-inner {
+            border-radius: 14px;
+            background-color: var(--vyas-oklch-surface);
+        }
+
     </style>
     <link rel="stylesheet" href="/css/elite-theme.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
