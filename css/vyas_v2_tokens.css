@@ -1,0 +1,57 @@
+/* VYAS ASTRA — Premium Web Studio v2 (2026 -> 2050 -> 2100) Token Contract */
+:root {
+  color-scheme: light dark;
+  --canvas:        oklch(11% 0.006 270);
+  --surface-1:     oklch(15% 0.007 270);
+  --surface-2:     oklch(19% 0.008 270);
+  --border:        oklch(100% 0 0 / 0.09);
+  --border-strong: oklch(100% 0 0 / 0.16);
+  --edge-specular: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --text-1:        oklch(96% 0.004 270);
+  --text-2:        oklch(76% 0.008 270);
+  --accent:        oklch(76% 0.135 82);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro:     150ms;
+  --dur-ui:        240ms;
+}
+
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --canvas: #0b0c10;
+    --surface-1: #13151a;
+    --text-1: #f3f4f7;
+    --accent: #d4af37;
+  }
+}
+
+/* 8-State Interactive FSM: Focus-Visible, Active, Loading */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+button:active, .btn-action:active, .portal-pill:active {
+  transform: scale(0.98);
+  transition: transform 90ms var(--ease-out-expo);
+}
+
+[aria-busy="true"] {
+  opacity: 0.65;
+  pointer-events: none;
+  cursor: wait;
+}
+
+/* Performance: content-visibility on heavy sections */
+.astronomy-table, .kp-table, .matrix-table {
+  content-visibility: auto;
+}
+
+/* Cognitive Safety: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
