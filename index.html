@@ -2730,6 +2730,13 @@
             background-color: var(--vyas-oklch-surface);
         }
 
+    
+        /* --- V2 SPATIAL STUDIO DOUBLE-BEZEL & OKLCH POLISH --- */
+        [data-theme="dark"] .card, [data-theme="dark"] .panel, [data-theme="dark"] .bezel-card {
+            border: 1px solid oklch(100% 0 0 / 0.09) !important;
+            box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 12px 32px -12px rgba(0,0,0,0.65) !important;
+        }
+
     </style>
     <link rel="stylesheet" href="/css/elite-theme.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -18394,6 +18401,7 @@
     <script defer src="/js/kp-stellar-apex.js"></script>
     <script defer src="/js/vyas_drishti_inspector.js?v=1.0"></script>
     <script defer src="/js/vyas_flash_nav.js?v=1"></script>
+    <script defer src="/js/vyas_command_palette.js?v=1"></script>
 </body>
 
 </html>
