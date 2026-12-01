@@ -2688,6 +2688,29 @@
             font-weight: 600;
         }
 
+    
+        /* --- AUDIT PHASE 3: ZERO-CLS CHART, TABULAR NUMS & MICRO-INTERACTIONS --- */
+        .radio-group, .radio-group li, input[type="radio"] {
+            list-style: none !important;
+        }
+        #desktopKundliSvgWrap, .kundli-canvas {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .astronomy-table td, .kp-table td, .num, .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .btn-action, .portal-pill, .tab-btn, .varga-tab {
+            transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease !important;
+        }
+        .btn-action:active, .portal-pill:active, .tab-btn:active, .varga-tab:active {
+            transform: scale(0.98);
+        }
+
     </style>
     <link rel="stylesheet" href="/css/elite-theme.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
