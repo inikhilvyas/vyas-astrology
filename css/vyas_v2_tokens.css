@@ -117,3 +117,20 @@ button:active, .btn-action:active, .portal-pill:active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Light Mode Tactile Elevation (Uthaav), Chat Bubble Contrast & Chart Box */
+[data-theme="light"] .card,
+[data-theme="light"] .panel,
+[data-theme="light"] .bezel-card,
+[data-theme="light"] .m-card {
+  box-shadow: 0 12px 32px -10px rgba(23, 34, 53, 0.14), 0 2px 8px -2px rgba(23, 34, 53, 0.06) !important;
+}
+[data-theme="light"] .chat-bubble.user,
+[data-theme="light"] .chat-bubble.user * {
+  color: #FFFFFF !important;
+}
+[data-theme="light"] #desktopKundliSvgWrap {
+  background: linear-gradient(145deg, #FAF7F0, #F1ECE1) !important;
+  border: 1px solid #E5DED1 !important;
+  border-radius: 14px !important;
+}
