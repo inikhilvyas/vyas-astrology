@@ -153,11 +153,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
         as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
     </noscript>
 
     <style>
@@ -177,7 +177,7 @@
             --accent-emerald: #10B981;
             --accent-ruby: #F43F5E;
             --accent-sapphire: #38BDF8;
-            --font-hindi: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            --font-hindi: 'Noto Sans Devanagari', sans-serif;
             --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
             --radius-xs: 4px;
             --radius-sm: 8px;
@@ -224,7 +224,7 @@
             background-color: var(--bg-canvas);
             color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, sans-serif;
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
@@ -385,7 +385,7 @@
             gap: 8px;
             cursor: pointer;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .google-signin-btn:hover {
@@ -506,7 +506,7 @@
             font-weight: 700;
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .popover-action-btn:hover {
@@ -532,7 +532,7 @@
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -667,7 +667,7 @@
             font-weight: 700;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
             white-space: nowrap;
         }
 
@@ -849,7 +849,7 @@
             font-weight: 700;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -999,7 +999,7 @@
             font-weight: 900;
             cursor: pointer;
             margin-right: 8px;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .dasha-exp-btn:hover {
@@ -1115,7 +1115,7 @@
         .chat-messages {
             flex: 1;
             overflow-y: auto;
-            max-height: calc(100vh - 240px);
+            max-height: calc(100dvh - 240px);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -1161,7 +1161,7 @@
             font-size: 0.70rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .quick-pill:hover {
@@ -1200,7 +1200,7 @@
             padding: 0 16px;
             font-weight: 900;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .chat-send-btn:hover {
@@ -1219,7 +1219,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             font-size: 0.78rem;
         }
 
@@ -1431,7 +1431,7 @@
         }
 
         .cockpit-col:nth-child(2) {
-            min-height: calc(100vh - 125px);
+            min-height: calc(100dvh - 125px);
         }
 
         .col-header {
@@ -1506,7 +1506,7 @@
         .sav-card:hover {
             border-color: rgba(202, 164, 91, .32);
             transform: translateY(-2px);
-            transition: all .25s ease;
+            transition: transform .25s ease, opacity .25s ease, background-color .25s ease, border-color .25s ease;
         }
 
         .kpi-val {
@@ -2175,7 +2175,7 @@
             background: rgba(255, 255, 255, 0.04) !important;
             color: #E2E8F0 !important;
             backdrop-filter: blur(12px) !important;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
         .header-btn:hover {
@@ -2234,7 +2234,7 @@
             color: #94A3B8 !important;
             background: transparent !important;
             border: 1px solid transparent !important;
-            transition: all 0.2s ease !important;
+            transition: transform 0.2s ease !important, opacity 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important;
             white-space: nowrap !important;
         }
 
@@ -2272,7 +2272,7 @@
         .astronomy-table tbody tr {
             background: rgba(15, 23, 42, 0.55) !important;
             border-radius: 8px !important;
-            transition: all 0.2s ease !important;
+            transition: transform 0.2s ease !important, opacity 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important;
         }
 
         .astronomy-table tbody tr:hover {
@@ -2391,7 +2391,7 @@
             padding: 10px 16px !important;
             color: #FFF !important;
             font-size: 0.88rem !important;
-            transition: all 0.25s ease !important;
+            transition: transform 0.25s ease !important, opacity 0.25s ease !important, background-color 0.25s ease !important, border-color 0.25s ease !important;
         }
 
         .chat-input-field:focus {
@@ -2431,7 +2431,7 @@
             padding: 8px 12px;
             cursor: pointer;
             text-align: left;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             color: var(--text-muted);
             display: flex;
             flex-direction: column;
@@ -2496,7 +2496,7 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             text-align: center;
             white-space: nowrap;
         }
@@ -3007,7 +3007,7 @@
             font-size: 0.82rem;
             font-weight: 600;
             white-space: nowrap;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .portal-pill:hover {
@@ -3076,7 +3076,7 @@
             border: 1px solid rgba(212, 175, 55, 0.3);
             color: #f6e05e;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
         .vyas-bell-btn:hover {
             background: rgba(212, 175, 55, 0.22);
@@ -3161,7 +3161,7 @@
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .vyas-pillar-btn:hover {
             color: #f8fafc;
@@ -3792,10 +3792,11 @@
         </a>
     </nav>
 
+    <main id="main-content">
     <!-- AWWWARDS EDITORIAL HERO & BENTO 2.0 LAUNCHPAD -->
     <section class="vyas-ed-hero" id="vyasEditorialHero">
         <div>
-            <span style="display:inline-block; padding:5px 12px; border-radius:9999px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; background:rgba(167,122,49,0.12); color:#A77A31; border:1px solid rgba(167,122,49,0.3);">
+            <span style="display:inline-block; padding:5px 12px; border-radius:9999px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; background:rgba(167,122,49,0.12); color:var(--gold-classic, #A77A31); border:1px solid rgba(167,122,49,0.3);">
                 वैदिक ज्योतिष एवं खगोलीय वेधशाला
             </span>
             <h1 class="vyas-ed-title">सटीक वैदिक खगोल, अब सरल और स्पष्ट निर्णय के साथ</h1>
@@ -3806,7 +3807,7 @@
                 <button type="button" class="vyas-ed-btn-primary" onclick="var b=document.querySelector('[onclick*=openNewKundli],[onclick*=newKundli],#btnNewKundli');if(b)b.click();else window.location.hash='#kundli-calc';">
                     अपनी जन्म-कुण्डली बनाएं →
                 </button>
-                <a href="/kp-astrology/" style="color:#1C5C59; font-weight:700; font-size:0.94rem; text-decoration:none; padding:10px 14px;">
+                <a href="/kp-astrology/" style="color:var(--gold-classic, #A77A31); font-weight:700; font-size:0.94rem; text-decoration:none; padding:10px 14px;">
                     KP 1-249 होरारी देखें →
                 </a>
             </div>
@@ -3829,18 +3830,18 @@
     </section>
 
     <section class="vyas-ed-bento" aria-label="मुख्य ज्योतिषीय उपकरण">
-        <div class="vyas-bento-card" onclick="window.location.href='/kp-astrology/'">
-            <div style="font-size:0.78rem; font-weight:700; color:#A77A31; margin-bottom:6px;">KP SYSTEM • 1-249</div>
+        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/kp-astrology/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--gold-classic, #A77A31); margin-bottom:6px;">KP SYSTEM • 1-249</div>
             <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">KP भाव चलित व होरारी</div>
             <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">प्लेसिडस कस्पल सब-लॉर्ड और 5 KP पद्धतियों का सर्वसम्मत निर्णय।</div>
         </div>
-        <div class="vyas-bento-card" onclick="window.location.href='/dasha/'">
-            <div style="font-size:0.78rem; font-weight:700; color:#1C5C59; margin-bottom:6px;">TIMING • VIMSHOTTARI</div>
+        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/dasha/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--info, #38bdf8); margin-bottom:6px;">TIMING • VIMSHOTTARI</div>
             <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">5-स्तरीय दशा चक्र</div>
             <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">महादशा, अंतर्दशा और प्रत्यंतरदशा का सटीक समय-चक्र विश्लेषण।</div>
         </div>
-        <div class="vyas-bento-card" onclick="window.location.href='/bhavat-bhavam/'">
-            <div style="font-size:0.78rem; font-weight:700; color:#A77A31; margin-bottom:6px;">SYNTHESIS • 144 YOGAS</div>
+        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/bhavat-bhavam/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--gold-classic, #A77A31); margin-bottom:6px;">SYNTHESIS • 144 YOGAS</div>
             <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">भावात् भावम् व दृष्टि</div>
             <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">प्रत्येक भाव में स्थित ग्रह व उनकी दृष्टियों का गहन फलादेश।</div>
         </div>
@@ -3851,7 +3852,7 @@
     <div class="cockpit-container">
         <section class="mobile-quick-hero" aria-label="आज का cosmic overview">
             <div class="eyebrow">VYAS ASTRA • DAILY COSMIC BRIEF</div>
-            <h1>आपका आज का आकाशीय संकेत</h1>
+            <h2>आपका आज का आकाशीय संकेत</h2>
             <p>कुण्डली, दशा और गोचर को एक शांत, focused mobile experience में देखें।</p>
             <div class="mobile-hero-meta"><span>● Swiss Ephemeris</span><span id="mobileHeroTransitNak">गोचर नक्षत्र लोड
                     हो रहा है...</span></div>
@@ -5418,7 +5419,7 @@
                                 📥 जातक की 56-पृष्ठ VIP Pro PDF डाउनलोड करें
                             </button>
                             <a href="/dossier_56_pages.html" target="_blank" class="header-btn"
-                                style="justify-content:center; padding:14px 18px; font-size:0.88rem; text-decoration:none; border:1px solid var(--border-card);">
+                                style="justify-content:center; padding:14px 18px; font-size:0.88rem; text-decoration:none; border:1px solid var(--border-card);" rel="noopener noreferrer">
                                 <svg class="v-icon v-book" viewBox="0 0 24 24" width="16" height="16" fill="none"
                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -5438,6 +5439,7 @@
         <!-- Redundant inline chatbot removed; dedicated floating AI concierge active -->
 
     </div>
+    </main>
 
 
     <!-- GOOGLE VIP SIGN-IN MODAL (DESKTOP) -->
@@ -5453,7 +5455,7 @@
         data-cancel_on_tap_outside="true">
     </div>
     <div class="modal-overlay" id="modalGoogleAuth"
-        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(3,7,18,0.85); z-index:999999; align-items:center; justify-content:center;">
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(3,7,18,0.85); z-index:999999; align-items:center; justify-content:center;">
         <div class="modal-dialog"
             style="max-width:440px; background:#0b1324; border:1px solid rgba(212,175,55,0.4); border-radius:14px; padding:22px; color:#f8fafc; text-align:center; box-sizing:border-box;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -5496,7 +5498,7 @@
 
                 <!-- Primary Official Google OAuth Launch Button -->
                 <button type="button" onclick="VyasDesktop.launchGoogleOAuth()"
-                    style="width:100%; display:flex; align-items:center; justify-content:center; gap:12px; background:#FFFFFF; border:1px solid #DADCE0; border-radius:24px; padding:12px 18px; color:#3C4043; font-weight:600; font-size:0.92rem; font-family:'Roboto', system-ui, -apple-system, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.18); transition:all 0.2s ease;">
+                    style="width:100%; display:flex; align-items:center; justify-content:center; gap:12px; background:#FFFFFF; border:1px solid #DADCE0; border-radius:24px; padding:12px 18px; color:#3C4043; font-weight:600; font-size:0.92rem; font-family:system-ui, -apple-system, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.18); transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;">
                     <svg viewBox="0 0 24 24" width="20" height="20">
                         <path fill="#4285F4"
                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -12596,7 +12598,8 @@
                     '</div></div>' +
                     '<div style="margin-top:25px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:12px; color:#64748b; text-align:center;">' +
                     'प्रमाणित शोध दस्तावेज़ • संस्थापक: निखिल व्यास (पाली, राजस्थान) • सम्पर्क: 9414121172 • inikhilvyas@gmail.com • vyasastro.in' +
-                    '</div></body></html>';
+                    '</div>    <script defer src="js/vyas-studio-ux.js"></script>
+</body></html>';
 
                 printWin.document.open();
                 printWin.document.write(html);
@@ -17596,7 +17599,7 @@
             font-weight: 700;
             font-size: 0.78rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .header-btn:hover,
@@ -17630,7 +17633,7 @@
             font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .quick-q-btn:hover {
@@ -17922,7 +17925,7 @@
             canvas.style.top = '0';
             canvas.style.left = '0';
             canvas.style.width = '100vw';
-            canvas.style.height = '100vh';
+            canvas.style.height = '100dvh';
             canvas.style.pointerEvents = 'none';
             canvas.style.zIndex = '-1'; // Strictly in background
 
@@ -18218,7 +18221,7 @@
     <!-- PRO / VIP MEMBERSHIP MANAGEMENT MODAL -->
     <!-- PRO / VIP MEMBERSHIP MANAGEMENT & SUBSCRIPTION MODAL -->
     <div class="modal-overlay" id="modalProManager"
-        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(3,7,18,0.88); z-index:999999; align-items:center; justify-content:center; backdrop-filter:blur(8px);">
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(3,7,18,0.88); z-index:999999; align-items:center; justify-content:center; backdrop-filter:blur(8px);">
         <div class="modal-dialog"
             style="max-width:680px; width:94%; max-height:92vh; overflow-y:auto; background:#0b1324; border:1.5px solid rgba(212,175,55,0.6); border-radius:16px; padding:24px; color:#f8fafc; box-sizing:border-box; box-shadow:0 12px 48px rgba(0,0,0,0.8), 0 0 24px rgba(212,175,55,0.25);">
 
@@ -18417,9 +18420,9 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                     <div>
                         <b style="color:#d4af37;">संस्थापक एवं सदस्यता सहायता (Founder Support):</b><br>
-                        <b>निखिल व्यास (पाली, राजस्थान)</b> • WhatsApp: <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="color:#f1d797; text-decoration:none; font-weight:700;">+91 9414121172</a> • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#f1d797; text-decoration:none; font-weight:700;">inikhilvyas@gmail.com</a>
+                        <b>निखिल व्यास (पाली, राजस्थान)</b> • WhatsApp: <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="color:#f1d797; text-decoration:none; font-weight:700;" rel="noopener noreferrer">+91 9414121172</a> • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#f1d797; text-decoration:none; font-weight:700;">inikhilvyas@gmail.com</a>
                     </div>
-                    <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="background:#25D366; color:#fff; padding:6px 14px; border-radius:20px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-size:0.76rem;">
+                    <a href="https://wa.me/919414121172?text=नमस्ते%20निखिल%20जी,%20मुझे%20VYAS%20ASTRA%20PRO%20सदस्यता%20सक्रिय%20करनी%20है।" target="_blank" style="background:#25D366; color:#fff; padding:6px 14px; border-radius:20px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-size:0.76rem;" rel="noopener noreferrer">
                         💬 WhatsApp पर संपर्क करें
                     </a>
                 </div>
@@ -18453,7 +18456,7 @@
             वैदिक शोध पीठ: <b>व्यास अस्त्र वैदिक शोध संस्थान (VYAS Research Foundation)</b> • NASA JPL 0.001″ परिशुद्धता
         </div>
         <div style="margin-bottom:8px; font-size:0.88rem; color:#CBD5E1;">
-            मोबाइल / WhatsApp: <a href="tel:9414121172" style="color:#38BDF8; font-weight:800; text-decoration:none;">+91 9414121172</a> (9414121172) • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • वेबसाइट: <a href="https://vyasastro.in" target="_blank" style="color:#fcd34d; font-weight:800; text-decoration:none;">vyasastro.in</a>
+            मोबाइल / WhatsApp: <a href="tel:9414121172" style="color:#38BDF8; font-weight:800; text-decoration:none;">+91 9414121172</a> (9414121172) • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • वेबसाइट: <a href="https://vyasastro.in" target="_blank" style="color:#fcd34d; font-weight:800; text-decoration:none;" rel="noopener noreferrer">vyasastro.in</a>
         </div>
         <div style="font-size:0.75rem; color:#64748B; margin-top:6px;">
             © 2026 VYAS ASTRA • सर्वाधिकार सुरक्षित • NASA JPL Swiss Ephemeris 0.001" विशुद्ध खगोलीय परिशुद्धता।
@@ -18555,6 +18558,7 @@
     <script defer src="/js/vyas_drishti_inspector.js?v=1.0"></script>
     <script defer src="/js/vyas_flash_nav.js?v=1"></script>
     <script defer src="/js/vyas_command_palette.js?v=1"></script>
+    <script defer src="js/vyas-studio-ux.js"></script>
 </body>
 
 </html>

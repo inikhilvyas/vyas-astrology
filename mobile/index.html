@@ -50,11 +50,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
         as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
     </noscript>
 
     <link rel="stylesheet" href="../css/elite-theme.css">
@@ -124,7 +124,7 @@
         #mobileAppRoot {
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            min-height: 100dvh;
             max-width: 540px;
             margin: 0 auto;
             background: var(--bg-canvas);
@@ -210,7 +210,7 @@
             cursor: pointer;
             white-space: nowrap;
             min-height: 36px;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .hdr-pill-btn:active {
@@ -283,7 +283,7 @@
             align-items: center;
             gap: 6px;
             white-space: nowrap;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .tab-btn:active {
@@ -541,7 +541,7 @@
         .chat-wrap {
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 220px);
+            height: calc(100dvh - 220px);
         }
 
         .chat-msgs {
@@ -606,7 +606,7 @@
             flex: 1;
             height: 100%;
             gap: 2px;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .b-nav-item.active {
@@ -745,7 +745,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             font-size: 0.78rem;
         }
 
@@ -834,7 +834,7 @@
             right: 0 !important;
             bottom: 0 !important;
             width: 100vw !important;
-            height: 100vh !important;
+            height: 100dvh !important;
             background: rgba(3, 7, 18, 0.90) !important;
             backdrop-filter: blur(10px) !important;
             -webkit-backdrop-filter: blur(10px) !important;
@@ -1199,7 +1199,7 @@
             border: none !important;
             background: transparent !important;
             color: #94a3b8 !important;
-            transition: all 0.2s ease !important;
+            transition: transform 0.2s ease !important, opacity 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important;
         }
         .m-pillar-btn.active {
             background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(180, 134, 11, 0.14)) !important;
@@ -2832,7 +2832,7 @@
                     </button>
                     <br>
                     <a href="/dossier_56_pages.html" target="_blank"
-                        style="color:var(--primary); font-size:0.75rem; font-weight:700;">
+                        style="color:var(--primary); font-size:0.75rem; font-weight:700;" rel="noopener noreferrer">
                         📖 56-पेज डिजिटल डॉसियर ऑनलाइन पढ़ें →
                     </a>
                 </div>
@@ -7549,7 +7549,8 @@
                     '</div></div>' +
                     '<div style="margin-top:25px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:12px; color:#64748b; text-align:center;">' +
                     'प्रमाणित शोध दस्तावेज़ • संस्थापक: निखिल व्यास (पाली, राजस्थान) • सम्पर्क: 9414121172 • inikhilvyas@gmail.com • vyasastro.in' +
-                    '</div></body></html>';
+                    '</div>    <script defer src="../js/vyas-studio-ux.js"></script>
+</body></html>';
 
                 printWin.document.open();
                 printWin.document.write(html);
@@ -12249,7 +12250,7 @@
         }
     </script>
     <div class="m-modal-overlay" id="modalGoogleAuthMobile" onclick="if(event.target === this) VyasMobile.closeModals()"
-        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(3,7,18,0.88); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(3,7,18,0.88); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
         <div class="m-modal-box"
             style="background:#0b1324; border:1px solid rgba(212,175,55,0.35); border-radius:14px; width:100%; max-width:380px; padding:20px; box-sizing:border-box; color:#f8fafc; text-align:center;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -12280,7 +12281,7 @@
 
                 <!-- Primary Official Google OAuth Launch Button -->
                 <button type="button" onclick="VyasMobile.launchGoogleOAuth()"
-                    style="width:100%; display:flex; align-items:center; justify-content:center; gap:10px; background:#FFFFFF; border:1px solid #DADCE0; border-radius:24px; padding:11px 16px; color:#3C4043; font-weight:600; font-size:0.88rem; font-family:'Roboto', system-ui, -apple-system, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.18);">
+                    style="width:100%; display:flex; align-items:center; justify-content:center; gap:10px; background:#FFFFFF; border:1px solid #DADCE0; border-radius:24px; padding:11px 16px; color:#3C4043; font-weight:600; font-size:0.88rem; font-family:system-ui, -apple-system, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.18);">
                     <svg viewBox="0 0 24 24" width="18" height="18">
                         <path fill="#4285F4"
                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -12345,7 +12346,7 @@
             canvas.style.top = '0';
             canvas.style.left = '0';
             canvas.style.width = '100vw';
-            canvas.style.height = '100vh';
+            canvas.style.height = '100dvh';
             canvas.style.pointerEvents = 'none';
             canvas.style.zIndex = '-1'; // Strictly in background
 
@@ -12640,7 +12641,7 @@
 
     <!-- PRO / VIP MEMBERSHIP MANAGEMENT MODAL -->
     <div class="modal-overlay" id="modalProManager"
-        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(3,7,18,0.85); z-index:999999; align-items:center; justify-content:center;">
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100dvh; background:rgba(3,7,18,0.85); z-index:999999; align-items:center; justify-content:center;">
         <div class="modal-dialog"
             style="max-width:540px; background:#0b1324; border:1px solid rgba(212,175,55,0.5); border-radius:14px; padding:22px; color:#f8fafc; box-sizing:border-box;">
             <div
@@ -12844,7 +12845,7 @@
             ✉️ <a href="mailto:inikhilvyas@gmail.com"
                 style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • 🌐 <a
                 href="https://vyasastro.in" target="_blank"
-                style="color:#fcd34d; font-weight:800; text-decoration:none;">vyasastro.in</a>
+                style="color:#fcd34d; font-weight:800; text-decoration:none;" rel="noopener noreferrer">vyasastro.in</a>
         </div>
         <div style="font-size:0.72rem; color:#64748B;">
             © 2026 VYAS ASTRA • NASA JPL & Swiss Ephemeris 0.001" परिशुद्धता
@@ -12949,6 +12950,7 @@
 
     <script src="../js/kp-stellar-apex.js"></script>
     <script src="../js/vyas_drishti_inspector.js?v=1.0"></script>
+    <script defer src="../js/vyas-studio-ux.js"></script>
 </body>
 
 </html>

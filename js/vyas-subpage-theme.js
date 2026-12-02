@@ -142,7 +142,7 @@
         var btn = document.createElement('button');
         btn.id = 'vyasSubpageThemeBtn';
         btn.type = 'button';
-        btn.style.cssText = 'padding:6px 12px; border-radius:999px; border:1px solid rgba(212,175,55,0.45); font-size:0.8rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:all 0.2s ease;';
+        btn.style.cssText = 'padding:6px 12px; border-radius:999px; border:1px solid rgba(212,175,55,0.45); font-size:0.8rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;';
         btn.onclick = function () {
             var cur = document.documentElement.getAttribute('data-theme') || 'dark';
             applyTheme(cur === 'dark' ? 'light' : 'dark');
@@ -168,6 +168,12 @@
     document.documentElement.setAttribute('data-theme', getTheme());
 
     window.addEventListener('DOMContentLoaded', function () {
+        if (!window.VyasStudioUX && !document.querySelector('script[src*="vyas-studio-ux.js"]')) {
+            var sx = document.createElement('script');
+            sx.src = '/js/vyas-studio-ux.js';
+            sx.defer = true;
+            document.head.appendChild(sx);
+        }
         injectToggleButton();
         setTimeout(syncSurfaces, 120);
         var obs = new MutationObserver(function () {

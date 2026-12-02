@@ -1,31 +1,49 @@
 /* ==========================================================================
-   VYAS ASTRA — Elite Luxury Celestial Design System (v2.0)
-   Inspired by Co-Star, Sanctuary, Linear & Apple Editorial Craftsmanship
+   VYAS ASTRA — Elite Luxury Celestial Design System (v3.0 — W3C DTCG OKLCH)
    ========================================================================== */
 
 :root {
     color-scheme: dark light;
 
-    /* Cosmic Obsidian & Champagne Gold (Dark Mode Default) */
-    --bg-canvas: #05070f;
+    /* Tier 1 & 2: Perceptual OKLCH Tokens (Dark Mode) */
+    --canvas: oklch(11% 0.008 265);
+    --surface-1: oklch(15% 0.010 265);
+    --surface-2: oklch(19% 0.012 265);
+    --surface-3: oklch(23% 0.014 265);
+    --border: oklch(100% 0 0 / 0.09);
+    --border-strong: oklch(100% 0 0 / 0.16);
+    --edge-specular: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+
+    --text-1: oklch(96% 0.004 265);
+    --text-2: oklch(82% 0.010 265);
+    --text-3: oklch(68% 0.012 265);
+    --accent: oklch(78% 0.14 82);
+    --accent-hover: oklch(84% 0.15 82);
+    --accent-ink: oklch(15% 0.02 265);
+    --success: oklch(74% 0.16 155);
+    --warning: oklch(80% 0.15 80);
+    --danger: oklch(66% 0.20 25);
+    --info: oklch(74% 0.13 230);
+
+    --bg-canvas: var(--canvas);
     --bg-canvas-gradient:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(30, 58, 138, 0.28), transparent 60%),
-        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(212, 175, 55, 0.12), transparent 55%),
-        #05070f;
-    --bg-surface: rgba(10, 15, 30, 0.88);
-    --bg-card: rgba(14, 21, 40, 0.76);
-    --bg-card-alt: rgba(20, 29, 54, 0.82);
-    --bg-glass: rgba(10, 15, 30, 0.72);
-    --bg-hover: rgba(30, 44, 82, 0.75);
+        radial-gradient(ellipse 80% 50% at 50% -10%, oklch(32% 0.09 260 / 0.35), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, oklch(78% 0.14 82 / 0.12), transparent 55%),
+        var(--canvas);
+    --bg-surface: oklch(14% 0.010 265 / 0.90);
+    --bg-card: var(--surface-1);
+    --bg-card-alt: var(--surface-2);
+    --bg-glass: oklch(14% 0.010 265 / 0.76);
+    --bg-hover: var(--surface-3);
 
     --gold-classic: #D4AF37;
     --gold-gradient: linear-gradient(135deg, #FFF3BF 0%, #D4AF37 50%, #996515 100%);
-    --border-gold: rgba(212, 175, 55, 0.36);
-    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-gold: oklch(78% 0.14 82 / 0.36);
+    --border-subtle: var(--border);
 
-    --text-primary: #F8FAFC;
-    --text-secondary: #CBD5E1;
-    --text-muted: #94A3B8;
+    --text-primary: var(--text-1);
+    --text-secondary: var(--text-2);
+    --text-muted: var(--text-3);
 
     --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-serif: 'Cinzel', Georgia, serif;
@@ -36,31 +54,76 @@
     --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Warm Alabaster Ivory & Royal Bronze (Light Mode) */
+/* Warm Alabaster Ivory & Royal Bronze (Light Mode Parity) */
 [data-theme="light"],
 html[data-theme="light"],
 body[data-theme="light"] {
-    --bg-canvas: #F6F3EC;
+    --canvas: oklch(96.5% 0.008 85);
+    --surface-1: oklch(99% 0.003 85);
+    --surface-2: oklch(97% 0.007 85);
+    --surface-3: oklch(94% 0.010 85);
+    --border: oklch(20% 0.02 260 / 0.12);
+    --border-strong: oklch(20% 0.02 260 / 0.22);
+
+    --text-1: oklch(18% 0.025 260);
+    --text-2: oklch(26% 0.025 260);
+    --text-3: oklch(45% 0.020 260);
+    --accent: oklch(48% 0.11 72);
+    --accent-hover: oklch(40% 0.11 72);
+    --accent-ink: oklch(99% 0.003 85);
+
+    --bg-canvas: var(--canvas);
     --bg-canvas-gradient:
-        radial-gradient(ellipse 75% 45% at 20% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
-        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(30, 58, 138, 0.07), transparent 55%),
-        #F6F3EC;
-    --bg-surface: rgba(255, 255, 255, 0.94);
-    --bg-card: #FFFFFF;
-    --bg-card-alt: #F8F6F0;
-    --bg-glass: rgba(255, 255, 255, 0.88);
-    --bg-hover: #EFECE3;
+        radial-gradient(ellipse 75% 45% at 20% 0%, oklch(78% 0.14 82 / 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 85% 10%, oklch(38% 0.09 260 / 0.07), transparent 55%),
+        var(--canvas);
+    --bg-surface: oklch(99% 0.003 85 / 0.94);
+    --bg-card: var(--surface-1);
+    --bg-card-alt: var(--surface-2);
+    --bg-glass: oklch(99% 0.003 85 / 0.88);
+    --bg-hover: var(--surface-3);
 
     --gold-classic: #92400E;
     --gold-gradient: linear-gradient(135deg, #B58A45 0%, #92400E 55%, #78350F 100%);
-    --border-gold: rgba(180, 134, 11, 0.32);
-    --border-subtle: rgba(15, 23, 42, 0.12);
+    --border-gold: oklch(60% 0.12 75 / 0.34);
+    --border-subtle: var(--border);
 
-    --text-primary: #0F172A;
-    --text-secondary: #1E293B;
-    --text-muted: #475569;
+    --text-primary: var(--text-1);
+    --text-secondary: var(--text-2);
+    --text-muted: var(--text-3);
 
     --shadow-elite: 0 10px 30px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(180, 134, 11, 0.14);
+}
+
+/* sRGB Fallback for Browsers Without OKLCH */
+@supports not (color: oklch(0% 0 0)) {
+    :root {
+        --canvas: #05070f;
+        --surface-1: #0e1528;
+        --surface-2: #141d36;
+        --surface-3: #1e2c52;
+        --border: rgba(255, 255, 255, 0.09);
+        --text-1: #F8FAFC;
+        --text-2: #CBD5E1;
+        --text-3: #94A3B8;
+        --accent: #D4AF37;
+    }
+    [data-theme="light"] {
+        --canvas: #F6F3EC;
+        --surface-1: #FFFFFF;
+        --surface-2: #F8F6F0;
+        --surface-3: #EFECE3;
+        --border: rgba(15, 23, 42, 0.12);
+        --text-1: #0F172A;
+        --text-2: #1E293B;
+        --text-3: #475569;
+        --accent: #92400E;
+    }
+}
+
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body {
@@ -68,6 +131,7 @@ body {
     background-color: var(--bg-canvas) !important;
     color: var(--text-primary);
     font-family: var(--font-sans) !important;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.35s var(--ease-luxury), color 0.25s ease;
@@ -75,6 +139,14 @@ body {
 
 html, body, button, input, select, textarea {
     font-family: var(--font-sans) !important;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+p, .vyas-ed-sub {
+    text-wrap: pretty;
 }
 
 .brand-title,
@@ -92,54 +164,64 @@ code, pre, .font-mono {
 }
 
 /* Tabular Numbers for Astronomical Precision */
-.dms, .degree, .mono, td[style*="JetBrains"], [data-dms] {
+.astronomy-table, .kp-table, .m-table, .dasha-table, .av-table, .kp-num-val {
     font-variant-numeric: tabular-nums;
 }
 
-/* Glass 2.0 Elevated Cards & Smooth GPU Micro-Animations */
-.card, .m-card, .glass-panel, .chart-card, .dasha-card, .panchang-card {
-    background: var(--bg-card);
+/* CWV Rendering Isolation on Heavy Data Tables */
+.planet-table-wrap, .vyas-ed-bento {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+}
+
+/* WCAG 2.2 AA+ Skip Link & Focus-Visible Rings */
+.vyas-skip-link {
+    position: fixed;
+    top: -120px;
+    left: 16px;
+    z-index: 100000;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--gold-gradient);
+    color: #0F172A !important;
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: top 0.18s var(--ease-luxury);
+}
+
+.vyas-skip-link:focus {
+    top: 14px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent, #D4AF37) !important;
+    outline-offset: 2px !important;
+}
+
+/* 8-State FSM Tactile Active Press */
+button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vyas-bento-card:active {
+    transform: scale(0.98);
+}
+
+/* Glass Card Elevation */
+.glass-panel, .cockpit-col, .m-card, .card, .section-card {
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border-gold);
     box-shadow: var(--shadow-elite);
-    transition:
-        transform 0.35s var(--ease-luxury),
-        box-shadow 0.35s var(--ease-luxury),
-        border-color 0.3s ease,
-        background-color 0.3s ease;
 }
 
-@media (hover: hover) {
-    .card:hover, .glass-panel:hover {
-        transform: translateY(-2px);
-        border-color: rgba(212, 175, 55, 0.55);
-    }
+.portal-pill, .nav-pill, .tab-nav-btn, .header-btn {
+    transition: transform 0.22s var(--ease-luxury), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
-.m-card:active, .hdr-pill-btn:active, .gold-btn:active, .tab-btn:active, .m-pillar-btn:active {
-    transform: scale(0.98);
+.portal-pill:hover, .nav-pill:hover, .header-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(212, 175, 55, 0.65);
 }
 
-/* Smooth Tab & View Entrance Animation */
-@keyframes vyasTabFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.tab-view-container.active,
-.tab-content.active,
-.tab-pane.active {
-    animation: vyasTabFadeIn 0.32s var(--ease-luxury) both;
-}
-
-/* Subtle Celestial Ambient Pulse for Active Badges */
 @keyframes vyasGoldPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.25); }
     50% { box-shadow: 0 0 16px 2px rgba(212, 175, 55, 0.18); }
@@ -186,6 +268,17 @@ code, pre, .font-mono {
     background: #FFFFFF !important;
     color: #0F172A !important;
     border-color: rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Mobile Touch Targets & Zero iOS Auto-Zoom */
+@media (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+    button, .portal-pill, .tab-nav-btn, .header-btn {
+        min-height: 42px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

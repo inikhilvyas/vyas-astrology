@@ -40,7 +40,7 @@
             background-image: radial-gradient(circle at 15% 15%, rgba(30, 58, 138, 0.18), transparent 45%), radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.12), transparent 40%);
             color: var(--text-primary);
             font-family: var(--font-devanagari);
-            min-height: 100vh;
+            min-height: 100dvh;
             padding-bottom: 70px;
         }
 
@@ -67,7 +67,7 @@
             background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
             color: var(--text-secondary); text-decoration: none;
             font-size: 0.82rem; font-weight: 600; white-space: nowrap;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
         .portal-pill:hover { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); border-color: var(--border-gold); }
         .portal-pill.active {
@@ -106,7 +106,7 @@
             padding: 9px 16px; border-radius: 8px; font-size: 0.84rem; font-weight: 700;
             cursor: pointer; border: 1px solid var(--border-gold);
             background: rgba(212, 175, 55, 0.12); color: var(--gold-light);
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
         .action-btn:hover { background: rgba(212, 175, 55, 0.25); }
 
@@ -116,7 +116,7 @@
         }
         .profile-card {
             background: var(--bg-card); border: 1px solid var(--border-subtle);
-            border-radius: 12px; padding: 18px; transition: all 0.2s ease;
+            border-radius: 12px; padding: 18px; transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             display: flex; flex-direction: column; justify-content: space-between;
         }
         .profile-card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
@@ -138,7 +138,7 @@
             padding: 6px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700;
             border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.04);
             color: var(--text-secondary); text-decoration: none; cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
         .p-btn:hover { background: rgba(212, 175, 55, 0.15); border-color: var(--gold); color: var(--gold-light); }
         .p-btn.primary { background: rgba(212, 175, 55, 0.2); border-color: var(--gold); color: var(--gold-light); }

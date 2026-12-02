@@ -51,7 +51,7 @@
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
                 radial-gradient(circle at 82% 88%, rgba(56, 189, 248, 0.05) 0%, transparent 40%);
-            min-height: 100vh;
+            min-height: 100dvh;
             padding-bottom: 70px;
         }
 
@@ -113,7 +113,7 @@
             font-size: 0.82rem;
             border: none;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .btn-gold:hover {
@@ -149,7 +149,7 @@
             font-size: 0.82rem;
             font-weight: 600;
             white-space: nowrap;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .portal-pill:hover {
@@ -426,7 +426,7 @@
 
         table.matrix-table td {
             cursor: pointer;
-            transition: all 0.15s;
+            transition: transform 0.15s, opacity 0.15s, background-color 0.15s, border-color 0.15s;
         }
 
         table.matrix-table td:hover {
@@ -519,6 +519,7 @@
         <a href="/horary/" class="portal-pill"><span>❓</span><span>प्रश्न कुण्डली</span></a>
     </nav>
 
+    <main id="main-content">
     <div class="container">
         <!-- Hero Banner -->
         <div class="hero-banner">
@@ -1099,6 +1100,7 @@
     <script defer src="/js/vyas-subpage-theme.js?v=1.0"></script>
     <script defer src="/js/vyas_flash_nav.js?v=1"></script>
     <script defer src="/js/vyas_command_palette.js?v=1"></script>
+</main>
 </body>
 
 </html>
