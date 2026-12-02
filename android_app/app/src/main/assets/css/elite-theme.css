@@ -564,6 +564,34 @@ svg {
     z-index: 5;
 }
 
+/* Cross-Document View Transitions & Unified AppShell Header Alignment */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.22s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-header, .master-header, .top-header {
+    min-height: 60px;
+    box-sizing: border-box;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.vyas-portal-pill-strip {
+    min-height: 48px;
+    box-sizing: border-box;
+}
+
+.vyas-page-leaving {
+    opacity: 0.72 !important;
+    transition: opacity 0.14s ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;

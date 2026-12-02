@@ -203,12 +203,44 @@
         }
     }
 
+    function initSmoothNavigation() {
+        var prefetched = {};
+        function prefetch(url) {
+            if (!url || prefetched[url]) return;
+            prefetched[url] = true;
+            try {
+                var l = document.createElement('link');
+                l.rel = 'prefetch';
+                l.href = url;
+                document.head.appendChild(l);
+            } catch (e) {}
+        }
+        document.addEventListener('pointerenter', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+            if (a && a.getAttribute('href').indexOf('javascript:') === -1) prefetch(a.href);
+        }, true);
+        document.addEventListener('touchstart', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+            if (a && a.getAttribute('href').indexOf('javascript:') === -1) prefetch(a.href);
+        }, { passive: true, capture: true });
+        document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+            if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            var href = a.getAttribute('href') || '';
+            if (!href || href.indexOf('javascript:') === 0 || href.indexOf('#') === 0) return;
+            if (document.body && !('startViewTransition' in document)) {
+                document.body.classList.add('vyas-page-leaving');
+            }
+        });
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); checkHashTrigger(); });
+        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); checkHashTrigger(); initSmoothNavigation(); });
     } else {
         ensureChrome();
         updateOfflineBanner();
         checkHashTrigger();
+        initSmoothNavigation();
     }
 
     global.VyasStudioUX = { openPalette: openPalette, closePalette: closePalette, announce: announce };

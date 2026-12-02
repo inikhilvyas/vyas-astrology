@@ -229,9 +229,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', function () {
-        if (!window.VyasStudioUX && !document.querySelector('script[src*="vyas-studio-ux.js"]')) {
+        if (!window.VyasStudioUX && !document.querySelector('script[src*="vyas-studio-ux.js?v=3.5"]')) {
             var sx = document.createElement('script');
-            sx.src = '/js/vyas-studio-ux.js';
+            sx.src = '/js/vyas-studio-ux.js?v=3.5';
             sx.defer = true;
             document.head.appendChild(sx);
         }
