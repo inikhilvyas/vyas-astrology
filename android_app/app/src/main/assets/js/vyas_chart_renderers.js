@@ -27,6 +27,9 @@
          * Renders Placidus unequal house cusps with exact degree spans and residing planets.
          */
         renderKPChalitChart: function (housesData, placidusCusps, size, isLight) {
+            if (typeof isLight === 'undefined') {
+                isLight = (document.documentElement.getAttribute('data-theme') === 'light');
+            }
             var s = size || 460;
             var h = s / 2.0;
             var q = s / 4.0;
@@ -305,7 +308,7 @@
             var textMuted = isLight ? '#64748B' : '#94a3b8';
 
             var parts = [];
-            parts.push('<svg width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" class="vyas-ashtakavarga-chart" style="max-width:100%; height:auto;">');
+            parts.push('<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" class="vyas-ashtakavarga-chart" style="width:100%; max-width:' + s + 'px; height:auto; display:block;">');
             parts.push('<defs>' + bgGrad + '<filter id="avShd"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.85"/></filter></defs>');
 
             // Outer frame

@@ -123,9 +123,10 @@
 
         .chart-box {
             display: flex; justify-content: center; align-items: center;
-            background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 14px;
-            border: 1px solid var(--border-subtle); min-height: 420px;
+            background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 10px;
+            border: 1px solid var(--border-subtle); width: 100%; min-width: 0; box-sizing: border-box;
         }
+        .main-grid > *, .card { min-width: 0; max-width: 100%; box-sizing: border-box; }
 
         /* Summary Badges */
         .metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
