@@ -166,6 +166,30 @@
             }
         } catch (e) {}
 
+        // Client-side zero-key backup (uses visitor's own IP if server upstream hits rate limit)
+        try {
+            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+            var pMsgs = [{ role: 'system', content: sysPrompt }]
+                .concat(history.slice(-4).map(function (m) {
+                    return { role: m.role === 'user' ? 'user' : 'assistant', content: String(m.content || '').replace(/<[^>]+>/g, ' ') };
+                }))
+                .concat([{ role: 'user', content: query }]);
+            var pRes = await fetch('https://text.pollinations.ai/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: ctrl ? ctrl.signal : undefined,
+                body: JSON.stringify({ messages: pMsgs, model: 'openai', 'private': true })
+            });
+            if (timer) clearTimeout(timer);
+            if (pRes.ok) {
+                var pTxt = (await pRes.text()).trim();
+                if (pTxt && pTxt.length > 8 && pTxt.indexOf('Free limit reached') === -1 && pTxt.indexOf('enter.pollinations.ai') === -1) {
+                    return pTxt.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+                }
+            }
+        } catch (e2) {}
+
         if (global.VyasDaivagyaVision && typeof global.VyasDaivagyaVision.synthesizeHolisticReading === 'function') {
             return global.VyasDaivagyaVision.synthesizeHolisticReading(query, chart);
         }
