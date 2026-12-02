@@ -284,6 +284,13 @@ button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vy
     border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
+[data-theme="light"] #themeToggleBtn,
+[data-theme="light"] .luxury-nav-btn {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid rgba(180, 134, 11, 0.34) !important;
+}
+
 [data-theme="light"] input,
 [data-theme="light"] select,
 [data-theme="light"] textarea {

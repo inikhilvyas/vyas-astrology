@@ -3597,19 +3597,6 @@
                     </svg></span><span id="langSwitchText">EN</span>
             </button>
 
-            <!-- Compact Tools Dropdown (Family Vault, BTR, Share Card) -->
-            <div class="vyas-tools-wrap">
-                <button class="luxury-nav-btn" onclick="var m=document.getElementById('vyasToolsMenu'); m.style.display=(m.style.display==='block'?'none':'block');" title="विशेष ज्योतिष टूल्स">
-                    <span>टूल्स ▾</span>
-                </button>
-                <div class="vyas-tools-menu" id="vyasToolsMenu" onclick="this.style.display='none';">
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openEditProfileModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> विवरण सम्पादित करें</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openFamilyVaultModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> परिवार वॉल्ट</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openBTRModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> BTR समय सुधार</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openShareCardModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg> शेयर कार्ड बनाएं</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openProModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/><line x1="2" y1="9" x2="22" y2="9"/></svg> PRO सदस्यता</button>
-                </div>
-            </div>
             <!-- Google Sign-In Box -->
             <div class="google-auth-wrapper" id="googleAuthWrapper">
                 <button class="google-signin-btn" id="googleSignInBtn" onclick="VyasDesktop.promptGoogleSignIn()">
@@ -3652,10 +3639,6 @@
             <button class="luxury-nav-btn" onclick="if(window.VyasStudioUX)VyasStudioUX.openPalette();" title="त्वरित खोज व नेविगेशन (Ctrl+K)" aria-label="कमांड पैलेट खोलें">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span class="btn-text">⌘K</span>
-            </button>
-            <button class="luxury-nav-btn" onclick="VyasDesktop.openSavedProfilesModal()" title="सुरक्षित कुण्डलियाँ">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span class="btn-text">कुण्डलियाँ</span>
             </button>
 
             <button class="luxury-nav-btn gold-accent" onclick="VyasDesktop.openNewProfileModal()"
@@ -3731,10 +3714,20 @@
             </div>
         </div>
 
-        <a href="/saved-kundli/" class="portal-pill" title="सुरक्षित कुण्डली वॉल्ट">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span>कुण्डली वॉल्ट</span>
-        </a>
+        <div class="vyas-cat-group">
+            <button type="button" class="portal-pill vyas-cat-trigger" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>वॉल्ट व टूल्स ▾</span>
+            </button>
+            <div class="vyas-cat-menu">
+                <a href="javascript:void(0)" onclick="VyasDesktop.openSavedProfilesModal()" class="vyas-cat-link">मेरी सुरक्षित कुण्डलियाँ<span>त्वरित प्रोफ़ाइल स्विचर व क्लाउड सिंक</span></a>
+                <a href="/saved-kundli/" class="vyas-cat-link">कुण्डली वॉल्ट पेज<span>सभी सुरक्षित कुण्डलियाँ प्रबंधित करें</span></a>
+                <a href="javascript:void(0)" onclick="VyasDesktop.openFamilyVaultModal()" class="vyas-cat-link">परिवार वॉल्ट<span>पारिवारिक कुण्डली संग्रह</span></a>
+                <a href="javascript:void(0)" onclick="VyasDesktop.openEditProfileModal()" class="vyas-cat-link">विवरण सम्पादित करें<span>जन्म तिथि, समय व शहर बदलें</span></a>
+                <a href="javascript:void(0)" onclick="VyasDesktop.openBTRModal()" class="vyas-cat-link">BTR समय सुधार<span>रूलिंग प्लैनेट्स से जन्म समय शुद्धि</span></a>
+                <a href="javascript:void(0)" onclick="VyasDesktop.openShareCardModal()" class="vyas-cat-link">शेयर कार्ड बनाएं<span>सोशल मीडिया के लिए कुण्डली कार्ड</span></a>
+            </div>
+        </div>
 
         <a href="javascript:void(0)" onclick="VyasDesktop.openProModal()" class="portal-pill pro-pill"
             style="border:1px solid rgba(212,175,55,0.7); background:linear-gradient(135deg, rgba(212,175,55,0.18) 0%, rgba(245,158,11,0.25) 100%); color:var(--gold-classic, #92400e); font-weight:800;"
@@ -18474,21 +18467,15 @@
 
     <!-- VYAS ASTRA OFFICIAL FOOTER & SOLE FOUNDER ACCREDITATION -->
     <!-- VYAS ASTRA OFFICIAL FOOTER & FOUNDER ACCREDITATION -->
-    <footer style="margin-top:50px; padding:32px 16px; border-top:1px solid rgba(212,175,55,0.3); background:rgba(7,11,25,0.95); text-align:center; font-size:0.88rem; color:#94A3B8; line-height:1.7;">
-        <div style="color:var(--accent-gold); font-weight:700; font-size:0.96rem; margin-bottom:8px; letter-spacing:0.5px;">
-            ✦ VYAS ASTRA • प्रामाणिक वैदिक खगोल-शास्त्र एवं दैवज्ञ प्रणाली ✦
+    <footer style="margin-top:32px; padding:18px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface); text-align:center; font-size:0.74rem; color:var(--text-muted); line-height:1.6;">
+        <div>
+            <b style="color:var(--gold-classic);">VYAS ASTRA</b> • Nikhil Vyas (Pali, Rajasthan) •
+            <a href="tel:9414121172" style="color:var(--text-secondary); text-decoration:none; font-weight:600;">+91 9414121172</a> •
+            <a href="mailto:inikhilvyas@gmail.com" style="color:var(--text-secondary); text-decoration:none; font-weight:600;">inikhilvyas@gmail.com</a> •
+            <a href="https://vyasastro.in" target="_blank" rel="noopener noreferrer" style="color:var(--gold-classic); text-decoration:none; font-weight:700;">vyasastro.in</a>
         </div>
-        <div style="color:#E2E8F0; font-size:0.96rem; margin-bottom:6px;">
-            संस्थापक (Founder): <b style="color:var(--accent-gold); font-size:1.05rem;">निखिल व्यास (Nikhil Vyas)</b> • <span style="color:#fcd34d; font-weight:700;">M.A. (ज्योतिष), LL.B</span> • <span style="color:#cbd5e1;">पाली, राजस्थान (Pali, Rajasthan)</span>
-        </div>
-        <div style="color:#CBD5E1; font-size:0.88rem; margin-bottom:6px;">
-            वैदिक शोध पीठ: <b>व्यास अस्त्र वैदिक शोध संस्थान (VYAS Research Foundation)</b> • NASA JPL 0.001″ परिशुद्धता
-        </div>
-        <div style="margin-bottom:8px; font-size:0.88rem; color:#CBD5E1;">
-            मोबाइल / WhatsApp: <a href="tel:9414121172" style="color:#38BDF8; font-weight:800; text-decoration:none;">+91 9414121172</a> (9414121172) • ईमेल: <a href="mailto:inikhilvyas@gmail.com" style="color:#38BDF8; font-weight:800; text-decoration:none;">inikhilvyas@gmail.com</a> • वेबसाइट: <a href="https://vyasastro.in" target="_blank" style="color:#fcd34d; font-weight:800; text-decoration:none;" rel="noopener noreferrer">vyasastro.in</a>
-        </div>
-        <div style="font-size:0.75rem; color:#64748B; margin-top:6px;">
-            © 2026 VYAS ASTRA • सर्वाधिकार सुरक्षित • NASA JPL Swiss Ephemeris 0.001" विशुद्ध खगोलीय परिशुद्धता।
+        <div style="margin-top:4px; font-size:0.70rem; opacity:0.85;">
+            © 2026 VYAS ASTRA • All Rights Reserved • Swiss Ephemeris 0.001″
         </div>
     </footer>
     <script defer src="js/vyas_bhavat_bhavam.js"></script>
