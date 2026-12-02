@@ -10,7 +10,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <link rel="stylesheet" href="css/elite-theme.css?v=3.5">
+    <link rel="stylesheet" href="css/elite-theme.css?v=3.6">
     <script>
         // Initialize Service Worker for Web Push & Daily Panchang Notifications
         if ('serviceWorker' in navigator) {
@@ -2832,7 +2832,7 @@
         }
 
     </style>
-    <link rel="stylesheet" href="/css/elite-theme.css?v=3.5">
+    <link rel="stylesheet" href="/css/elite-theme.css?v=3.6">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Google Fonts for High-Definition Vedic Reading -->
@@ -10459,7 +10459,7 @@
                     });
                     if (proxyRes.ok) {
                         var pData = await proxyRes.json();
-                        if (pData && pData.reply) {
+                        if (pData && pData.reply && !pData.is_fallback && pData.reply.indexOf('शुभ ग्रहों का संबल') === -1) {
                             if (window.VyasAIEngine) {
                                 window.VyasAIEngine.chatHistory.push({ role: "user", content: query });
                                 window.VyasAIEngine.chatHistory.push({ role: "assistant", content: pData.rawText || pData.reply });

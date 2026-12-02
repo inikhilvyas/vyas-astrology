@@ -2,6 +2,8 @@
    VYAS ASTRA — Elite Luxury Celestial Design System (v3.0 — W3C DTCG OKLCH)
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Khand:wght@500;600;700&display=swap');
+
 :root {
     color-scheme: dark light;
 
@@ -143,8 +145,31 @@ html, body, button, input, select, textarea {
     font-family: var(--font-sans) !important;
 }
 
-h1, h2, h3 {
+h1, h2, h3, .vyas-ed-title, .col-title, .card-title {
+    font-family: 'Laila', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif !important;
     text-wrap: balance;
+}
+
+.metric-num, .vyas-hero-val {
+    font-family: 'Khand', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif !important;
+}
+
+/* Chatbot Bubble High-Contrast Legibility (Light & Dark Modes) */
+.ai-float-messages .chat-bubble.user {
+    background: linear-gradient(135deg, #1E3A8A, #1D4ED8) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(30, 58, 138, 0.45) !important;
+}
+
+.ai-float-messages .chat-bubble.sage {
+    background: var(--bg-card-alt) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-gold) !important;
+}
+
+[data-theme="light"] .ai-float-messages .chat-bubble.sage {
+    background: #FFFDF7 !important;
+    color: #1E293B !important;
 }
 
 p, .vyas-ed-sub {

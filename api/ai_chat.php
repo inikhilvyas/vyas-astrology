@@ -654,7 +654,8 @@ if (!empty($sutraContext)) {
                      "<small style='color:#94a3b8;'>✓ व्यास अस्त्र प्रामाणिक शास्त्र वेध (Brihat Parashara Standard)।</small>";
     echo json_encode([
         "reply" => $fallbackReply,
-        "rawText" => strip_tags($fallbackReply)
+        "rawText" => strip_tags($fallbackReply),
+        "is_fallback" => true
     ]);
     exit();
 }
@@ -667,6 +668,7 @@ $safeFallback = "<b>ॐ नमः शिवाय। सादर प्रण�
 
 echo json_encode([
     "reply" => $safeFallback,
-    "rawText" => strip_tags($safeFallback)
+    "rawText" => strip_tags($safeFallback),
+    "is_fallback" => true
 ]);
 exit();
