@@ -729,10 +729,13 @@
 
             var prof = chart.profile || {};
             var name = prof.name || "जातक";
-            var lagna = ctx.lagnaSign || (prof.asc_sign || "मेष");
+            var lagna = ctx.lagnaSign || prof.asc_sign || "मेष";
             var lagnaLord = ctx.lagnaLord || "मंगल";
+            var rashi = prof.moon_sign || prof.rashi || "";
+            var nakshatra = prof.nakshatra || prof.moon_nakshatra || "";
             var adObj = chart.active_dasha || {};
             var dasha = [adObj.md, adObj.ad, adObj.pd].filter(Boolean).join(" → ") || ctx.dasha || "विंशोत्तरी दशा";
+            var dashaEnd = adObj.ad_end || adObj.md_end || "";
             var q = String(query || "").trim().toLowerCase();
 
             var pTable = chart.planet_table || [];
@@ -746,46 +749,135 @@
             function pSummary(hiName) {
                 var pl = getP(hiName);
                 if (!pl) return hiName;
-                return hiName + " (भाव " + (pl.house || pl.h || "-") + ", " + (pl.sign || pl.r || "-") + ")";
+                var h = pl.house || pl.h || "-";
+                var s = pl.sign || pl.r || "-";
+                var ext = [];
+                if (pl.retro || pl.is_retrograde) ext.push("वक्री");
+                if (pl.combust || pl.is_combust) ext.push("अस्त");
+                return hiName + " (भाव " + h + ", " + s + (ext.length ? ", " + ext.join("/") : "") + ")";
+            }
+            function evalKP(key) {
+                if (typeof window !== "undefined" && window.VyasKPApex && typeof window.VyasKPApex.evaluateDomain === "function") {
+                    try { return window.VyasKPApex.evaluateDomain(chart, key, "kp_new"); } catch (e) {}
+                }
+                return null;
             }
 
+            // 1. Check if user asked about a specific planet (सूर्य, चन्द्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, केतु)
+            var planetMatchMap = [
+                { hi: "सूर्य", re: /सूर्य|surya|sun\b|रवि/, role: "आत्मबल, पिता, मान-सम्मान और सरकारी/उच्च पद" },
+                { hi: "चन्द्र", re: /चन्द्र|चंद्र|chandra|moon\b/, role: "मन, भावनाएं, माता, सुख और मानसिक शांति" },
+                { hi: "मंगल", re: /मंगल|mangal|mars\b/, role: "साहस, ऊर्जा, भूमि-भवन, भाई और पराक्रम" },
+                { hi: "बुध", re: /बुध|budh|mercury\b/, role: "बुद्धि, वाणी, व्यापार, गणित और संवाद" },
+                { hi: "गुरु", re: /गुरु|बृहस्पति|guru|jupiter\b|brihaspati/, role: "ज्ञान, भाग्य, संतान, विवाह सुख और समृद्धि" },
+                { hi: "शुक्र", re: /शुक्र|shukra|venus\b/, role: "प्रेम, विवाह, ऐश्वर्य, वाहन और कलात्मक सुख" },
+                { hi: "शनि", re: /शनि|shani|saturn\b/, role: "कर्म, मेहनत, नौकरी, अनुशासन और दीर्घकालिक स्थिरता" },
+                { hi: "राहु", re: /राहु|rahu\b/, role: "महत्वाकांक्षा, विदेश, तकनीक और अचानक बदलाव" },
+                { hi: "केतु", re: /केतु|ketu\b/, role: "अध्यात्म, सूक्ष्म अंतर्दृष्टि, वैराग्य और शोध" }
+            ];
+            var askedPlanet = null;
+            for (var pi = 0; pi < planetMatchMap.length; pi++) {
+                if (planetMatchMap[pi].re.test(q)) { askedPlanet = planetMatchMap[pi]; break; }
+            }
+            if (askedPlanet && !/दशा|महादशा|अंतर्दशा|साढ़े|उपाय|रत्न/.test(q)) {
+                var pObj = getP(askedPlanet.hi);
+                var pHouse = pObj ? Number(pObj.house || pObj.h || 0) : 0;
+                var pSign = pObj ? (pObj.sign || pObj.r || "-") : "-";
+                var pNak = pObj ? (pObj.nakshatra || pObj.nak || "") : "";
+                var isActiveDasha = (adObj.md === askedPlanet.hi || adObj.ad === askedPlanet.hi);
+                var houseTone = ([1, 4, 5, 7, 9, 10, 11].indexOf(pHouse) !== -1)
+                    ? "यह केंद्र/त्रिकोण या लाभ का शुभ स्थान है — इसलिए ग्रह आपको सहयोग और प्रगति देने में सक्षम है।"
+                    : ([6, 8, 12].indexOf(pHouse) !== -1)
+                        ? "यह त्रिक भाव है — फल पाने के लिए अतिरिक्त धैर्य और नियमित प्रयास आवश्यक होगा, पर संघर्ष के बाद निखार आता है।"
+                        : "यह स्थान मेहनत के अनुपात में धीरे-धीरे स्थिर फल प्रदान करता है।";
+                return "<div style='line-height:1.65;'>" +
+                    "<b>" + name + " जी — " + askedPlanet.hi + " ग्रह विश्लेषण</b>" +
+                    (isActiveDasha ? " <span style='font-size:0.74rem;padding:2px 8px;border-radius:999px;background:#10b98122;color:#10b981;font-weight:700;'>दशा में सक्रिय</span>" : "") + "<br>" +
+                    "• <b>स्थिति:</b> आपकी कुण्डली में " + askedPlanet.hi + " <b>भाव " + (pHouse || "-") + "</b> (" + pSign + " राशि" + (pNak ? ", " + pNak + " नक्षत्र" : "") + ") में स्थित हैं।<br>" +
+                    "• <b>प्रभाव क्षेत्र:</b> " + askedPlanet.role + " पर इनका सीधा असर रहता है। " + houseTone + "<br>" +
+                    (isActiveDasha ? "• <b>विशेष:</b> अभी " + dasha + " चल रही है, इसलिए " + askedPlanet.hi + " का प्रभाव जीवन में स्पष्ट दिखेगा।" : "• <b>सुझाव:</b> इनके शुभ फल बढ़ाने के लिए संबंधित कार्यक्षेत्र में अनुशासन व नियमितता रखें।") +
+                    "</div>";
+            }
+
+            // 2. Basic identity / Lagna / Rashi / Nakshatra / Manglik / Sade Sati queries
+            if (/लग्न|राशि|नक्षत्र|lagna|rashi|nakshatra|कुण्डली कैसी|मेरा भविष्य|ओवरव्यू|overview|profile/.test(q)) {
+                var moonSummary = pSummary("चन्द्र");
+                var jupSummary = pSummary("गुरु");
+                var satSummary = pSummary("शनि");
+                return "<div style='line-height:1.65;'>" +
+                    "<b>" + name + " जी — कुण्डली सार</b><br>" +
+                    "• <b>लग्न व राशि:</b> आपका लग्न <b>" + lagna + "</b> (स्वामी " + lagnaLord + ")" + (rashi ? (" और जन्म राशि <b>" + rashi + "</b>") : "") + (nakshatra ? (" (" + nakshatra + " नक्षत्र)") : "") + " है।<br>" +
+                    "• <b>प्रमुख ग्रह:</b> " + moonSummary + ", " + jupSummary + ", " + satSummary + "।<br>" +
+                    "• <b>वर्तमान समय (" + dasha + "):</b> अभी की दशा आपके कर्म और नई योजना पर काम करने का संकेत दे रही है। किसी खास विषय (जैसे करियर, शादी या धन) पर पूछें तो मैं सटीक समय बता दूँगा।" +
+                    "</div>";
+            }
+            if (/मांगलिक|manglik|मंगल दोष|कालसर्प|साढ़ेसाती|साढ़े साती|sade sati|ढैय्या/.test(q)) {
+                var marsObj = getP("मंगल");
+                var marsH = marsObj ? Number(marsObj.house || marsObj.h || 0) : 0;
+                var isManglik = ([1, 2, 4, 7, 8, 12].indexOf(marsH) !== -1);
+                var satObj = getP("शनि");
+                return "<div style='line-height:1.65;'>" +
+                    "<b>" + name + " जी — दोष व गोचर जांच</b><br>" +
+                    "• <b>मंगल स्थिति:</b> मंगल भाव <b>" + (marsH || "-") + "</b> में हैं — " + (isManglik ? "पारंपरिक नियम से <b>मांगलिक योग</b> बनता है (विवाह मिलान में अष्टकूट व सप्तमेश जांच आवश्यक है)।" : "आप <b>मांगलिक नहीं</b> हैं।") + "<br>" +
+                    "• <b>शनि स्थिति:</b> " + (satObj ? pSummary("शनि") : "शनि संतुलित") + "। सक्रिय दशा: <b>" + dasha + "</b>।<br>" +
+                    "• <b>सुझाव:</b> बिना पूरी कुण्डली और नवांश (D-9) देखे किसी दोष से घबराने की आवश्यकता नहीं है।" +
+                    "</div>";
+            }
+
+            // 3. Job vs Business comparison
+            if ((/नौकरी|job/.test(q)) && (/व्यापार|बिजनेस|business/.test(q))) {
+                var jobApex = evalKP("job");
+                var bizApex = evalKP("business");
+                var jobOk = jobApex && /PROMISED/.test(jobApex.verdictHi);
+                var bizOk = bizApex && /PROMISED/.test(bizApex.verdictHi);
+                var rec = (jobOk && !bizOk) ? "आपकी कुण्डली में <b>नौकरी / स्थिर सेवा</b> के योग अधिक मजबूत दिख रहे हैं।"
+                    : (bizOk && !jobOk) ? "आपकी कुण्डली में <b>स्वतंत्र व्यापार / व्यवसाय</b> के योग अधिक प्रबल हैं।"
+                    : "दोनों के मिले-जुले योग हैं — शुरुआत में नौकरी के साथ साइड-इनकम या पार्टनरशिप से व्यापार करना सुरक्षित रहेगा।";
+                return "<div style='line-height:1.65;'>" +
+                    "<b>नौकरी बनाम व्यापार — कुण्डली तुलना</b><br>" +
+                    "• <b>निर्णय:</b> " + rec + "<br>" +
+                    "• <b>आधार:</b> " + lagna + " लग्न, दशमेश/षष्ठेश बल एवं सक्रिय दशा <b>" + dasha + "</b>।<br>" +
+                    "• <b>व्यावहारिक सलाह:</b> बड़े निवेश से पहले अपनी वर्तमान अंतर्दशा (" + (adObj.ad || "-") + ") के अनुसार छोटा पायलट प्रोजेक्ट आजमाएं।" +
+                    "</div>";
+            }
+
+            // 4. Domain classification (Expanded Hindi + Hinglish + English)
             var topic = "general";
             var kpKey = "job";
-            if (/विवाह|शादी|marriage|spouse|love|patni|pati|पत्नी|पति|रिश्ता|परिवार/.test(q)) { topic = "marriage"; kpKey = "marriage"; }
-            else if (/व्यापार|व्यवसाय|business|startup|trade|dukan|दुकान/.test(q)) { topic = "business"; kpKey = "business"; }
-            else if (/प्रमोशन|पदोन्नति|promotion|increment|तरक्की/.test(q)) { topic = "promotion"; kpKey = "promotion"; }
-            else if (/नौकरी|करियर|job|career|naukri|सरकारी|कामकाज/.test(q)) { topic = "job"; kpKey = "job"; }
-            else if (/धन|पैसा|वित्त|income|wealth|money|paisa|कर्ज|आर्थिक|समृद्धि/.test(q)) { topic = "wealth"; kpKey = "wealth"; }
-            else if (/संतान|बच्चा|child|baby|putra|putri/.test(q)) { topic = "childbirth"; kpKey = "childbirth"; }
-            else if (/शिक्षा|पढ़ाई|study|education|exam|परीक्षा/.test(q)) { topic = "education"; kpKey = "education"; }
-            else if (/घर|मकान|जमीन|प्रॉपर्टी|property|vehicle|वाहन/.test(q)) { topic = "property"; kpKey = "property"; }
-            else if (/विदेश|foreign|abroad|visa|pr/.test(q)) { topic = "foreign"; kpKey = "foreign"; }
-            else if (/कोर्ट|मुकदमा|case|litigation|विवाद/.test(q)) { topic = "litigation"; kpKey = "litigation"; }
-            else if (/स्वास्थ्य|सेहत|health|रोग|बीमारी|illness/.test(q)) { topic = "health"; kpKey = "health"; }
+            if (/विवाह|शादी|marriage|spouse|love|प्रेम|प्यार|patni|pati|पत्नी|पति|रिश्ता|तलाक|divorce/.test(q)) { topic = "marriage"; kpKey = "marriage"; }
+            else if (/व्यापार|व्यवसाय|बिजनेस|business|startup|trade|dukan|दुकान|पार्टनरशिप/.test(q)) { topic = "business"; kpKey = "business"; }
+            else if (/प्रमोशन|पदोन्नति|promotion|increment|तरक्की|सैलरी|salary/.test(q)) { topic = "promotion"; kpKey = "promotion"; }
+            else if (/नौकरी|करियर|job|career|naukri|सरकारी|कामकाज|रोजगार|इंटरव्यू|interview/.test(q)) { topic = "job"; kpKey = "job"; }
+            else if (/धन|पैसा|वित्त|income|wealth|money|paisa|कर्ज|आर्थिक|समृद्धि|निवेश|शेयर|stock|लॉटरी/.test(q)) { topic = "wealth"; kpKey = "wealth"; }
+            else if (/संतान|बच्चा|child|baby|putra|putri|गर्भ/.test(q)) { topic = "childbirth"; kpKey = "childbirth"; }
+            else if (/शिक्षा|पढ़ाई|study|education|exam|परीक्षा|डिग्री|कॉलेज/.test(q)) { topic = "education"; kpKey = "education"; }
+            else if (/घर|मकान|जमीन|प्रॉपर्टी|property|vehicle|वाहन|गाड़ी|फ्लैट/.test(q)) { topic = "property"; kpKey = "property"; }
+            else if (/विदेश|foreign|abroad|visa|pr\b|ऑनसाइट|बाहर जाना/.test(q)) { topic = "foreign"; kpKey = "foreign"; }
+            else if (/कोर्ट|मुकदमा|case|litigation|विवाद|शत्रु|दुश्मन/.test(q)) { topic = "litigation"; kpKey = "litigation"; }
+            else if (/स्वास्थ्य|सेहत|health|रोग|बीमारी|illness|दर्द|अस्पताल/.test(q)) { topic = "health"; kpKey = "health"; }
             else if (/राजनीति|politics|पद|नेता|चुनाव|अधिकार/.test(q)) { topic = "politics"; kpKey = "promotion"; }
-            else if (/दशा|महादशा|अंतर्दशा|dasha|गोचर|transit|साढ़े/.test(q)) { topic = "dasha"; kpKey = "job"; }
-            else if (/उपाय|रत्न|remedy|upay|मंत्र|mantra|दान|यंत्र/.test(q)) { topic = "remedy"; kpKey = "job"; }
-            else if (/मन|तनाव|आदत|overthinking|stress|मनोवैज्ञानिक/.test(q)) { topic = "mind"; kpKey = "health"; }
+            else if (/दशा|महादशा|अंतर्दशा|dasha|गोचर|transit|अच्छा समय|बुरा समय|कब बदलेगा/.test(q)) { topic = "dasha"; kpKey = "job"; }
+            else if (/उपाय|रत्न|remedy|upay|मंत्र|mantra|दान|यंत्र|पूजा|पत्थर|stone/.test(q)) { topic = "remedy"; kpKey = "job"; }
+            else if (/मन|तनाव|आदत|overthinking|stress|चिंता|नींद|डर|मनोवैज्ञानिक/.test(q)) { topic = "mind"; kpKey = "health"; }
 
-            var apex = (typeof window !== "undefined" && window.VyasKPApex && typeof window.VyasKPApex.evaluateDomain === "function")
-                ? window.VyasKPApex.evaluateDomain(chart, kpKey, "kp_new")
-                : null;
+            var apex = evalKP(kpKey);
+            var isWhenQuery = /कब|when|कितने दिन|किस साल|किस महीने|2026|2027|2028/.test(q);
 
-            var statusLine = "समय सामान्य व संतुलित है — सही योजना से आगे बढ़ें।";
+            var statusLine = "समय सामान्य व संतुलित है — सही योजना और निरंतर मेहनत से काम बनेंगे।";
             var badge = "संतुलित";
             var badgeCol = "#eab308";
             if (apex) {
                 if (/PROMISED/.test(apex.verdictHi) && !/DELAYED/.test(apex.verdictHi)) {
-                    statusLine = "योग आपके पक्ष में हैं — प्रयास करने पर स्पष्ट सफलता मिलेगी।";
+                    statusLine = "योग आपके पक्ष में हैं — सक्रिय प्रयास करने पर स्पष्ट सफलता मिलेगी।";
                     badge = "अनुकूल"; badgeCol = "#10b981";
                 } else if (/DELAYED/.test(apex.verdictHi)) {
-                    statusLine = "काम बनेगा, लेकिन थोड़ी देरी और लगातार मेहनत के बाद।";
+                    statusLine = "कार्य सिद्ध होगा, लेकिन थोड़ी देरी और लगातार धैर्य के बाद।";
                     badge = "मेहनत से सफल"; badgeCol = "#eab308";
                 } else if (/MIXED/.test(apex.verdictHi)) {
-                    statusLine = "मिला-जुला परिणाम है — सोच-समझकर और बिना जल्दबाज़ी निर्णय लें।";
+                    statusLine = "मिला-जुला परिणाम है — बिना जल्दबाज़ी और पूरी जांच के बाद निर्णय लें।";
                     badge = "सामान्य"; badgeCol = "#f59e0b";
                 } else {
-                    statusLine = "अभी बड़े बदलाव या जोखिम से बचें, धैर्य से स्थिर रहें।";
+                    statusLine = "अभी बड़े जोखिम या अचानक बदलाव से बचें; स्थिर रहकर तैयारी मजबूत करें।";
                     badge = "सावधानी"; badgeCol = "#ef4444";
                 }
             }
@@ -793,7 +885,7 @@
             if (topic === "dasha") {
                 return "<div style='line-height:1.65;'>" +
                     "<b>" + name + " जी — सक्रिय दशा उत्तर</b> <span style='font-size:0.74rem;padding:2px 8px;border-radius:999px;background:" + badgeCol + "22;color:" + badgeCol + ";font-weight:700;'>" + badge + "</span><br>" +
-                    "• <b>वर्तमान दशा:</b> " + dasha + "<br>" +
+                    "• <b>वर्तमान दशा:</b> " + dasha + (dashaEnd ? (" (अवधि: " + dashaEnd + " तक)") : "") + "<br>" +
                     "• <b>महादशा स्वामी:</b> " + pSummary(adObj.md || lagnaLord) + " • <b>अंतर्दशा स्वामी:</b> " + pSummary(adObj.ad || "शनि") + "<br>" +
                     "• <b>सीधा सार:</b> " + statusLine +
                     "</div>";
@@ -809,7 +901,7 @@
                     (firstRem
                         ? ("• <b>प्रमुख ग्रह (" + firstRem.planetHi + "):</b> " + firstRem.strategy + "<br>" +
                            "• <b>मंत्र:</b> " + firstRem.mantra + "<br>" +
-                           "• <b>दान / सावधानी:</b> " + firstRem.daan + " • रत्न: " + firstRem.gemSafe)
+                           "• <b>दान / रत्न नियम:</b> " + firstRem.daan + " • रत्न: " + firstRem.gemSafe)
                         : ("• लग्नेश <b>" + lagnaLord + "</b> के दिन सात्विक आहार रखें, प्रातः सूर्य को जल दें और जरूरतमंद की सहायता करें।")) +
                     "</div>";
             }
@@ -819,14 +911,15 @@
                     "<b>" + name + " जी — मानसिक स्थिति व धैर्य</b><br>" +
                     "• <b>चन्द्र स्थिति:</b> " + pSummary("चन्द्र") + " • <b>लग्नेश:</b> " + pSummary(lagnaLord) + "<br>" +
                     "• <b>दशा प्रभाव:</b> " + dasha + "<br>" +
-                    "• <b>सीधा सुझाव:</b> बड़े निर्णय लिखकर लें, एक साथ दो काम न पकड़ें और शाम को 10 मिनट मौन ध्यान करें।" +
+                    "• <b>सीधा सुझाव:</b> बड़े निर्णय लिखकर लें, एक साथ दो काम न पकड़ें और शाम को 10 मिनट मौन ध्यान व गहरी सांस का अभ्यास करें।" +
                     "</div>";
             }
 
             if (topic === "general") {
                 return "<div style='line-height:1.65;'>" +
-                    "<b>" + name + " जी (" + lagna + " लग्न)</b> • <b>सक्रिय दशा:</b> " + dasha + "<br>" +
-                    "• कृपया अपना सटीक प्रश्न लिखें — जैसे <i>\"मेरी नौकरी/प्रमोशन कब होगा?\"</i>, <i>\"धन स्थिति कैसी रहेगी?\"</i>, <i>\"विवाह योग कब है?\"</i> या <i>\"स्वास्थ्य व उपाय बताएं\"</i> — मैं सीधे उसी का संक्षिप्त उत्तर दूँगा।" +
+                    "<b>" + name + " जी (" + lagna + " लग्न) — आपका उत्तर</b><br>" +
+                    "• <b>वर्तमान स्थिति:</b> अभी आपकी <b>" + dasha + "</b> चल रही है और लग्नेश " + pSummary(lagnaLord) + " हैं। " + statusLine + "<br>" +
+                    "• <b>संकेत:</b> किसी विशेष विषय — जैसे <i>नौकरी, व्यापार, धन, विवाह, स्वास्थ्य, कोई ग्रह (शनि/गुरु) या उपाय</i> — के बारे में लिखें या बोलें, मैं ठीक उसी पर सटीक फलादेश दूँगा।" +
                     "</div>";
             }
 
@@ -836,13 +929,22 @@
                 education: "शिक्षा व परीक्षा", property: "मकान / वाहन / संपत्ति", foreign: "विदेश यात्रा",
                 litigation: "विवाद व कोर्ट केस", health: "स्वास्थ्य", politics: "राजनीति व उच्च पद"
             };
-            var refPlanet = (topic === "wealth") ? "गुरु" : ((topic === "marriage") ? "शुक्र" : ((topic === "health") ? "सूर्य" : ((topic === "business") ? "बुध" : "शनि")));
+            var refPlanet = (topic === "wealth" || topic === "childbirth" || topic === "education") ? "गुरु"
+                : ((topic === "marriage" || topic === "property") ? "शुक्र"
+                : ((topic === "health" || topic === "politics") ? "सूर्य"
+                : ((topic === "business") ? "बुध"
+                : ((topic === "foreign") ? "राहु" : "शनि"))));
+
+            var timingLine = isWhenQuery
+                ? ("<br>• <b>संभावित समय:</b> वर्तमान दशा <b>" + dasha + "</b>" + (dashaEnd ? (" (" + dashaEnd + " तक)") : "") + " में इस विषय से जुड़ा मुख्य बदलाव सक्रिय है।")
+                : "";
+
             return "<div style='line-height:1.65;'>" +
                 "<b>" + (topicTitleMap[topic] || "कुण्डली उत्तर") + "</b> <span style='font-size:0.74rem;padding:2px 8px;border-radius:999px;background:" + badgeCol + "22;color:" + badgeCol + ";font-weight:700;'>" + badge + "</span><br>" +
                 "• <b>सीधा निष्कर्ष:</b> " + statusLine + "<br>" +
                 "• <b>कुण्डली आधार:</b> " + lagna + " लग्न, सक्रिय दशा <b>" + dasha + "</b>, प्रमुख कारक " + pSummary(refPlanet) +
-                (apex ? (" (KP कस्प " + apex.domain.cusp + " उप-स्वामी: " + apex.cslHi + ")") : "") + "।<br>" +
-                "• <b>सुझाव:</b> समय के अनुसार धैर्य व नियमित कर्म बनाए रखें; विशिष्ट उपाय पूछने के लिए <i>\"उपाय बताएं\"</i> लिखें।" +
+                (apex ? (" (KP कस्प " + apex.domain.cusp + " उप-स्वामी: " + apex.cslHi + ")") : "") + "।" + timingLine + "<br>" +
+                "• <b>सुझाव:</b> समय के अनुसार धैर्य व नियमित कर्म बनाए रखें; यदि उपाय चाहिए तो <i>\"उपाय बताएं\"</i> लिखें।" +
                 "</div>";
         }
     };
