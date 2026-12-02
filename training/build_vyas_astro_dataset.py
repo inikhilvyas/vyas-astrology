@@ -18,6 +18,7 @@ Usage:
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -86,21 +87,15 @@ def make_record(user_q: str, assistant_a: str, source: str) -> dict:
     }
 
 
-def ocr_pdf_page(page: pymupdf.Page, tess_lang: str = "hin+eng") -> str:
-    if not os.path.exists(TESSERACT_EXE):
-        return ""
-    pix = page.get_pixmap(dpi=180)
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
-        tmp_path = tmp.name
+def ocr_png_file(tmp_path: str, tess_lang: str = "hin+eng") -> str:
     try:
-        pix.save(tmp_path)
         res = subprocess.run(
             [TESSERACT_EXE, tmp_path, "stdout", "-l", tess_lang, "--psm", "6"],
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=30,
+            timeout=25,
         )
         return res.stdout.strip()
     except Exception:
@@ -112,31 +107,50 @@ def ocr_pdf_page(page: pymupdf.Page, tess_lang: str = "hin+eng") -> str:
             pass
 
 
-def extract_pdf_text(pdf_path: Path, skip_ocr: bool = False) -> tuple[str, dict]:
+def extract_pdf_text(pdf_path: Path, skip_ocr: bool = False, max_ocr_pages: int = 150) -> tuple[str, dict]:
     rel = pdf_path.relative_to(BOOKS_DIR)
     cache_file = CACHE_DIR / (str(rel) + ".txt")
     if cache_file.exists() and cache_file.stat().st_size > 80:
         return cache_file.read_text(encoding="utf-8", errors="replace"), {"cached": True, "ocr_pages": 0, "native_pages": 0}
 
     meta = {"cached": False, "ocr_pages": 0, "native_pages": 0}
-    parts = []
+    page_texts: dict[int, str] = {}
+    ocr_jobs: list[tuple[int, str]] = []
     try:
         doc = pymupdf.open(str(pdf_path))
+        total_pages = len(doc)
         for idx, page in enumerate(doc):
             txt = (page.get_text("text") or "").strip()
             if len(txt) >= 40:
-                parts.append(txt)
+                page_texts[idx] = txt
                 meta["native_pages"] += 1
-            elif not skip_ocr:
-                ocr_txt = ocr_pdf_page(page)
-                if len(ocr_txt) >= 25:
-                    parts.append(ocr_txt)
-                meta["ocr_pages"] += 1
+            elif not skip_ocr and os.path.exists(TESSERACT_EXE) and len(ocr_jobs) < max_ocr_pages:
+                pix = page.get_pixmap(dpi=150)
+                with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+                    tmp_path = tmp.name
+                pix.save(tmp_path)
+                ocr_jobs.append((idx, tmp_path))
         doc.close()
     except Exception as e:
-        print(f"  [WARN] PDF error {rel}: {e}")
+        print(f"  [WARN] PDF error {rel}: {e}", flush=True)
         return "", meta
 
+    if ocr_jobs:
+        print(f"  [OCR] {rel}: {len(ocr_jobs)}/{total_pages} scanned pages (4 parallel workers)...", flush=True)
+        done_cnt = 0
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            fut_map = {pool.submit(ocr_png_file, p): idx for idx, p in ocr_jobs}
+            for fut in as_completed(fut_map):
+                idx = fut_map[fut]
+                ocr_txt = fut.result()
+                if len(ocr_txt) >= 25:
+                    page_texts[idx] = ocr_txt
+                meta["ocr_pages"] += 1
+                done_cnt += 1
+                if done_cnt % 15 == 0 or done_cnt == len(ocr_jobs):
+                    print(f"    -> {rel}: {done_cnt}/{len(ocr_jobs)} OCR pages done", flush=True)
+
+    parts = [page_texts[i] for i in sorted(page_texts)]
     full_txt = clean_text("\n\n".join(parts))
     if full_txt:
         cache_file.parent.mkdir(parents=True, exist_ok=True)
@@ -212,6 +226,8 @@ def ingest_books(skip_ocr: bool, max_pdfs: int | None) -> tuple[list[dict], dict
                 add_rec(make_record(q, ch, f"docx:{rel}"))
         except Exception as e:
             print(f"  [WARN] DOCX {rel}: {e}")
+
+    print(f"  [Stage 1/3] JSONL={stats['jsonl']}, MD={stats['md']}, TXT={stats['txt']}, DOCX={stats['docx']} -> {len(records)} examples so far.", flush=True)
 
     # 4. PDF files (Native + Scanned OCR)
     pdfs = sorted(BOOKS_DIR.rglob("*.pdf"))
