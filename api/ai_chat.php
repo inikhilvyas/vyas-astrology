@@ -663,16 +663,28 @@ $githubToken = getenv('GITHUB_TOKEN') ?: trim($routerConfig['github_token'] ?? '
 vyasTryOpenAICompat("https://models.inference.ai.azure.com/chat/completions", $githubToken, "gpt-4o-mini", $messages, 'github-models');
 
 // ----------------------------------------------------------------------
-// 1.5 RESILIENT BACKUP FAILOVER: OpenRouter / OmniRouter
+// 1.4 OMNIROUTE / 9ROUTER DEDICATED FAILOVER (Cloudflare Tunnel / VPS)
+// ----------------------------------------------------------------------
+$omniBase = getenv('OMNIROUTER_BASE_URL') ?: trim($routerConfig['omnirouter_base_url'] ?? '');
+$omniKey = getenv('OMNIROUTER_API_KEY') ?: trim($routerConfig['omnirouter_api_key'] ?? '');
+$omniModels = (!empty($routerConfig['omnirouter_models']) && is_array($routerConfig['omnirouter_models']))
+    ? $routerConfig['omnirouter_models']
+    : ['auto', 'gpt-4o-mini', 'gemini-2.0-flash'];
+if (!empty($omniBase) && !empty($omniKey)) {
+    foreach ($omniModels as $oModel) {
+        vyasTryOpenAICompat($omniBase, $omniKey, $oModel, $messages, 'omniroute', [], 12);
+    }
+}
+
+// ----------------------------------------------------------------------
+// 1.5 RESILIENT BACKUP FAILOVER: OpenRouter
 // ----------------------------------------------------------------------
 
 $routerKey = getenv('OPENROUTER_API_KEY') 
     ?: (isset($routerConfig['openrouter_api_key']) ? trim($routerConfig['openrouter_api_key']) : '')
     ?: (isset($input['openRouterKey']) ? trim($input['openRouterKey']) : '');
 
-$routerBase = getenv('OMNIROUTER_BASE_URL')
-    ?: (isset($routerConfig['omnirouter_base_url']) ? trim($routerConfig['omnirouter_base_url']) : '')
-    ?: 'https://openrouter.ai/api/v1/chat/completions';
+$routerBase = 'https://openrouter.ai/api/v1/chat/completions';
 
 $routerModels = (!empty($routerConfig['preferred_models']) && is_array($routerConfig['preferred_models']))
     ? $routerConfig['preferred_models']
