@@ -450,12 +450,22 @@
                 }
             });
 
-            // Calculate Kendra/Trikona connection
-            var isPositive = (lagneshPos.house !== 6 && lagneshPos.house !== 8 && lagneshPos.house !== 12);
-            var prob = isPositive ? "88%" : "65%";
-            var verdict = isPositive 
+            // Calculate exact cyclic house axis between Lagnesh & Karyesha
+            var hDiff = ((karyeshPos.house - lagneshPos.house + 12) % 12) + 1;
+            var isKendraTrikona = [1, 4, 5, 7, 9, 10].indexOf(hDiff) !== -1;
+            var isTriEkadasha = [3, 11].indexOf(hDiff) !== -1;
+            var isPositive = (lagneshPos.house !== 6 && lagneshPos.house !== 8 && lagneshPos.house !== 12) && (isKendraTrikona || isTriEkadasha);
+            var prob = isKendraTrikona ? "88%" : (isTriEkadasha ? "76%" : "52%");
+            var axisDesc = isKendraTrikona
+                ? "केंद्र-त्रिकोण संरेखण (शुभ इत्थशाल — सापेक्ष दूरी " + hDiff + ")"
+                : (isTriEkadasha
+                    ? "त्रि-एकादश (3-11 लाभदायक संबंध — प्रयास से सिद्धि)"
+                    : ((hDiff === 2 || hDiff === 12)
+                        ? "द्विर्द्वादश (2-12) अक्ष — आपसी तालमेल व अतिरिक्त प्रयास आवश्यक"
+                        : "षडाष्टक (6-8) अक्ष — अवरोध व विलंब के बाद सावधानीपूर्वक सिद्धि"));
+            var verdict = isPositive
                 ? "<span style='color:#10b981; font-weight:800;'>सकारात्मक कार्य सिद्धि योग (High Success)</span>"
-                : "<span style='color:#f59e0b; font-weight:800;'>प्रयास व विलम्ब के उपरांत सफलता</span>";
+                : "<span style='color:#f59e0b; font-weight:800;'>प्रयास व धैर्य के उपरांत मध्यम सिद्धि</span>";
 
             var html = '<div class="phalit-item" style="border-left:4px solid #2dd4bf; background:rgba(45,212,191,0.06);">' +
                 '<div style="font-size:0.98rem; font-weight:800; color:#2dd4bf; margin-bottom:4px;">✦ १. तात्कालिक प्रश्न लग्न एवं कार्येश निर्णय</div>' +
@@ -464,9 +474,9 @@
                 '• <b>विषय:</b> ' + karyaName + ' (भाव ' + karyeshaBhava + ' • राशि ' + karyeshaSign + ' • कार्येश: <b>' + karyeshaLord + ' देव</b>, स्थिति: भाव ' + karyeshPos.house + ')<br>' +
                 '• <b>कार्य सिद्धि संभावना:</b> ' + verdict + ' <b>(सफलता सूचकांक: ' + prob + ')</b>' +
                 '</div>' +
-                '<div class="phalit-item" style="border-left:4px solid #10b981; background:rgba(16,185,129,0.06);">' +
-                '<div style="font-size:0.98rem; font-weight:800; color:#10b981; margin-bottom:4px;">✦ २. इत्थशाल व दीप्तांश संबंध (Tajik Yoga Analysis)</div>' +
-                '• प्रश्न लग्न के स्वामी <b>' + lagnaLord + '</b> एवं कार्येश <b>' + karyeshaLord + '</b> के मध्य शुभ संबंध निर्मित हो रहा है। प्रश्न शास्त्र अनुसार लग्नेश और कार्येश का केंद्र-त्रिकोण संरेखण अभीष्ट कार्य में आने वाले अवरोधों को दूर कर सफलता का मार्ग प्रशस्त करता है।' +
+                '<div class="phalit-item" style="border-left:4px solid ' + (isPositive ? '#10b981' : '#f59e0b') + '; background:rgba(16,185,129,0.06);">' +
+                '<div style="font-size:0.98rem; font-weight:800; color:' + (isPositive ? '#10b981' : '#f59e0b') + '; margin-bottom:4px;">✦ २. लग्नेश-कार्येश अक्ष एवं ताजिक विश्लेषण</div>' +
+                '• प्रश्न लग्नेश <b>' + lagnaLord + '</b> (भाव ' + lagneshPos.house + ') और कार्येश <b>' + karyeshaLord + '</b> (भाव ' + karyeshPos.house + ') के मध्य <b>' + axisDesc + '</b> बन रहा है।' +
                 '</div>' +
                 '<div class="phalit-item" style="border-left:4px solid #38bdf8;">' +
                 '<div style="font-size:0.98rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">✦ ३. कार्य सिद्धि समय-सीमा (Timing of Event)</div>' +

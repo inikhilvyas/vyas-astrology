@@ -194,11 +194,18 @@
     window.addEventListener('offline', updateOfflineBanner);
     window.addEventListener('online', updateOfflineBanner);
 
+    function checkHashTrigger() {
+        if (window.location.hash === '#kundli-calc' && global.VyasDesktop && typeof global.VyasDesktop.openNewProfileModal === 'function') {
+            setTimeout(function () { global.VyasDesktop.openNewProfileModal(); }, 250);
+        }
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); });
+        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); checkHashTrigger(); });
     } else {
         ensureChrome();
         updateOfflineBanner();
+        checkHashTrigger();
     }
 
     global.VyasStudioUX = { openPalette: openPalette, closePalette: closePalette, announce: announce };

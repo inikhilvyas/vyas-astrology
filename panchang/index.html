@@ -383,12 +383,12 @@
                         <div class="panchang-item">
                             <div class="item-lbl">योग</div>
                             <div class="item-val" id="pYoga">ध्रुव योग</div>
-                            <div style="font-size:0.7rem; color:var(--emerald); margin-top:2px;">अत्यंत शुभ योग</div>
+                            <div id="pYogaSub" style="font-size:0.7rem; color:var(--emerald); margin-top:2px;">शुभ योग</div>
                         </div>
                         <div class="panchang-item">
                             <div class="item-lbl">करण</div>
                             <div class="item-val" id="pKaran">तैतिल • गर</div>
-                            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">शुक्ल पक्षीय करण</div>
+                            <div id="pKaranSub" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">पंचांग करण</div>
                         </div>
                         <div class="panchang-item">
                             <div class="item-lbl">ऋतु एवं संवत्सर</div>
@@ -811,7 +811,29 @@
             document.getElementById('pDay').textContent = dayNames[dayOfWeek];
             document.getElementById('pDayLord').textContent = "स्वामी: " + dayLords[dayOfWeek];
             document.getElementById('pYoga').textContent = yogaText;
+            var ySubEl = document.getElementById('pYogaSub');
+            if (ySubEl) {
+                var varjyaYogas = ['व्यतीपात', 'वैधृति'];
+                var mishraYogas = ['विष्कम्भ', 'अतिगण्ड', 'शूल', 'गण्ड', 'व्याघात', 'वज्र', 'परिघ'];
+                var isVarjya = varjyaYogas.some(function (vy) { return yogaText.indexOf(vy) !== -1; });
+                var isMishra = mishraYogas.some(function (my) { return yogaText.indexOf(my) !== -1; });
+                if (isVarjya) {
+                    ySubEl.textContent = 'वर्ज्य / अशुभ योग (शुभ कार्य टालें)';
+                    ySubEl.style.color = '#ef4444';
+                } else if (isMishra) {
+                    ySubEl.textContent = 'मिश्रित / सावधानी योग';
+                    ySubEl.style.color = '#f59e0b';
+                } else {
+                    ySubEl.textContent = 'अत्यंत शुभ योग';
+                    ySubEl.style.color = 'var(--emerald)';
+                }
+            }
             document.getElementById('pKaran').textContent = karanText + " • दग्ध राशियां: " + dagdhaText;
+            var kSubEl = document.getElementById('pKaranSub');
+            if (kSubEl) {
+                var isKrishna = (pData && typeof pData.tithiIdx === 'number' && pData.tithiIdx >= 15) || (tithiText.indexOf('कृष्ण') !== -1);
+                kSubEl.textContent = isKrishna ? 'कृष्ण पक्षीय करण' : 'शुक्ल पक्षीय करण';
+            }
 
             // Shubh & Ashubh Muhurtas
             var isWed = (dayOfWeek === 3);
