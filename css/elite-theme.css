@@ -299,7 +299,19 @@ button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vy
     border-color: rgba(15, 23, 42, 0.22) !important;
 }
 
-/* Mobile Touch Targets & Zero iOS Auto-Zoom */
+/* Mobile Touch Targets, SVG Overflow Guard & Responsive Dropdowns */
+svg {
+    max-width: 100%;
+}
+
+.chart-box svg, .chart-wrap svg, #savDiamondWrap svg, #kpChartWrap svg, .diamond-chart svg, #savChartWrap svg, #ashtakChartWrap svg {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 420px;
+    display: block;
+    margin-inline: auto;
+}
+
 @media (max-width: 768px) {
     input, select, textarea {
         font-size: 16px !important;
@@ -307,6 +319,16 @@ button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vy
     }
     button, .portal-pill, .tab-nav-btn, .header-btn {
         min-height: 42px;
+    }
+    .vyas-cat-menu {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: 112px !important;
+        min-width: 0 !important;
+        max-height: 62dvh;
+        overflow-y: auto;
+        z-index: 9999 !important;
     }
 }
 

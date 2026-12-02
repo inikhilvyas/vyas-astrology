@@ -51,6 +51,9 @@
                 var a = document.createElement('a');
                 a.href = '#' + target.id;
                 a.className = 'vyas-skip-link';
+                a.style.cssText = 'position:fixed;top:-120px;left:16px;z-index:100000;padding:10px 18px;border-radius:999px;background:#d4af37;color:#0f172a;font-weight:800;font-size:0.88rem;text-decoration:none;';
+                a.addEventListener('focus', function () { a.style.top = '14px'; });
+                a.addEventListener('blur', function () { a.style.top = '-120px'; });
                 a.textContent = 'मुख्य सामग्री पर जाएँ (Skip to content)';
                 document.body.insertBefore(a, document.body.firstChild);
             }
