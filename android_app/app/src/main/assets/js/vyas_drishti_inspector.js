@@ -62,12 +62,21 @@
         return s;
     }
 
-    function getAspectsForPlanet(pHi) {
-        if (pHi === 'मंगल') return [4, 7, 8];
-        if (pHi === 'गुरु' || pHi === 'बृहस्पति') return [5, 7, 9];
-        if (pHi === 'शनि') return [3, 7, 10];
-        if (pHi === 'राहु' || pHi === 'केतु') return [5, 7, 9];
-        return [7];
+    function getAspectsForPlanet(pHi, fromHouse) {
+        var offsets = [7];
+        if (pHi === 'मंगल') offsets = [4, 7, 8];
+        else if (pHi === 'गुरु' || pHi === 'बृहस्पति') offsets = [5, 7, 9];
+        else if (pHi === 'शनि') offsets = [3, 7, 10];
+        else if (pHi === 'राहु' || pHi === 'केतु') offsets = [5, 7, 9];
+        if (!fromHouse || fromHouse < 1 || fromHouse > 12) {
+            return offsets.map(function (off) { return { offset: off, target: 1 }; });
+        }
+        return offsets.map(function (off) {
+            return {
+                offset: off,
+                target: ((fromHouse - 1 + off - 1) % 12) + 1
+            };
+        });
     }
 
     function getActiveChart() {
@@ -86,6 +95,58 @@
         for (var h = 1; h <= 12; h++) houses[h] = { signIdx: (h - 1) % 12, planets: [] };
         if (!chart) return { houses: houses, planets: {} };
 
+        // Detect active varga (d1, d9, d10, etc.) from VyasDesktop or VyasMobile
+        var vk = 'd1';
+        if (global.VyasDesktop && global.VyasDesktop.currentVarga) {
+            vk = String(global.VyasDesktop.currentVarga).toLowerCase();
+        } else if (global.VyasMobile && global.VyasMobile.currentVarga) {
+            vk = String(global.VyasMobile.currentVarga).toLowerCase();
+        }
+
+        var vargaChart = (chart.charts && (chart.charts[vk] || chart.charts[vk.toUpperCase()])) ? (chart.charts[vk] || chart.charts[vk.toUpperCase()]) : null;
+        var vargaHouses = (vargaChart && vargaChart.houses) ? vargaChart.houses : null;
+
+        if (vk !== 'd1' && vargaHouses) {
+            // Build model directly from the active Varga (D-9, D-10, etc.)
+            var planets = {};
+            for (var vh = 1; vh <= 12; vh++) {
+                var rawH = vargaHouses[String(vh)] || vargaHouses[vh];
+                var arr = Array.isArray(rawH) ? rawH : (rawH && Array.isArray(rawH.planets) ? [rawH.sign || vh].concat(rawH.planets) : []);
+                if (arr.length > 0) {
+                    var rNum = parseInt(arr[0], 10);
+                    if (!isNaN(rNum) && rNum >= 1 && rNum <= 12) {
+                        houses[vh].signIdx = (rNum - 1) % 12;
+                    }
+                    for (var pi = 1; pi < arr.length; pi++) {
+                        var rawP = String(arr[pi] || '').trim();
+                        if (!rawP || !isNaN(Number(rawP))) continue;
+                        var pHi = normPlanetHi(rawP);
+                        if (!pHi) continue;
+                        houses[vh].planets.push(pHi);
+                        var owned = [];
+                        for (var oh = 1; oh <= 12; oh++) {
+                            var oArr = vargaHouses[String(oh)] || vargaHouses[oh] || [];
+                            var oR = oArr.length > 0 ? parseInt(oArr[0], 10) : oh;
+                            if (SIGN_LORDS[(oR - 1 + 12) % 12] === pHi) owned.push(oh);
+                        }
+                        planets[pHi] = {
+                            name: pHi,
+                            house: vh,
+                            signIdx: houses[vh].signIdx,
+                            signHi: SIGN_NAMES[houses[vh].signIdx] || '',
+                            degStr: '',
+                            nak: '',
+                            nakHi: '',
+                            pada: '',
+                            owned: owned,
+                            aspects: getAspectsForPlanet(pHi, vh)
+                        };
+                    }
+                }
+            }
+            return { houses: houses, planets: planets };
+        }
+
         var ascSign = (chart.profile && chart.profile.asc_sign) ? chart.profile.asc_sign : 'मेष';
         var ascIdx = 0;
         for (var i = 0; i < SIGN_NAMES.length; i++) {
@@ -97,46 +158,48 @@
 
         var planets = {};
         var pt = chart.planet_table || [];
+        if ((!pt || pt.length === 0) && chart.kp && Array.isArray(chart.kp.planets)) {
+            pt = chart.kp.planets.map(function (kpRow) {
+                var hMatch = String(kpRow.significator || '').match(/(\d+)/);
+                return {
+                    name: kpRow.name || kpRow.planet || '',
+                    house: kpRow.house || (hMatch ? parseInt(hMatch[1], 10) : 1),
+                    deg: kpRow.deg || kpRow.degree || '',
+                    nakshatra: kpRow.nakshatra || kpRow.star_lord || '',
+                    pada: kpRow.pada || ''
+                };
+            });
+        }
         for (var j = 0; j < pt.length; j++) {
             var row = pt[j];
-            var pHi = normPlanetHi(row.name || row.planet || row.p);
+            var pHi = normPlanetHi(row.name || row.planet || row.p || '');
             if (!pHi) continue;
-            var ph = Number(row.house || row.h || 1);
-            if (ph < 1 || ph > 12) ph = 1;
-            var sIdx = -1;
-            for (var si = 0; si < SIGN_NAMES.length; si++) {
-                if (row.sign && row.sign.indexOf(SIGN_NAMES[si]) !== -1) { sIdx = si; break; }
-            }
-            if (sIdx === -1) sIdx = houses[ph].signIdx;
-            var lon = typeof row.longitude === 'number' ? row.longitude : (sIdx * 30 + 15);
-            var degInSign = lon % 30;
-            var nakIdx = Math.floor(((lon % 360) + 360) % 360 / (360 / 27));
-            var pada = Math.floor((lon % (360 / 27)) / (360 / 108)) + 1;
+            var pHouse = parseInt(row.house || row.h || 1, 10);
+            if (isNaN(pHouse) || pHouse < 1 || pHouse > 12) pHouse = 1;
+            var degStr = row.deg || row.d || row.degree || '';
+            var nakStr = row.nakshatra || row.n || '';
+            var padaVal = row.pada || '';
 
-            var aspects = getAspectsForPlanet(pHi).map(function (off) {
-                return { offset: off, target: ((ph - 1 + off - 1) % 12) + 1 };
-            });
-
+            houses[pHouse].planets.push(pHi);
             var owned = [];
             for (var oh = 1; oh <= 12; oh++) {
                 if (SIGN_LORDS[houses[oh].signIdx] === pHi) owned.push(oh);
             }
-
             planets[pHi] = {
                 name: pHi,
-                house: ph,
-                signIdx: sIdx,
-                signHi: SIGN_NAMES[sIdx],
-                lon: lon,
-                degInSign: degInSign,
-                degStr: row.degree || row.d || (Math.floor(degInSign) + '°' + Math.floor((degInSign % 1) * 60) + "'"),
-                nakHi: row.nakshatra || NAK_NAMES[nakIdx] || '',
-                pada: row.pada || pada,
+                house: pHouse,
+                signIdx: houses[pHouse].signIdx,
+                signHi: SIGN_NAMES[houses[pHouse].signIdx] || '',
+                lon: typeof row.longitude === 'number' ? row.longitude : (houses[pHouse].signIdx * 30),
+                degInSign: typeof row.longitude === 'number' ? (row.longitude % 30) : 15,
+                degStr: degStr,
+                nak: nakStr,
+                nakHi: nakStr,
+                pada: padaVal,
                 isRetro: !!(row.isRetro || row.retro || (row.status && String(row.status).indexOf('वक्री') !== -1)),
-                aspects: aspects,
-                owned: owned
+                owned: owned,
+                aspects: getAspectsForPlanet(pHi, pHouse)
             };
-            houses[ph].planets.push(pHi);
         }
         return { houses: houses, planets: planets };
     }

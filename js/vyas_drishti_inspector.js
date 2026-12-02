@@ -133,8 +133,10 @@
                             name: pHi,
                             house: vh,
                             signIdx: houses[vh].signIdx,
+                            signHi: SIGN_NAMES[houses[vh].signIdx] || '',
                             degStr: '',
                             nak: '',
+                            nakHi: '',
                             pada: '',
                             owned: owned,
                             aspects: getAspectsForPlanet(pHi, vh)
@@ -187,9 +189,14 @@
                 name: pHi,
                 house: pHouse,
                 signIdx: houses[pHouse].signIdx,
+                signHi: SIGN_NAMES[houses[pHouse].signIdx] || '',
+                lon: typeof row.longitude === 'number' ? row.longitude : (houses[pHouse].signIdx * 30),
+                degInSign: typeof row.longitude === 'number' ? (row.longitude % 30) : 15,
                 degStr: degStr,
                 nak: nakStr,
+                nakHi: nakStr,
                 pada: padaVal,
+                isRetro: !!(row.isRetro || row.retro || (row.status && String(row.status).indexOf('वक्री') !== -1)),
                 owned: owned,
                 aspects: getAspectsForPlanet(pHi, pHouse)
             };
