@@ -167,6 +167,65 @@
     // Apply immediately to avoid dark flash
     document.documentElement.setAttribute('data-theme', getTheme());
 
+    function unifyAppShellNav() {
+        var strip = document.querySelector('.vyas-portal-pill-strip');
+        if (!strip || strip.dataset.vyasUnified === '1') return;
+        strip.dataset.vyasUnified = '1';
+        var path = window.location.pathname || '/';
+        function act(p) { return path.indexOf(p) !== -1 ? ' active' : ''; }
+        strip.innerHTML =
+            '<a href="/" class="portal-pill' + (path === '/' ? ' active' : '') + '"><span>कुण्डली</span></a>' +
+            '<div class="vyas-cat-group">' +
+            '  <button type="button" class="portal-pill vyas-cat-trigger" aria-expanded="false"><span>दशा एवं फलित ▾</span></button>' +
+            '  <div class="vyas-cat-menu">' +
+            '    <a href="/dasha/" class="vyas-cat-link' + act('/dasha') + '">5-स्तरीय दशा चक्र<span>महादशा, अंतर्दशा, प्रत्यंतर व प्राणदशा</span></a>' +
+            '    <a href="/bhavat-bhavam/" class="vyas-cat-link' + act('/bhavat-bhavam') + '">भावात् भावम् (144 योग)<span>भाव से भाव व दृष्टि विश्लेषण</span></a>' +
+            '    <a href="/ashtakavarga/" class="vyas-cat-link' + act('/ashtakavarga') + '">अष्टकवर्ग (337 बिंदु)<span>SAV, BAV व प्रस्तार शोधन</span></a>' +
+            '  </div>' +
+            '</div>' +
+            '<div class="vyas-cat-group">' +
+            '  <button type="button" class="portal-pill vyas-cat-trigger" aria-expanded="false"><span>KP व नाड़ी तंत्र ▾</span></button>' +
+            '  <div class="vyas-cat-menu">' +
+            '    <a href="/kp-astrology/" class="vyas-cat-link' + act('/kp-astrology') + '">KP पद्धति व 1-249 होरारी<span>कस्पल सब-लॉर्ड व सीधा हिंदी निष्कर्ष</span></a>' +
+            '    <a href="/jaimini-astrology/" class="vyas-cat-link' + act('/jaimini-astrology') + '">जैमिनी ज्योतिष<span>कारकांश, स्वांश व 7 चर कारक</span></a>' +
+            '    <a href="/nadi-astrology/" class="vyas-cat-link' + act('/nadi-astrology') + '">भृगु नन्दी नाड़ी (BNN)<span>1-5-9 तत्त्व व जीव-कर्म रेखा</span></a>' +
+            '  </div>' +
+            '</div>' +
+            '<div class="vyas-cat-group">' +
+            '  <button type="button" class="portal-pill vyas-cat-trigger" aria-expanded="false"><span>मुहूर्त, मिलान व प्रश्न ▾</span></button>' +
+            '  <div class="vyas-cat-menu">' +
+            '    <a href="/panchang/" class="vyas-cat-link' + act('/panchang') + '">दैनिक पंचांग व मुहूर्त<span>तिथि, नक्षत्र, राहुकाल व अभिजीत</span></a>' +
+            '    <a href="/kundli-matching/" class="vyas-cat-link' + act('/kundli-matching') + '">36 गुण मिलान<span>अष्टकूट व मांगलिक दोष परीक्षण</span></a>' +
+            '    <a href="/varshphal/" class="vyas-cat-link' + act('/varshphal') + '">ताजिक वर्षफल<span>मुंथा, वर्षेश व 16 ताजिक योग</span></a>' +
+            '    <a href="/prashna-kundli/" class="vyas-cat-link' + act('/prashna-kundli') + '">प्रश्न कुण्डली<span>तात्कालिक प्रश्न लग्न व मूक प्रश्न</span></a>' +
+            '  </div>' +
+            '</div>' +
+            '<a href="/saved-kundli/" class="portal-pill' + act('/saved-kundli') + '"><span>कुण्डली वॉल्ट</span></a>' +
+            '<button type="button" class="portal-pill" onclick="if(window.VyasStudioUX)VyasStudioUX.openPalette();" title="त्वरित खोज (Ctrl+K)"><span>⌘K खोजें</span></button>';
+
+        strip.querySelectorAll('.vyas-cat-trigger').forEach(function (tBtn) {
+            tBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var grp = tBtn.closest('.vyas-cat-group');
+                var open = !grp.classList.contains('open');
+                strip.querySelectorAll('.vyas-cat-group').forEach(function (g) {
+                    g.classList.remove('open');
+                    var b = g.querySelector('.vyas-cat-trigger');
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
+                grp.classList.toggle('open', open);
+                tBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+        document.addEventListener('click', function () {
+            strip.querySelectorAll('.vyas-cat-group').forEach(function (g) {
+                g.classList.remove('open');
+                var b = g.querySelector('.vyas-cat-trigger');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
     window.addEventListener('DOMContentLoaded', function () {
         if (!window.VyasStudioUX && !document.querySelector('script[src*="vyas-studio-ux.js"]')) {
             var sx = document.createElement('script');
@@ -174,6 +233,7 @@
             sx.defer = true;
             document.head.appendChild(sx);
         }
+        unifyAppShellNav();
         injectToggleButton();
         setTimeout(syncSurfaces, 120);
         var obs = new MutationObserver(function () {

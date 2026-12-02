@@ -205,12 +205,34 @@ button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vy
     transform: scale(0.98);
 }
 
-/* Glass Card Elevation */
+/* Glass Card Elevation — Lightness Steps + 1px Border + Specular Top Edge */
 .glass-panel, .cockpit-col, .m-card, .card, .section-card {
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-gold);
-    box-shadow: var(--shadow-elite);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--edge-specular), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Sticky Data Table Headers & Tabular Precision */
+.planet-table-wrap thead th,
+.astronomy-table thead th,
+.kp-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Zero-CLS Loading Skeleton */
+@keyframes vyasSkeletonPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.85; }
+}
+
+.vyas-skeleton {
+    border-radius: 8px;
+    background: var(--surface-2);
+    animation: vyasSkeletonPulse 1.4s ease-in-out infinite;
 }
 
 .portal-pill, .nav-pill, .tab-nav-btn, .header-btn {
