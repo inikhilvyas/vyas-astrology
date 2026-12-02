@@ -3603,10 +3603,11 @@
                     <span>टूल्स ▾</span>
                 </button>
                 <div class="vyas-tools-menu" id="vyasToolsMenu" onclick="this.style.display='none';">
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openFamilyVaultModal()">👥 परिवार वॉल्ट</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openBTRModal()">⏱️ BTR समय सुधार</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openShareCardModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>शेयर कार्ड बनाएं</button>
-                    <button class="vyas-tools-item" onclick="VyasDesktop.openProModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2.1"><polygon points="6 3 18 3 22 9 12 21 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="21" x2="8" y2="9"/><line x1="12" y1="21" x2="16" y2="9"/></svg>PRO सदस्यता</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openEditProfileModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> विवरण सम्पादित करें</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openFamilyVaultModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> परिवार वॉल्ट</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openBTRModal()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> BTR समय सुधार</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openShareCardModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg> शेयर कार्ड बनाएं</button>
+                    <button class="vyas-tools-item" onclick="VyasDesktop.openProModal()"><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/><line x1="2" y1="9" x2="22" y2="9"/></svg> PRO सदस्यता</button>
                 </div>
             </div>
             <!-- Google Sign-In Box -->
@@ -3648,23 +3649,13 @@
                 </div>
             </div>
 
+            <button class="luxury-nav-btn" onclick="if(window.VyasStudioUX)VyasStudioUX.openPalette();" title="त्वरित खोज व नेविगेशन (Ctrl+K)" aria-label="कमांड पैलेट खोलें">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span class="btn-text">⌘K</span>
+            </button>
             <button class="luxury-nav-btn" onclick="VyasDesktop.openSavedProfilesModal()" title="सुरक्षित कुण्डलियाँ">
-                <span></span> <span class="btn-text">कुण्डलियाँ</span>
-            </button>
-            <button class="luxury-nav-btn" onclick="VyasDesktop.openEditProfileModal()" title="विवरण सम्पादित करें">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                </svg> <span class="btn-text">विवरण</span>
-            </button>
-            <!-- PRO Subscription Button -->
-            <button class="luxury-nav-btn gold-accent" onclick="VyasDesktop.openProModal()"
-                title="VYAS ASTRA PRO सदस्यता • आजीवन VIP प्लान"
-                style="background:linear-gradient(135deg, rgba(212,175,55,0.25) 0%, rgba(245,158,11,0.35) 100%); border:1px solid #d4af37; color:#f8fafc; font-weight:800; display:inline-flex; align-items:center; gap:6px; box-shadow:0 0 14px rgba(212,175,55,0.35); padding:6px 14px; border-radius:20px; cursor:pointer;">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#f1d797" stroke-width="2.2">
-                    <path d="M6 3h12l4 6-10 12L2 9z" />
-                </svg>
-                <span><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2.1"><polygon points="6 3 18 3 22 9 12 21 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="21" x2="8" y2="9"/><line x1="12" y1="21" x2="16" y2="9"/></svg>PRO सदस्यता</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="btn-text">कुण्डलियाँ</span>
             </button>
 
             <button class="luxury-nav-btn gold-accent" onclick="VyasDesktop.openNewProfileModal()"
@@ -3783,12 +3774,10 @@
             <span>कुण्डली वॉल्ट</span>
         </a>
         <a href="javascript:void(0)" onclick="VyasDesktop.openProModal()" class="portal-pill pro-pill"
-            style="border:1px solid rgba(212,175,55,0.7); background:linear-gradient(135deg, rgba(212,175,55,0.18) 0%, rgba(245,158,11,0.25) 100%); color:#f1d797; font-weight:800; box-shadow:0 0 10px rgba(212,175,55,0.2);"
+            style="border:1px solid rgba(212,175,55,0.7); background:linear-gradient(135deg, rgba(212,175,55,0.18) 0%, rgba(245,158,11,0.25) 100%); color:var(--gold-classic, #92400e); font-weight:800;"
             title="VYAS ASTRA PRO आजीवन VIP सदस्यता प्लान">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#f1d797" stroke-width="2">
-                <path d="M6 3h12l4 6-10 12L2 9z" />
-            </svg>
-            <span><svg class="vyas-prem-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#d4af37" stroke-width="2.1"><path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11z"/><rect x="2" y="19" width="20" height="2" rx="1"/></svg>PRO प्लान</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11z"/><rect x="2" y="19" width="20" height="2" rx="1"/></svg>
+            <span>PRO प्लान</span>
         </a>
     </nav>
 
@@ -3796,20 +3785,27 @@
     <!-- AWWWARDS EDITORIAL HERO & BENTO 2.0 LAUNCHPAD -->
     <section class="vyas-ed-hero" id="vyasEditorialHero">
         <div>
-            <span style="display:inline-block; padding:5px 12px; border-radius:9999px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; background:rgba(167,122,49,0.12); color:var(--gold-classic, #A77A31); border:1px solid rgba(167,122,49,0.3);">
-                वैदिक ज्योतिष एवं खगोलीय वेधशाला
+            <span style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:9999px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; background:rgba(167,122,49,0.12); color:var(--gold-classic, #A77A31); border:1px solid rgba(167,122,49,0.3);">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                वैदिक ज्योतिष एवं खगोलीय वेधशाला • 0.001″ Swiss Ephemeris
             </span>
             <h1 class="vyas-ed-title">सटीक वैदिक खगोल, अब सरल और स्पष्ट निर्णय के साथ</h1>
             <p class="vyas-ed-sub">
-                बिना किसी भ्रम या डर के—अपनी जन्म-कुण्डली, विंशोत्तरी दशा, और KP कस्पल विश्लेषण एक शांत, सटीक और भरोसेमंद स्थान पर देखें।
+                डराने वाले उपायों और उलझी हुई शब्दावली को छोड़िए — अपनी जन्म-कुण्डली, 5-स्तरीय विंशोत्तरी दशा और KP कस्पल विश्लेषण साफ़ हिंदी में देखें।
             </p>
             <div class="vyas-ed-cta-row">
-                <button type="button" class="vyas-ed-btn-primary" onclick="var b=document.querySelector('[onclick*=openNewKundli],[onclick*=newKundli],#btnNewKundli');if(b)b.click();else window.location.hash='#kundli-calc';">
+                <button type="button" class="vyas-ed-btn-primary" onclick="if(window.VyasDesktop&&VyasDesktop.openNewProfileModal)VyasDesktop.openNewProfileModal();else{var b=document.querySelector('[onclick*=openNewProfileModal]');if(b)b.click();}">
                     अपनी जन्म-कुण्डली बनाएं →
                 </button>
-                <a href="/kp-astrology/" style="color:var(--gold-classic, #A77A31); font-weight:700; font-size:0.94rem; text-decoration:none; padding:10px 14px;">
-                    KP 1-249 होरारी देखें →
+                <a href="#vyasCockpitMain" style="color:var(--gold-classic, #A77A31); font-weight:700; font-size:0.94rem; text-decoration:none; padding:10px 14px; border:1px solid var(--border-gold); border-radius:999px;">
+                    सीधे कुण्डली कॉकपिट देखें ↓
                 </a>
+                <a href="/kp-astrology/" style="color:var(--text-secondary); font-weight:700; font-size:0.9rem; text-decoration:none; padding:10px 12px;">
+                    KP 1-249 होरारी →
+                </a>
+            </div>
+            <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted); font-weight:600;">
+                100% निःशुल्क • बिना लॉगिन तुरंत गणना • पाली, राजस्थान (आचार्य निखिल व्यास)
             </div>
         </div>
         <div style="display:flex; justify-content:center; align-items:center;">
@@ -3830,26 +3826,41 @@
     </section>
 
     <section class="vyas-ed-bento" aria-label="मुख्य ज्योतिषीय उपकरण">
-        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/kp-astrology/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-            <div style="font-size:0.78rem; font-weight:700; color:var(--gold-classic, #A77A31); margin-bottom:6px;">KP SYSTEM • 1-249</div>
-            <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">KP भाव चलित व होरारी</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">प्लेसिडस कस्पल सब-लॉर्ड और 5 KP पद्धतियों का सर्वसम्मत निर्णय।</div>
+        <div class="vyas-bento-card vyas-double-bezel" role="link" tabindex="0" onclick="window.location.href='/kp-astrology/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div class="vyas-double-bezel-inner">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:0.76rem; font-weight:700; color:var(--gold-classic, #A77A31);">01 • KP SYSTEM 1-249</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">KP भाव चलित व सीधा फलित</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.6;">प्लेसिडस कस्पल सब-लॉर्ड और 6 KP पद्धतियों का सरल हिंदी निष्कर्ष।</div>
+            </div>
         </div>
-        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/dasha/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-            <div style="font-size:0.78rem; font-weight:700; color:var(--info, #38bdf8); margin-bottom:6px;">TIMING • VIMSHOTTARI</div>
-            <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">5-स्तरीय दशा चक्र</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">महादशा, अंतर्दशा और प्रत्यंतरदशा का सटीक समय-चक्र विश्लेषण।</div>
+        <div class="vyas-bento-card vyas-double-bezel" role="link" tabindex="0" onclick="window.location.href='/dasha/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div class="vyas-double-bezel-inner">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:0.76rem; font-weight:700; color:var(--info, #38bdf8);">02 • 5-LEVEL DASHA</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">5-स्तरीय विंशोत्तरी दशा चक्र</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.6;">महादशा, अंतर्दशा, प्रत्यंतर व प्राणदशा का सटीक समय-चक्र।</div>
+            </div>
         </div>
-        <div class="vyas-bento-card" role="link" tabindex="0" onclick="window.location.href='/bhavat-bhavam/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-            <div style="font-size:0.78rem; font-weight:700; color:var(--gold-classic, #A77A31); margin-bottom:6px;">SYNTHESIS • 144 YOGAS</div>
-            <div style="font-size:1.12rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">भावात् भावम् व दृष्टि</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">प्रत्येक भाव में स्थित ग्रह व उनकी दृष्टियों का गहन फलादेश।</div>
+        <div class="vyas-bento-card vyas-double-bezel" role="link" tabindex="0" onclick="window.location.href='/bhavat-bhavam/'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div class="vyas-double-bezel-inner">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:0.76rem; font-weight:700; color:var(--gold-classic, #A77A31);">03 • DRISHTI &amp; YOGAS</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 12 12 22 2 12"/></svg>
+                </div>
+                <div style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">भावात् भावम् व ग्रह दृष्टि</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); line-height:1.6;">किसी भी भाव पर क्लिक करके ग्रहों की दृष्टि और स्वामित्व देखें।</div>
+            </div>
         </div>
     </section>
 
 
     <!-- MAIN COCKPIT GRID -->
-    <div class="cockpit-container">
+    <div class="cockpit-container" id="vyasCockpitMain">
         <section class="mobile-quick-hero" aria-label="आज का cosmic overview">
             <div class="eyebrow">VYAS ASTRA • DAILY COSMIC BRIEF</div>
             <h2>आपका आज का आकाशीय संकेत</h2>
@@ -5439,6 +5450,62 @@
         <!-- Redundant inline chatbot removed; dedicated floating AI concierge active -->
 
     </div>
+
+    <!-- STORYBRAND 3-STEP PLAYBOOK & OBJECTION-KILLING FAQ -->
+    <section aria-label="व्यास अस्त्र का उपयोग कैसे करें" style="max-width:1280px; margin:28px auto 0; padding:0 20px;">
+        <div style="margin-bottom:14px;">
+            <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.04em; color:var(--gold-classic, #A77A31);">HOW IT WORKS • DAY 1 PLAYBOOK</span>
+            <h2 style="font-size:clamp(1.35rem, 2.2vw, 1.8rem); font-weight:800; color:var(--text-primary); margin-top:4px;">सिर्फ 3 आसान कदम — बिना किसी उलझन के</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px;">
+            <div class="vyas-double-bezel">
+                <div class="vyas-double-bezel-inner">
+                    <div style="font-size:0.76rem; font-weight:800; color:var(--gold-classic, #A77A31); margin-bottom:6px;">STEP 01</div>
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">जन्म विवरण दर्ज करें</div>
+                    <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.65;">नाम, जन्म तिथि, समय व शहर चुनें। कोई अनिवार्य साइन-अप या पेवॉल नहीं।</p>
+                </div>
+            </div>
+            <div class="vyas-double-bezel">
+                <div class="vyas-double-bezel-inner">
+                    <div style="font-size:0.76rem; font-weight:800; color:var(--gold-classic, #A77A31); margin-bottom:6px;">STEP 02</div>
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">सटीक खगोलीय गणना देखें</div>
+                    <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.65;">0.001″ Swiss Ephemeris आधारित लग्न, D-9, D-10, 5-स्तरीय दशा व KP कस्पल चार्ट तुरंत तैयार होता है।</p>
+                </div>
+            </div>
+            <div class="vyas-double-bezel">
+                <div class="vyas-double-bezel-inner">
+                    <div style="font-size:0.76rem; font-weight:800; color:var(--gold-classic, #A77A31); margin-bottom:6px;">STEP 03</div>
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">सीधा हिंदी निष्कर्ष व PDF पाएं</div>
+                    <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.65;">नौकरी, धन, विवाह और स्वास्थ्य का सीधा उत्तर व 56-पृष्ठ महा-दस्तावेज़ एक क्लिक में डाउनलोड करें।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section aria-label="अक्सर पूछे जाने वाले प्रश्न (FAQ)" style="max-width:1280px; margin:28px auto 36px; padding:0 20px;">
+        <div style="margin-bottom:14px;">
+            <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.04em; color:var(--gold-classic, #A77A31);">TRANSPARENCY &amp; FAQ</span>
+            <h2 style="font-size:clamp(1.35rem, 2.2vw, 1.8rem); font-weight:800; color:var(--text-primary); margin-top:4px;">सामान्य प्रश्न और उत्तर</h2>
+        </div>
+        <div style="display:grid; gap:10px;">
+            <details class="vyas-faq-item" open>
+                <summary class="vyas-faq-summary"><span>क्या व्यास अस्त्र (VYAS ASTRA) पर जन्म कुण्डली पूर्णतः निःशुल्क है?</span><span>+</span></summary>
+                <div style="padding:0 18px 16px; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">हाँ, व्यास अस्त्र 100% निःशुल्क है। इसमें बिना किसी विज्ञापन या सब्सक्रिप्शन के संपूर्ण 16 वर्ग चक्र, 5-स्तरीय विंशोत्तरी दशा, KP विश्लेषण, अष्टकवर्ग और 56-पृष्ठ कुण्डली PDF उपलब्ध है।</div>
+            </details>
+            <details class="vyas-faq-item">
+                <summary class="vyas-faq-summary"><span>व्यास अस्त्र किस गणना प्रणाली और अयनांश का उपयोग करता है?</span><span>+</span></summary>
+                <div style="padding:0 18px 16px; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">व्यास अस्त्र NASA-ग्रेड Swiss Ephemeris (DE431/441) पर आधारित 0.001 आर्क-सेकंड की खगोलीय सूक्ष्मता और लाहिरी (चित्रापक्ष) तथा KP न्यू अयनांश का उपयोग करता है।</div>
+            </details>
+            <details class="vyas-faq-item">
+                <summary class="vyas-faq-summary"><span>विंशोत्तरी दशा किस गहराई तक देखी जा सकती है?</span><span>+</span></summary>
+                <div style="padding:0 18px 16px; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">यहाँ विंशोत्तरी दशा पूरे 5 स्तरों तक देखी जा सकती है: महादशा (MD), अन्तर्दशा (AD), प्रत्यन्तर्दशा (PD), सूक्ष्मदशा (SD) और प्राणदशा (PrD)।</div>
+            </details>
+            <details class="vyas-faq-item">
+                <summary class="vyas-faq-summary"><span>क्या मेरा जन्म विवरण और सुरक्षित कुण्डलियाँ निजी रहती हैं?</span><span>+</span></summary>
+                <div style="padding:0 18px 16px; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">हाँ, आपकी कुण्डली गणना आपके ब्राउज़र में ही होती है और Google साइन-इन करने पर सुरक्षित कुण्डलियाँ केवल आपके निजी वॉल्ट में सिंक होती हैं। आप कभी भी उन्हें एक्सपोर्ट या डिलीट कर सकते हैं।</div>
+            </details>
+        </div>
+    </section>
     </main>
 
 
