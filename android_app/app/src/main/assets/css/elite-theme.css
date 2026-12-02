@@ -5,40 +5,40 @@
 :root {
     color-scheme: dark light;
 
-    /* Tier 1 & 2: Perceptual OKLCH Tokens (Dark Mode) */
-    --canvas: oklch(11% 0.008 265);
-    --surface-1: oklch(15% 0.010 265);
-    --surface-2: oklch(19% 0.012 265);
-    --surface-3: oklch(23% 0.014 265);
-    --border: oklch(100% 0 0 / 0.09);
-    --border-strong: oklch(100% 0 0 / 0.16);
-    --edge-specular: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+    /* Tier 1 & 2: Perceptual OKLCH Tokens (Dark Mode — Cosmic Obsidian & Champagne Gold) */
+    --canvas: oklch(10.5% 0.014 268);
+    --surface-1: oklch(14.5% 0.014 268);
+    --surface-2: oklch(18.5% 0.015 268);
+    --surface-3: oklch(22.5% 0.016 268);
+    --border: oklch(82% 0.04 82 / 0.12);
+    --border-strong: oklch(82% 0.08 82 / 0.24);
+    --edge-specular: inset 0 1px 0 oklch(96% 0.02 85 / 0.08);
 
-    --text-1: oklch(96% 0.004 265);
-    --text-2: oklch(82% 0.010 265);
-    --text-3: oklch(68% 0.012 265);
-    --accent: oklch(78% 0.14 82);
-    --accent-hover: oklch(84% 0.15 82);
-    --accent-ink: oklch(15% 0.02 265);
-    --success: oklch(74% 0.16 155);
-    --warning: oklch(80% 0.15 80);
-    --danger: oklch(66% 0.20 25);
-    --info: oklch(74% 0.13 230);
+    --text-1: oklch(95% 0.010 85);
+    --text-2: oklch(82% 0.014 85);
+    --text-3: oklch(68% 0.015 265);
+    --accent: oklch(79% 0.115 80);
+    --accent-hover: oklch(84% 0.125 80);
+    --accent-ink: oklch(15% 0.02 72);
+    --success: oklch(73% 0.12 168);
+    --warning: oklch(80% 0.13 78);
+    --danger: oklch(67% 0.16 24);
+    --info: oklch(72% 0.11 180);
 
     --bg-canvas: var(--canvas);
     --bg-canvas-gradient:
-        radial-gradient(ellipse 80% 50% at 50% -10%, oklch(32% 0.09 260 / 0.35), transparent 60%),
-        radial-gradient(ellipse 50% 40% at 85% 15%, oklch(78% 0.14 82 / 0.12), transparent 55%),
+        radial-gradient(ellipse 80% 50% at 50% -10%, oklch(26% 0.055 265 / 0.42), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, oklch(79% 0.115 80 / 0.11), transparent 55%),
         var(--canvas);
-    --bg-surface: oklch(14% 0.010 265 / 0.90);
+    --bg-surface: oklch(13.5% 0.014 268 / 0.90);
     --bg-card: var(--surface-1);
     --bg-card-alt: var(--surface-2);
-    --bg-glass: oklch(14% 0.010 265 / 0.76);
+    --bg-glass: oklch(13.5% 0.014 268 / 0.78);
     --bg-hover: var(--surface-3);
 
-    --gold-classic: #D4AF37;
-    --gold-gradient: linear-gradient(135deg, #FFF3BF 0%, #D4AF37 50%, #996515 100%);
-    --border-gold: oklch(78% 0.14 82 / 0.36);
+    --gold-classic: #D8B568;
+    --gold-gradient: linear-gradient(135deg, #FAF0CA 0%, #D8B568 52%, #A67C2E 100%);
+    --border-gold: oklch(79% 0.10 80 / 0.34);
     --border-subtle: var(--border);
 
     --text-primary: var(--text-1);
@@ -50,49 +50,51 @@
     --font-mono: 'JetBrains Mono', monospace;
 
     --glass-blur: blur(22px) saturate(170%);
-    --shadow-elite: 0 14px 42px -12px rgba(0, 0, 0, 0.68), 0 0 24px rgba(212, 175, 55, 0.1);
+    --shadow-elite: 0 16px 44px -14px rgba(0, 0, 0, 0.72), 0 0 24px rgba(216, 181, 104, 0.08);
     --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Warm Alabaster Ivory & Royal Bronze (Light Mode Parity) */
+/* Warm Parchment Alabaster, Antique Bronze & Peacock Emerald (Light Mode) */
 [data-theme="light"],
 html[data-theme="light"],
 body[data-theme="light"] {
-    --canvas: oklch(96.5% 0.008 85);
-    --surface-1: oklch(99% 0.003 85);
-    --surface-2: oklch(97% 0.007 85);
-    --surface-3: oklch(94% 0.010 85);
-    --border: oklch(20% 0.02 260 / 0.12);
-    --border-strong: oklch(20% 0.02 260 / 0.22);
+    --canvas: oklch(96.8% 0.011 82);
+    --surface-1: oklch(99.2% 0.004 85);
+    --surface-2: oklch(95.4% 0.012 82);
+    --surface-3: oklch(92.6% 0.015 80);
+    --border: oklch(35% 0.03 70 / 0.12);
+    --border-strong: oklch(45% 0.08 70 / 0.24);
+    --edge-specular: inset 0 1px 0 oklch(100% 0 0 / 0.85);
 
-    --text-1: oklch(18% 0.025 260);
-    --text-2: oklch(26% 0.025 260);
-    --text-3: oklch(45% 0.020 260);
-    --accent: oklch(48% 0.11 72);
-    --accent-hover: oklch(40% 0.11 72);
-    --accent-ink: oklch(99% 0.003 85);
+    --text-1: oklch(19% 0.022 58);
+    --text-2: oklch(29% 0.022 58);
+    --text-3: oklch(46% 0.018 65);
+    --accent: oklch(47% 0.115 68);
+    --accent-hover: oklch(40% 0.12 68);
+    --accent-ink: oklch(99% 0.004 85);
+    --info: oklch(44% 0.095 178);
 
     --bg-canvas: var(--canvas);
     --bg-canvas-gradient:
-        radial-gradient(ellipse 75% 45% at 20% 0%, oklch(78% 0.14 82 / 0.12), transparent 55%),
-        radial-gradient(ellipse 60% 45% at 85% 10%, oklch(38% 0.09 260 / 0.07), transparent 55%),
+        radial-gradient(ellipse 75% 45% at 18% 0%, oklch(79% 0.115 80 / 0.14), transparent 56%),
+        radial-gradient(ellipse 58% 45% at 86% 10%, oklch(44% 0.095 178 / 0.07), transparent 55%),
         var(--canvas);
-    --bg-surface: oklch(99% 0.003 85 / 0.94);
+    --bg-surface: oklch(99.2% 0.004 85 / 0.94);
     --bg-card: var(--surface-1);
     --bg-card-alt: var(--surface-2);
-    --bg-glass: oklch(99% 0.003 85 / 0.88);
+    --bg-glass: oklch(99.2% 0.004 85 / 0.88);
     --bg-hover: var(--surface-3);
 
-    --gold-classic: #92400E;
-    --gold-gradient: linear-gradient(135deg, #B58A45 0%, #92400E 55%, #78350F 100%);
-    --border-gold: oklch(60% 0.12 75 / 0.34);
+    --gold-classic: #8C5E1A;
+    --gold-gradient: linear-gradient(135deg, #C69A4B 0%, #8C5E1A 55%, #69430E 100%);
+    --border-gold: oklch(55% 0.09 72 / 0.30);
     --border-subtle: var(--border);
 
     --text-primary: var(--text-1);
     --text-secondary: var(--text-2);
     --text-muted: var(--text-3);
 
-    --shadow-elite: 0 10px 30px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(180, 134, 11, 0.14);
+    --shadow-elite: 0 12px 32px -10px rgba(42, 30, 14, 0.09), 0 0 0 1px rgba(140, 94, 26, 0.12);
 }
 
 /* sRGB Fallback for Browsers Without OKLCH */
