@@ -17740,12 +17740,16 @@
                     <circle cx="12" cy="12" r="4" />
                 </svg></div>
             <div>
-                <div class="ai-float-title">आचार्य व्यास AI (Daivagya Mind)</div>
-                <div class="ai-float-meta">10,500 शास्त्रीय सूत्र • सत्य-निष्ठ (Truth-Locked)</div>
+                <div class="ai-float-title">VYAS AI • वैदिक मार्गदर्शक</div>
+                <div class="ai-float-meta">सरल हिंदी व वॉइस संवाद</div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" id="aiSpeakBtn" onclick="if(window.VyasAIConcierge)VyasAIConcierge.toggleSpeak();" title="जवाब सुनने के लिए चालू करें" aria-label="वॉइस आउटपुट"
+                    style="background:rgba(255,255,255,0.08); border:1px solid var(--border-subtle); color:var(--text-muted); padding:4px 7px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center;">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
                 <button onclick="clearFloatingAIChat()" title="नई चर्चा शुरू करें"
-                    style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:#94a3b8; font-size:0.72rem; padding:3px 8px; border-radius:6px; cursor:pointer;">नई
+                    style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--text-secondary); font-size:0.72rem; padding:3px 8px; border-radius:6px; cursor:pointer;">नई
                     चर्चा</button>
                 <button class="ai-float-close" onclick="toggleAIFloat()" title="बंद करें">×</button>
             </div>
@@ -17771,19 +17775,23 @@
             <button onclick="askFloatingAI('आर्थिक समृद्धि, अकूत धन लाभ व संपत्ति योग की स्थिति बताएं?')"
                 style="font-size:0.72rem; padding:4px 8px;">धन समृद्धि</button>
             <button onclick="askFloatingAI('वर्तमान गोचर व दशा के अनुसार क्या सावधानी व उपाय करने चाहिए?')"
-                style="font-size:0.72rem; padding:4px 8px;">🛡️ गोचर व उपाय</button>
+                style="font-size:0.72rem; padding:4px 8px;">गोचर व उपाय</button>
             <button
                 onclick="askFloatingAI('मेरी कुण्डली के अनुसार मेरी अवचेतन आदतें और मनोवैज्ञानिक सुधार के उपाय क्या हैं?')"
                 style="font-size:0.72rem; padding:4px 8px;">मनोवैज्ञानिक सुधार</button>
         </div>
 
-        <!-- Input and Send Button -->
-        <div class="ai-float-input" style="display:flex; gap:6px; margin-top:4px;">
-            <input id="aiFloatInput" type="text" placeholder="पूछिए (उदा: करियर, राजनीति, गोचर)..."
+        <!-- Input, Mic and Send Button -->
+        <div class="ai-float-input" style="display:flex; gap:6px; margin-top:4px; align-items:center;">
+            <input id="aiFloatInput" type="text" placeholder="लिखें या माइक दबाकर बोलें..."
                 onkeydown="if(event.key==='Enter') sendFloatingAI()"
                 style="flex:1; padding:8px 12px; font-size:0.82rem; border-radius:8px; border:1px solid rgba(202,164,91,0.3); background:var(--bg-canvas); color:var(--text-primary);">
+            <button type="button" id="aiMicBtn" onclick="if(window.VyasAIConcierge)VyasAIConcierge.toggleMic();" title="बोलकर पूछें (Voice Input)" aria-label="माइक से बोलें"
+                style="background:var(--bg-card-alt); color:var(--text-primary); border:1px solid var(--border-gold); border-radius:8px; padding:8px 10px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
             <button onclick="sendFloatingAI()"
-                style="background:var(--gold-gradient); color:#111; font-weight:800; border:none; border-radius:8px; padding:0 14px; cursor:pointer; font-size:0.82rem;">पूछें</button>
+                style="background:var(--gold-gradient); color:#111; font-weight:800; border:none; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:0.82rem;">पूछें</button>
         </div>
     </aside>
     <script>
@@ -18631,6 +18639,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="js/vyas-awwwards-motion.js?v=3.2"></script>
+    <script defer src="js/vyas-ai-concierge.js?v=1.0"></script>
 </body>
 
 </html>
