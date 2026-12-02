@@ -10202,7 +10202,7 @@
                         });
                         if (pRes.ok) {
                             var d = await pRes.json();
-                            if (d && d.reply) return d.reply;
+                            if (d && d.reply && !d.is_fallback && d.reply.indexOf('शुभ ग्रहों का संबल') === -1) return d.reply;
                         }
                     } catch (e) { }
                     return this.lookupDirectAstrologicalTruth(query) || "खगोलीय वेध अनुसार आज का पंचांग व काल निर्णय उपलब्ध है।";

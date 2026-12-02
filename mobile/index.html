@@ -6839,7 +6839,7 @@
                     });
                     if (proxyRes.ok) {
                         var pData = await proxyRes.json();
-                        if (pData && pData.reply) {
+                        if (pData && pData.reply && !pData.is_fallback && pData.reply.indexOf('शुभ ग्रहों का संबल') === -1) {
                             if (window.VyasAIEngine) {
                                 window.VyasAIEngine.chatHistory.push({ role: "user", content: query });
                                 window.VyasAIEngine.chatHistory.push({ role: "assistant", content: pData.rawText || pData.reply });
