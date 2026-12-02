@@ -1,0 +1,16 @@
+{
+  "total_training_examples": 61046,
+  "book_examples": 61019,
+  "databank_examples": 27,
+  "book_stats": {
+    "md": 301,
+    "txt": 5,
+    "docx": 3,
+    "jsonl": 29,
+    "pdf_processed": 40,
+    "pdf_cached": 0,
+    "ocr_pages": 0,
+    "native_pages": 5377
+  },
+  "output_file": "training\\vyas_astro_train.jsonl"
+}

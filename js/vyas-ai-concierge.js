@@ -111,15 +111,49 @@
         return '';
     }
 
-    function buildCompactChartContext(chart) {
+    function detectKpTopic(q) {
+        var s = String(q || '').toLowerCase();
+        if (/विवाह|शादी|marriage|spouse|love|प्रेम|पत्नी|पति/.test(s)) return 'marriage';
+        if (/व्यापार|व्यवसाय|बिजनेस|business|startup|trade/.test(s)) return 'business';
+        if (/प्रमोशन|पदोन्नति|promotion|increment|तरक्की/.test(s)) return 'promotion';
+        if (/धन|पैसा|वित्त|income|wealth|money|आर्थिक|कर्ज/.test(s)) return 'wealth';
+        if (/संतान|बच्चा|child|baby|putra|putri/.test(s)) return 'childbirth';
+        if (/शिक्षा|पढ़ाई|study|education|exam|परीक्षा/.test(s)) return 'education';
+        if (/घर|मकान|जमीन|प्रॉपर्टी|property|vehicle|वाहन/.test(s)) return 'property';
+        if (/विदेश|foreign|abroad|visa/.test(s)) return 'foreign';
+        if (/स्वास्थ्य|सेहत|health|रोग|बीमारी/.test(s)) return 'health';
+        return 'job';
+    }
+
+    function buildCompactChartContext(chart, query) {
         if (!chart || !chart.profile || !chart.profile.dob) return '';
         var p = chart.profile;
         var d = chart.active_dasha || {};
         var dashaStr = [d.md, d.ad, d.pd].filter(Boolean).join(' -> ');
+        var dashaEnd = d.ad_end || d.md_end || '';
         var plStr = (chart.planet_table || []).slice(0, 9).map(function (pl) {
-            return (pl.name || pl.p || '') + ': भाव ' + (pl.house || pl.h || '-') + ' (' + (pl.sign || pl.r || '-') + ')';
+            var ext = [];
+            if (pl.retro || pl.is_retrograde) ext.push('वक्री');
+            if (pl.combust || pl.is_combust) ext.push('अस्त');
+            return (pl.name || pl.p || '') + ': भाव ' + (pl.house || pl.h || '-') + ' (' + (pl.sign || pl.r || '-') + (ext.length ? ', ' + ext.join('/') : '') + ')';
         }).join(', ');
-        return 'नाम: ' + (p.name || 'जातक') + ', लग्न: ' + (p.asc_sign || '-') + ', सक्रिय दशा: ' + dashaStr + ', ग्रह: ' + plStr;
+        var kpLine = '';
+        try {
+            if (global.VyasKPApex && typeof global.VyasKPApex.evaluateDomain === 'function') {
+                var kpKey = detectKpTopic(query);
+                var apex = global.VyasKPApex.evaluateDomain(chart, kpKey, 'kp_new');
+                if (apex) {
+                    kpLine = ', KP[' + kpKey + ']: कस्प ' + apex.domain.cusp + ' CSL=' + apex.cslHi + ' (' + apex.verdictHi + ')';
+                }
+            }
+        } catch (e) {}
+        return 'नाम: ' + (p.name || 'जातक') +
+            ', लग्न: ' + (p.asc_sign || '-') +
+            (p.moon_sign ? (', राशि: ' + p.moon_sign) : '') +
+            (p.nakshatra ? (', नक्षत्र: ' + p.nakshatra) : '') +
+            ', सक्रिय दशा: ' + dashaStr + (dashaEnd ? (' (' + dashaEnd + ' तक)') : '') +
+            kpLine +
+            ', ग्रह: ' + plStr;
     }
 
     async function fetchOrSynthesizeReply(query, chart, history) {
@@ -136,15 +170,15 @@
             return 'आपकी कुण्डली अभी लोड नहीं है। कृपया ऊपर <b>"+ नई कुण्डली"</b> पर क्लिक करके जन्म विवरण दर्ज करें — फिर मैं आपके प्रश्न का सटीक उत्तर दे पाऊँगा।';
         }
 
-        var chartSummary = buildCompactChartContext(chart);
+        var chartSummary = buildCompactChartContext(chart, query);
         var pro = isProUser();
         var sysPrompt = [
-            'आप VYAS ASTRA के मिलनसार, सरल हिंदी/हिंग्लिश ज्योतिष मार्गदर्शक हैं।',
+            'आप VYAS ASTRA के प्रामाणिक, सरल हिंदी वैदिक ज्योतिष मार्गदर्शक हैं (केवल वैदिक पाराशरी + KP, कोई वेस्टर्न ज्योतिष नहीं)।',
             'यूज़र की कुण्डली: ' + chartSummary,
             'नियम:',
-            '1. यूज़र ने जो सवाल पूछा है, केवल उसी का सीधा, आसान और 3 से 5 पंक्तियों का जवाब दें।',
-            '2. भारी किताबी शब्दावली, 3x3 यंत्र, टेबल या बिना माँगा लंबा भाषण बिल्कुल न लिखें।',
-            '3. स्पष्ट बताएं कि समय कैसा है और 1 व्यावहारिक सुझाव दें।'
+            '1. यूज़र के ठीक उसी प्रश्न का 3 से 5 सरल पंक्तियों में सीधा व स्पष्ट उत्तर दें।',
+            '2. उत्तर में केवल ऊपर दिए गए वास्तविक ग्रह, भाव, दशा और KP CSL का ही आधार लें — कोई मनगढ़ंत ग्रह न जोड़ें।',
+            '3. स्पष्ट बताएं कि समय कैसा है और अंत में 1 व्यावहारिक या सात्विक सुझाव दें। कोई टेबल या लंबा भाषण न लिखें।'
         ].join('\n');
 
         try {
