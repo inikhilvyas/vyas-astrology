@@ -409,17 +409,22 @@
             return;
         }
 
-        var hNum = _state.house || 1;
+        var hNum = (_state.mode === 'planet' && _state.planet && model.planets[_state.planet])
+            ? model.planets[_state.planet].house
+            : (_state.house || 1);
         var hInfo = model.houses[hNum] || { signIdx: 0, planets: [] };
         var bMeta = BHAVA_META[hNum];
         var lordHi = SIGN_LORDS[hInfo.signIdx];
         var lordObj = model.planets[lordHi];
 
-        // Mode Pills: [भाव] + planets in this house (or all planets if planet mode)
+        // Mode Pills: [भाव] + ONLY planets actually placed in this house
         var pillsHtml = '<button type="button" onclick="VyasDrishtiInspector.selectHouse(\'' + containerId + '\',' + hNum + ')" style="padding:5px 12px; border-radius:8px; border:1px solid var(--border-gold, #d4af37); font-weight:800; font-size:0.8rem; cursor:pointer; background:' + (_state.mode === 'house' ? 'var(--gold-gradient, #d4af37)' : 'var(--bg-card-alt, #182442)') + '; color:' + (_state.mode === 'house' ? '#090d16' : 'var(--text-primary, #f8fafc)') + ';">भाव ' + hNum + '</button>';
 
-        var housePlanets = hInfo.planets.length ? hInfo.planets : Object.keys(model.planets);
-        housePlanets.slice(0, 5).forEach(function (pn) {
+        var housePlanets = hInfo.planets || [];
+        if (!housePlanets.length) {
+            pillsHtml += '<span style="padding:5px 10px; font-size:0.76rem; color:var(--text-muted);">इस भाव में कोई ग्रह नहीं</span>';
+        }
+        housePlanets.slice(0, 6).forEach(function (pn) {
             var isAct = (_state.mode === 'planet' && _state.planet === pn);
             var col = PLANET_COLORS[pn] || '#ef4444';
             pillsHtml += '<button type="button" onclick="VyasDrishtiInspector.selectPlanet(\'' + containerId + '\',\'' + pn + '\')" style="padding:5px 10px; border-radius:8px; border:1px solid ' + (isAct ? col : 'var(--border-subtle, rgba(255,255,255,0.15))') + '; font-weight:700; font-size:0.8rem; cursor:pointer; background:' + (isAct ? 'rgba(239,68,68,0.14)' : 'var(--bg-card-alt, #182442)') + '; color:' + (isAct ? col : 'var(--text-primary, #f8fafc)') + ';">● ' + pn + '</button>';
