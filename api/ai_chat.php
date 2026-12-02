@@ -569,23 +569,25 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
             "parts" => [["text" => $m['content']]]
         ];
     }
-    $gCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" . urlencode($apiKey));
-    curl_setopt($gCh, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($gCh, CURLOPT_POST, true);
-    curl_setopt($gCh, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
-    curl_setopt($gCh, CURLOPT_POSTFIELDS, json_encode([
-        "systemInstruction" => ["parts" => [["text" => $systemPrompt]]],
-        "contents" => $geminiContents,
-        "generationConfig" => ["temperature" => 0.3, "maxOutputTokens" => 1200]
-    ]));
-    curl_setopt($gCh, CURLOPT_TIMEOUT, 10);
-    $gRes = curl_exec($gCh);
-    $gCode = curl_getinfo($gCh, CURLINFO_HTTP_CODE);
-    curl_close($gCh);
-    if ($gCode === 200 && $gRes) {
-        $gData = json_decode($gRes, true);
-        $gText = $gData['candidates'][0]['content']['parts'][0]['text'] ?? '';
-        if (!empty($gText)) vyasEmitAiReply($gText, $providerName, 'gemini-2.0-flash');
+    foreach (["gemini-2.5-flash", "gemini-flash-latest"] as $gModel) {
+        $gCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/" . $gModel . ":generateContent?key=" . urlencode($apiKey));
+        curl_setopt($gCh, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($gCh, CURLOPT_POST, true);
+        curl_setopt($gCh, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
+        curl_setopt($gCh, CURLOPT_POSTFIELDS, json_encode([
+            "systemInstruction" => ["parts" => [["text" => $systemPrompt]]],
+            "contents" => $geminiContents,
+            "generationConfig" => ["temperature" => 0.3, "maxOutputTokens" => 1200]
+        ]));
+        curl_setopt($gCh, CURLOPT_TIMEOUT, 10);
+        $gRes = curl_exec($gCh);
+        $gCode = curl_getinfo($gCh, CURLINFO_HTTP_CODE);
+        curl_close($gCh);
+        if ($gCode === 200 && $gRes) {
+            $gData = json_decode($gRes, true);
+            $gText = $gData['candidates'][0]['content']['parts'][0]['text'] ?? '';
+            if (!empty($gText)) vyasEmitAiReply($gText, $providerName, $gModel);
+        }
     }
 }
 
@@ -632,14 +634,18 @@ if ($tier === 'pro') {
     vyasTryGemini($proGeminiKey, $systemPrompt, $messages, 'pro-gemini');
 }
 
-// 1.1 GOOGLE AI STUDIO (GEMINI FREE/STANDARD)
-$stdGeminiKey = getenv('GEMINI_API_KEY') ?: trim($routerConfig['gemini_api_key'] ?? '');
-vyasTryGemini($stdGeminiKey, $systemPrompt, $messages, 'gemini');
+// 1.1 GOOGLE AI STUDIO (GEMINI MULTI-KEY FAILOVER)
+$cfgGeminiKeys = (!empty($routerConfig['gemini_api_keys']) && is_array($routerConfig['gemini_api_keys'])) ? $routerConfig['gemini_api_keys'] : [];
+$singleGemini = getenv('GEMINI_API_KEY') ?: trim($routerConfig['gemini_api_key'] ?? '');
+if (!empty($singleGemini)) array_unshift($cfgGeminiKeys, $singleGemini);
+foreach (array_values(array_filter(array_unique($cfgGeminiKeys))) as $gemKey) {
+    vyasTryGemini(trim($gemKey), $systemPrompt, $messages, 'gemini');
+}
 
 // 1.2 GROQ MULTI-KEY FAILOVER (Config keys first, then legacy fallback)
 $cfgGroqKeys = (!empty($routerConfig['groq_api_keys']) && is_array($routerConfig['groq_api_keys'])) ? $routerConfig['groq_api_keys'] : [];
 $allGroqKeys = array_values(array_filter(array_unique(array_merge($cfgGroqKeys, $keys))));
-$groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+$groqModels = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"];
 $attempts = 0;
 foreach ($allGroqKeys as $gKey) {
     $attempts++;
@@ -660,31 +666,19 @@ $mistralKey = getenv('MISTRAL_API_KEY') ?: trim($routerConfig['mistral_api_key']
 vyasTryOpenAICompat("https://api.mistral.ai/v1/chat/completions", $mistralKey, "mistral-small-latest", $messages, 'mistral');
 
 $githubToken = getenv('GITHUB_TOKEN') ?: trim($routerConfig['github_token'] ?? '');
-vyasTryOpenAICompat("https://models.inference.ai.azure.com/chat/completions", $githubToken, "gpt-4o-mini", $messages, 'github-models');
+vyasTryOpenAICompat("https://models.github.ai/inference/chat/completions", $githubToken, "openai/gpt-4o-mini", $messages, 'github-models');
 
 // ----------------------------------------------------------------------
-// 1.4 OMNIROUTE / 9ROUTER DEDICATED FAILOVER (Cloudflare Tunnel / VPS)
-// ----------------------------------------------------------------------
-$omniBase = getenv('OMNIROUTER_BASE_URL') ?: trim($routerConfig['omnirouter_base_url'] ?? '');
-$omniKey = getenv('OMNIROUTER_API_KEY') ?: trim($routerConfig['omnirouter_api_key'] ?? '');
-$omniModels = (!empty($routerConfig['omnirouter_models']) && is_array($routerConfig['omnirouter_models']))
-    ? $routerConfig['omnirouter_models']
-    : ['auto', 'gpt-4o-mini', 'gemini-2.0-flash'];
-if (!empty($omniBase) && !empty($omniKey)) {
-    foreach ($omniModels as $oModel) {
-        vyasTryOpenAICompat($omniBase, $omniKey, $oModel, $messages, 'omniroute', [], 12);
-    }
-}
-
-// ----------------------------------------------------------------------
-// 1.5 RESILIENT BACKUP FAILOVER: OpenRouter
+// 1.5 RESILIENT BACKUP FAILOVER: OpenRouter / OmniRouter
 // ----------------------------------------------------------------------
 
 $routerKey = getenv('OPENROUTER_API_KEY') 
     ?: (isset($routerConfig['openrouter_api_key']) ? trim($routerConfig['openrouter_api_key']) : '')
     ?: (isset($input['openRouterKey']) ? trim($input['openRouterKey']) : '');
 
-$routerBase = 'https://openrouter.ai/api/v1/chat/completions';
+$routerBase = getenv('OMNIROUTER_BASE_URL')
+    ?: (isset($routerConfig['omnirouter_base_url']) ? trim($routerConfig['omnirouter_base_url']) : '')
+    ?: 'https://openrouter.ai/api/v1/chat/completions';
 
 $routerModels = (!empty($routerConfig['preferred_models']) && is_array($routerConfig['preferred_models']))
     ? $routerConfig['preferred_models']
