@@ -471,6 +471,97 @@ svg {
     animation: vyasMeshFloat 18s ease-in-out infinite;
 }
 
+/* Living Celestial Orrery & Interactive Curtain Split Proof */
+.vyas-orrery-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.vyas-orrery-hud {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes vyasOrreryCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes vyasOrreryCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+.vyas-orrery-cw { transform-origin: 140px 140px; animation: vyasOrreryCW 64s linear infinite; }
+.vyas-orrery-ccw { transform-origin: 140px 140px; animation: vyasOrreryCCW 96s linear infinite; }
+
+.vyas-curtain-box {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-gold);
+    background: var(--bg-card);
+    box-shadow: var(--edge-specular), 0 12px 36px -12px rgba(0, 0, 0, 0.28);
+    min-height: 220px;
+    user-select: none;
+}
+
+.vyas-curtain-pane {
+    padding: 24px 26px;
+    box-sizing: border-box;
+    min-height: 220px;
+}
+
+.vyas-curtain-top {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-card-alt);
+    clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+    pointer-events: none;
+}
+
+.vyas-curtain-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split, 50%);
+    width: 2px;
+    background: var(--gold-classic, #d4af37);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.vyas-curtain-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--gold-gradient);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.vyas-curtain-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+    z-index: 5;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;

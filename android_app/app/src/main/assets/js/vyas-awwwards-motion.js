@@ -106,10 +106,30 @@
         }
     }
 
+    function initCurtainProof() {
+        var box = document.getElementById('vyasCurtainProof');
+        var range = document.getElementById('vyasCurtainRange');
+        if (!box || !range) return;
+        function setSplit(val) {
+            var v = Math.max(12, Math.min(88, Number(val) || 50));
+            box.style.setProperty('--split', v + '%');
+        }
+        range.addEventListener('input', function () { setSplit(range.value); });
+        if (canHover) {
+            box.addEventListener('mousemove', function (e) {
+                var rect = box.getBoundingClientRect();
+                var pct = ((e.clientX - rect.left) / rect.width) * 100;
+                range.value = Math.round(pct);
+                setSplit(pct);
+            });
+        }
+    }
+
     function boot() {
         initCategoryDropdowns();
         init3DTiltAndSpotlight();
         initLenisAndGSAP();
+        initCurtainProof();
     }
 
     if (document.readyState === 'loading') {
