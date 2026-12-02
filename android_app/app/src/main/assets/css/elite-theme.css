@@ -329,6 +329,97 @@ button:active, .header-btn:active, .tab-nav-btn:active, .portal-pill:active, .vy
     display: none;
 }
 
+/* Category Dropdown Navigation & Glassmorphism 2.0 */
+.vyas-portal-pill-strip {
+    overflow: visible !important;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.vyas-cat-group {
+    position: relative;
+    display: inline-block;
+}
+
+.vyas-cat-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 240px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--border-gold);
+    box-shadow: var(--shadow-elite);
+    z-index: 999;
+}
+
+.vyas-cat-group.open .vyas-cat-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vyas-cat-link {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.vyas-cat-link span {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.vyas-cat-link:hover {
+    background: rgba(212, 175, 55, 0.14);
+    transform: translateX(2px);
+}
+
+/* 3D Spotlight Glare on Hover-Capable Devices Only */
+@media (hover: hover) and (pointer: fine) {
+    .vyas-double-bezel::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.14), transparent 65%);
+        transition: opacity 0.25s ease;
+    }
+    .vyas-double-bezel:hover::after {
+        opacity: 1;
+    }
+}
+
+/* Subtle Animated Ambient Mesh Glow */
+@keyframes vyasMeshFloat {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(2%, -2%, 0) scale(1.04); }
+}
+
+.vyas-mesh-glow {
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(40% 35% at 18% 18%, oklch(78% 0.14 82 / 0.08), transparent 70%),
+        radial-gradient(38% 35% at 82% 24%, oklch(55% 0.12 245 / 0.07), transparent 70%);
+    animation: vyasMeshFloat 18s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;
