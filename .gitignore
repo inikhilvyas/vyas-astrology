@@ -58,3 +58,4 @@ android_app/local.properties
 
 # Router config with API keys
 api/router_config.json
+api/pro_keys.json
