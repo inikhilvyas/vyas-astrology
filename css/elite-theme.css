@@ -394,6 +394,23 @@ svg {
     display: inline-block;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .vyas-cat-group::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 12px;
+    }
+    .vyas-cat-group:hover .vyas-cat-menu,
+    .vyas-cat-group:focus-within .vyas-cat-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
 .vyas-cat-menu {
     display: none;
     position: absolute;

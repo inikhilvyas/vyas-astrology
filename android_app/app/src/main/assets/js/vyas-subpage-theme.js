@@ -205,10 +205,32 @@
             '<a href="/saved-kundli/" class="portal-pill' + act('/saved-kundli') + '"><span>कुण्डली वॉल्ट</span></a>' +
             '<button type="button" class="portal-pill" onclick="if(window.VyasStudioUX)VyasStudioUX.openPalette();" title="त्वरित खोज (Ctrl+K)"><span>⌘K खोजें</span></button>';
 
+        var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         strip.querySelectorAll('.vyas-cat-trigger').forEach(function (tBtn) {
+            var grp = tBtn.closest('.vyas-cat-group');
+            var closeTimer = null;
+            if (canHover && grp) {
+                grp.addEventListener('mouseenter', function () {
+                    clearTimeout(closeTimer);
+                    strip.querySelectorAll('.vyas-cat-group').forEach(function (g) {
+                        if (g !== grp) {
+                            g.classList.remove('open');
+                            var b = g.querySelector('.vyas-cat-trigger');
+                            if (b) b.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    grp.classList.add('open');
+                    tBtn.setAttribute('aria-expanded', 'true');
+                });
+                grp.addEventListener('mouseleave', function () {
+                    closeTimer = setTimeout(function () {
+                        grp.classList.remove('open');
+                        tBtn.setAttribute('aria-expanded', 'false');
+                    }, 150);
+                });
+            }
             tBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
-                var grp = tBtn.closest('.vyas-cat-group');
                 var open = !grp.classList.contains('open');
                 strip.querySelectorAll('.vyas-cat-group').forEach(function (g) {
                     g.classList.remove('open');

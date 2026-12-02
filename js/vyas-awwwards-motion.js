@@ -23,9 +23,24 @@
             });
         }
         triggers.forEach(function (btn) {
+            var grp = btn.closest('.vyas-cat-group');
+            var closeTimer = null;
+            if (canHover && grp) {
+                grp.addEventListener('mouseenter', function () {
+                    clearTimeout(closeTimer);
+                    closeAll(grp);
+                    grp.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                });
+                grp.addEventListener('mouseleave', function () {
+                    closeTimer = setTimeout(function () {
+                        grp.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }, 150);
+                });
+            }
             btn.addEventListener('click', function (e) {
                 e.stopPropagation();
-                var grp = btn.closest('.vyas-cat-group');
                 if (!grp) return;
                 var willOpen = !grp.classList.contains('open');
                 closeAll(grp);
