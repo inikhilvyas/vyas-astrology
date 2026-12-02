@@ -10173,30 +10173,7 @@
                         }
                     }
 
-                    if (window.VyasDaivagyaCore && typeof VyasDaivagyaCore.formatReading === 'function') {
-                        try {
-                            if (!activeChart.planet_table && typeof window.computeMathematicalKundli === 'function') {
-                                var pr = activeChart.profile || activeChart;
-                                if (pr && pr.dob) {
-                                    activeChart = window.computeMathematicalKundli(pr.name || 'जातक', pr.dob, pr.tob || '12:00', pr.city || 'वाराणसी', pr.gender || 'Male', pr.lat, pr.lon);
-                                }
-                            }
-                            if (activeChart && activeChart.planet_table) {
-                                var verifiedReading = VyasDaivagyaCore.formatReading(topicQuery, activeChart);
-                                if (verifiedReading) {
-                                    verifiedReading += "<div style='margin-top:12px; padding-top:10px; border-top:1px dashed rgba(212,175,55,0.3); font-size:0.86rem; color:var(--accent-gold);'>" +
-                                        SVG_CHAT + "<b>आगे बात करें:</b> क्या आप इस विषय पर <i>'यह कब होगा?'</i>, <i>'इसके उपाय क्या हैं?'</i> या किसी अन्य प्रश्न पर चर्चा करना चाहेंगे?</div>";
-                                    if (hist) {
-                                        hist.push({ role: "user", content: query });
-                                        hist.push({ role: "assistant", content: verifiedReading });
-                                    }
-                                    return verifiedReading;
-                                }
-                            }
-                        } catch (e) {
-                            console.warn("Conversational reading error:", e);
-                        }
-                    }
+                    // Allow query to flow to /api/ai_chat.php (live AI with chart truth context) instead of returning a canned template!
                 }
                 var isYogaOrNatalQuery = /(केमद्रुम|गजकेसरी|राजयोग|मंगल दोष|बुधादित्य|विपरीत|काल सर्प|नीचभंग|गुरु चांडाल|दशा|महादशा|अंतर्दशा|भाव|लग्न|कुण्डली|योग|dosha|dasha|yoga|lagna|bhava|kundali|panchamahapurusha|neechabhanga|kaalsarpa|mangaladosha)/i.test(q);
                 var isPanchangOrAxiomQuery = !isYogaOrNatalQuery && /(एकादशी|ekadashi|द्वादशी|पारण|parana|प्रबोधिनी|देवउठनी|तुलसी विवाह|पंचांग|panchang|tithi|तिथि|मुहूर्त|muhurat|राहुकाल|चौघड़िया|गोचर|transit|स्वामी|lord|नक्षत्र|nakshatra|उच्च|नीच|दृष्टि)/i.test(q);
@@ -10497,7 +10474,10 @@
                 // 2. Direct client-side attempt with key rotation
 
 
-                // 3. High-precision dynamic local astrological reasoning fallback
+                // 3. Concise, query-specific local astrological reasoning fallback
+                if (window.VyasDaivagyaVision && typeof window.VyasDaivagyaVision.synthesizeHolisticReading === 'function') {
+                    return window.VyasDaivagyaVision.synthesizeHolisticReading(query, activeChart);
+                }
                 if (typeof VyasDaivagyaWisdom !== 'undefined' && VyasDaivagyaWisdom.synthesizeReading) {
                     return VyasDaivagyaWisdom.synthesizeReading(query, activeChart);
                 }

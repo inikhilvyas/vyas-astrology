@@ -3353,12 +3353,12 @@
                 h += '<span style="font-size:0.70rem; color:#94a3b8; background:rgba(212,175,55,0.12); padding:2px 6px; border-radius:4px;">' + targetGraha + ' यंत्र</span>';
                 h += '</div>';
                 h += '<div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:8px;">';
-                h += '<div style="display:inline-block; border:2px solid #d4af37; border-radius:6px; overflow:hidden; background:rgba(0,0,0,0.5);">';
-                h += '<table style="border-collapse:collapse; text-align:center; font-weight:700; font-size:0.85rem; color:#fde047;">';
+                h += '<div style="display:inline-block; border:2px solid #d4af37; border-radius:6px; background:rgba(0,0,0,0.5);">';
+                h += '<table style="border-collapse:collapse; text-align:center; font-weight:700; font-size:0.82rem; color:#fde047; width:auto;">';
                 for (var r = 0; r < 3; r++) {
                     h += '<tr>';
                     for (var c = 0; c < 3; c++) {
-                        h += '<td style="border:1px solid rgba(212,175,55,0.4); padding:4px 9px; min-width:28px;">' + yData.grid[r][c] + '</td>';
+                        h += '<td style="border:1px solid rgba(212,175,55,0.4); padding:4px 7px; min-width:26px;">' + yData.grid[r][c] + '</td>';
                     }
                     h += '</tr>';
                 }
