@@ -606,7 +606,7 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
             "parts" => [["text" => $m['content']]]
         ];
     }
-    foreach (["gemini-2.5-flash-lite", "gemini-2.5-flash"] as $gModel) {
+    foreach (["gemini-3.5-flash-lite", "gemini-2.5-flash"] as $gModel) {
         $gCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/" . $gModel . ":generateContent?key=" . urlencode($apiKey));
         curl_setopt($gCh, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($gCh, CURLOPT_POST, true);
@@ -616,7 +616,7 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
             "contents" => $geminiContents,
             "generationConfig" => ["temperature" => 0.3, "maxOutputTokens" => 1000]
         ]));
-        curl_setopt($gCh, CURLOPT_TIMEOUT, 6);
+        curl_setopt($gCh, CURLOPT_TIMEOUT, 8);
         $gRes = curl_exec($gCh);
         $gCode = curl_getinfo($gCh, CURLINFO_HTTP_CODE);
         curl_close($gCh);
