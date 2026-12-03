@@ -891,15 +891,30 @@
                 var firstLordYears = DASHA_YEARS[dashaLordIdx];
                 var balanceYears = firstLordYears * balanceFraction;
 
-                var birthDate = new Date(yr, mo - 1, dy);
+                var birthMs = Date.UTC(yr, mo - 1, dy, hr, mn, 0) - Math.round(tz * 3600000);
+                var birthDate = new Date(birthMs);
                 var dashaTimeline = [];
-                var activeDasha = { md: DASHA_LORDS[dashaLordIdx], ad: "गुरु", pd: "शनि", sd: "बुध", pr: "केतु" };
-                var YEAR_MS = 365.2425 * 86400000;
+                var fmtD = function(ms) {
+                    var d = new Date(ms + Math.round(tz * 3600000));
+                    var dd = String(d.getUTCDate()).padStart(2, '0');
+                    var mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+                    return dd + '/' + mm + '/' + d.getUTCFullYear();
+                };
+                var activeDasha = {
+                    md: DASHA_LORDS[dashaLordIdx],
+                    ad: DASHA_LORDS[dashaLordIdx],
+                    pd: DASHA_LORDS[dashaLordIdx],
+                    sd: DASHA_LORDS[dashaLordIdx],
+                    pr: DASHA_LORDS[dashaLordIdx],
+                    md_end: '', ad_end: '', pd_end: '', end_year: '', chain: ''
+                };
+                var YEAR_MS = 365.25 * 86400000;
                 var nowMs = Date.now();
-                var curDate = new Date(birthDate.getTime() + balanceYears * YEAR_MS);
+                if (nowMs < birthMs) nowMs = birthMs;
+                var curDate = new Date(birthMs + balanceYears * YEAR_MS);
                 var firstEndMs = curDate.getTime();
                 var firstStartMs = firstEndMs - DASHA_YEARS[dashaLordIdx] * YEAR_MS;
-                dashaTimeline.push({ lord: DASHA_LORDS[dashaLordIdx], start: yr, end: curDate.getFullYear(), startMs: firstStartMs, endMs: firstEndMs });
+                dashaTimeline.push({ lord: DASHA_LORDS[dashaLordIdx], start: yr, end: curDate.getUTCFullYear(), startMs: firstStartMs, endMs: firstEndMs });
 
                 var allMds = [{ idx: dashaLordIdx, startMs: firstStartMs, endMs: firstEndMs }];
                 var iterMs = firstEndMs;
@@ -911,47 +926,55 @@
                     iterMs = eMs;
                     dashaTimeline.push({
                         lord: DASHA_LORDS[nextIdx],
-                        start: new Date(sMs).getFullYear(),
-                        end: new Date(eMs).getFullYear(),
+                        start: new Date(sMs).getUTCFullYear(),
+                        end: new Date(eMs).getUTCFullYear(),
                         startMs: sMs,
                         endMs: eMs
                     });
                     allMds.push({ idx: nextIdx, startMs: sMs, endMs: eMs });
                 }
 
+                // Wrap around 120-year cycle if native is >120 yrs or chart is historical
+                var cycleSpan = 120.0 * YEAR_MS;
+                var evalMs = nowMs;
+                while (evalMs > allMds[8].endMs) evalMs -= cycleSpan;
+
                 // Exact 5-level Vimshottari (MD -> AD -> PD -> SD -> PR) for current timestamp
                 for (var mi = 0; mi < allMds.length; mi++) {
                     var mdObj = allMds[mi];
-                    if (nowMs >= mdObj.startMs && nowMs <= mdObj.endMs) {
+                    if (evalMs >= mdObj.startMs && evalMs <= mdObj.endMs) {
                         activeDasha.md = DASHA_LORDS[mdObj.idx];
-                        activeDasha.end_year = String(new Date(mdObj.endMs).getFullYear());
+                        activeDasha.md_end = fmtD(mdObj.endMs);
+                        activeDasha.end_year = String(new Date(mdObj.endMs).getUTCFullYear());
                         var adStart = mdObj.startMs;
                         for (var ai = 0; ai < 9; ai++) {
                             var adIdx = (mdObj.idx + ai) % 9;
                             var adDur = (mdObj.endMs - mdObj.startMs) * (DASHA_YEARS[adIdx] / 120.0);
                             var adEnd = adStart + adDur;
-                            if (nowMs >= adStart && nowMs <= adEnd) {
+                            if (evalMs >= adStart && evalMs <= adEnd) {
                                 activeDasha.ad = DASHA_LORDS[adIdx];
+                                activeDasha.ad_end = fmtD(adEnd);
                                 var pdStart = adStart;
                                 for (var pi = 0; pi < 9; pi++) {
                                     var pdIdx = (adIdx + pi) % 9;
                                     var pdDur = adDur * (DASHA_YEARS[pdIdx] / 120.0);
                                     var pdEnd = pdStart + pdDur;
-                                    if (nowMs >= pdStart && nowMs <= pdEnd) {
+                                    if (evalMs >= pdStart && evalMs <= pdEnd) {
                                         activeDasha.pd = DASHA_LORDS[pdIdx];
+                                        activeDasha.pd_end = fmtD(pdEnd);
                                         var sdStart = pdStart;
                                         for (var si = 0; si < 9; si++) {
                                             var sdIdx = (pdIdx + si) % 9;
                                             var sdDur = pdDur * (DASHA_YEARS[sdIdx] / 120.0);
                                             var sdEnd = sdStart + sdDur;
-                                            if (nowMs >= sdStart && nowMs <= sdEnd) {
+                                            if (evalMs >= sdStart && evalMs <= sdEnd) {
                                                 activeDasha.sd = DASHA_LORDS[sdIdx];
                                                 var prStart = sdStart;
                                                 for (var ri = 0; ri < 9; ri++) {
                                                     var prIdx = (sdIdx + ri) % 9;
                                                     var prDur = sdDur * (DASHA_YEARS[prIdx] / 120.0);
                                                     var prEnd = prStart + prDur;
-                                                    if (nowMs >= prStart && nowMs <= prEnd) {
+                                                    if (evalMs >= prStart && evalMs <= prEnd) {
                                                         activeDasha.pr = DASHA_LORDS[prIdx];
                                                         break;
                                                     }
@@ -972,6 +995,7 @@
                         break;
                     }
                 }
+                activeDasha.chain = [activeDasha.md, activeDasha.ad, activeDasha.pd].filter(Boolean).join(' -> ');
 
                 // 12. KP 249 Sub-Lord Table
                 var SIGN_LORDS = ["मंगल", "शुक्र", "बुध", "चन्द्र", "सूर्य", "बुध", "शुक्र", "मंगल", "गुरु", "शनि", "शनि", "गुरु"];
