@@ -606,7 +606,7 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
             "parts" => [["text" => $m['content']]]
         ];
     }
-    foreach (["gemini-2.5-flash", "gemini-flash-latest"] as $gModel) {
+    foreach (["gemini-2.5-flash-lite", "gemini-2.5-flash"] as $gModel) {
         $gCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/" . $gModel . ":generateContent?key=" . urlencode($apiKey));
         curl_setopt($gCh, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($gCh, CURLOPT_POST, true);
@@ -614,9 +614,9 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
         curl_setopt($gCh, CURLOPT_POSTFIELDS, json_encode([
             "systemInstruction" => ["parts" => [["text" => $systemPrompt]]],
             "contents" => $geminiContents,
-            "generationConfig" => ["temperature" => 0.3, "maxOutputTokens" => 1200]
+            "generationConfig" => ["temperature" => 0.3, "maxOutputTokens" => 1000]
         ]));
-        curl_setopt($gCh, CURLOPT_TIMEOUT, 10);
+        curl_setopt($gCh, CURLOPT_TIMEOUT, 6);
         $gRes = curl_exec($gCh);
         $gCode = curl_getinfo($gCh, CURLINFO_HTTP_CODE);
         curl_close($gCh);
@@ -625,6 +625,8 @@ function vyasTryGemini($apiKey, $systemPrompt, $messages, $providerName = 'gemin
             $gText = $gData['candidates'][0]['content']['parts'][0]['text'] ?? '';
             if (!empty($gText)) vyasEmitAiReply($gText, $providerName, $gModel);
         }
+        // Only try alternate model if 404; on 401/403/429/timeout move on immediately
+        if ($gCode !== 404) break;
     }
 }
 
@@ -671,22 +673,25 @@ if ($tier === 'pro') {
     vyasTryGemini($proGeminiKey, $systemPrompt, $messages, 'pro-gemini');
 }
 
-// 1.1 GOOGLE AI STUDIO (GEMINI MULTI-KEY FAILOVER)
+// 1.1 GOOGLE AI STUDIO (GEMINI MULTI-KEY FAILOVER - max 2 fast attempts)
 $cfgGeminiKeys = (!empty($routerConfig['gemini_api_keys']) && is_array($routerConfig['gemini_api_keys'])) ? $routerConfig['gemini_api_keys'] : [];
 $singleGemini = getenv('GEMINI_API_KEY') ?: trim($routerConfig['gemini_api_key'] ?? '');
 if (!empty($singleGemini)) array_unshift($cfgGeminiKeys, $singleGemini);
+$gemAttempts = 0;
 foreach (array_values(array_filter(array_unique($cfgGeminiKeys))) as $gemKey) {
+    $gemAttempts++;
+    if ($gemAttempts > 2) break;
     vyasTryGemini(trim($gemKey), $systemPrompt, $messages, 'gemini');
 }
 
-// 1.2 GROQ MULTI-KEY FAILOVER (Config keys first, then legacy fallback)
+// 1.2 GROQ MULTI-KEY FAILOVER (Config keys first, max 2 attempts)
 $cfgGroqKeys = (!empty($routerConfig['groq_api_keys']) && is_array($routerConfig['groq_api_keys'])) ? $routerConfig['groq_api_keys'] : [];
 $allGroqKeys = array_values(array_filter(array_unique(array_merge($cfgGroqKeys, $keys))));
 $groqModels = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"];
 $attempts = 0;
 foreach ($allGroqKeys as $gKey) {
     $attempts++;
-    if ($attempts > 4) break;
+    if ($attempts > 2) break;
     $gModel = $groqModels[($attempts - 1) % count($groqModels)];
     vyasTryOpenAICompat("https://api.groq.com/openai/v1/chat/completions", trim($gKey), $gModel, $messages, 'groq');
 }
