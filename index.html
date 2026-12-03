@@ -3890,10 +3890,11 @@
             <!-- Varga Switcher -->
             <div class="varga-chips">
                 <button class="vchip active" data-v="d1" onclick="VyasDesktop.switchChart('d1', this)">D-1 लग्न</button>
+                <button class="vchip" data-v="chandra" onclick="VyasDesktop.switchChart('chandra', this)">चन्द्र कुण्डली</button>
                 <button class="vchip" data-v="d9" onclick="VyasDesktop.switchChart('d9', this)">D-9 नवमांश</button>
                 <button class="vchip" data-v="d10" onclick="VyasDesktop.switchChart('d10', this)">D-10 दशमांश</button>
-                <button class="vchip" data-v="chalit" onclick="VyasDesktop.switchChart('chalit', this)">भाव
-                    चलित</button>
+                <button class="vchip" data-v="chalit" onclick="VyasDesktop.switchChart('chalit', this)">भाव चलित</button>
+                <button class="vchip" data-v="sudarshan" onclick="VyasDesktop.switchChart('sudarshan', this)">सुदर्शन चक्र</button>
             </div>
 
             <!-- Enlarged 500px Diamond SVG Viewport -->
@@ -12890,6 +12891,10 @@
                 if (titleElem) {
                     if (vargaKey === 'chalit') {
                         titleElem.innerText = "✦ भाव चलित चक्र (Sripati Bhava Chalit)";
+                    } else if (vargaKey === 'chandra') {
+                        titleElem.innerText = "✦ चन्द्र कुण्डली (मन, गोचर एवं मानसिक बल)";
+                    } else if (vargaKey === 'sudarshan') {
+                        titleElem.innerText = "✦ सुदर्शन चक्र (लग्न • चन्द्र • सूर्य त्रिरिंग)";
                     } else if (vargaKey === 'd9') {
                         titleElem.innerText = "✦ D-9 नवमांश चक्र (धर्म व भाग्य)";
                     } else if (vargaKey === 'd10') {
@@ -12986,6 +12991,33 @@
 
                 var charts = this.activeChartData.charts;
                 var vk = (vargaKey || 'd1').toLowerCase();
+
+                if (vk === 'chandra' || vk === 'sudarshan') {
+                    var d1Ref = charts.d1 || charts.D1;
+                    var d1H = (d1Ref && d1Ref.houses) ? d1Ref.houses : d1Ref;
+                    if (!d1H) {
+                        wrap.innerHTML = this.generateEmptyDiamondSVG(460);
+                        return;
+                    }
+                    var moonSignNum = this.findPlanetSignNum(d1H, ['चं', 'चन्द्र', 'चंद्र', 'Mo', 'Moon'], 'चन्द्र') || 1;
+                    var sunSignNum = this.findPlanetSignNum(d1H, ['सू', 'सूर्य', 'Su', 'Sun'], 'सूर्य') || 1;
+                    var chandraH = this.buildRotatedHouses(d1H, moonSignNum);
+
+                    if (vk === 'chandra') {
+                        var chTitle = "चन्द्र कुण्डली (चन्द्र लग्न)";
+                        if (titleElem) titleElem.innerText = "✦ " + chTitle;
+                        wrap.innerHTML = (this.chartStyle === 'south')
+                            ? this.generateSouthIndianSVG(chandraH, 460, chTitle)
+                            : this.generateDiamondSVG(chandraH, 460, chTitle);
+                        return;
+                    }
+
+                    var suryaH = this.buildRotatedHouses(d1H, sunSignNum);
+                    if (titleElem) titleElem.innerText = "✦ सुदर्शन चक्र (लग्न • चन्द्र • सूर्य त्रिरिंग)";
+                    wrap.innerHTML = this.generateSudarshanChakraSVG(d1H, chandraH, suryaH, 460);
+                    return;
+                }
+
                 var cData = charts[vk] || charts[vargaKey] || charts.d1 || charts.D1;
                 if (!cData) {
                     if (this.chartStyle === 'south') {
@@ -13014,6 +13046,113 @@
                 }
 
                 wrap.innerHTML = chartSvg + yogasHtml;
+            },
+
+            findPlanetSignNum(d1Houses, tokens, fullHiName) {
+                var SIGNS_HI = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
+                if (this.activeChartData && Array.isArray(this.activeChartData.planet_table)) {
+                    for (var i = 0; i < this.activeChartData.planet_table.length; i++) {
+                        var pl = this.activeChartData.planet_table[i];
+                        var pn = String(pl.p || pl.name || '');
+                        if (pn.indexOf(fullHiName) !== -1) {
+                            var si = SIGNS_HI.indexOf(String(pl.r || pl.sign || '').trim());
+                            if (si !== -1) return si + 1;
+                        }
+                    }
+                }
+                for (var h = 1; h <= 12; h++) {
+                    var arr = d1Houses[h] || [];
+                    var sNum = parseInt(typeof arr[0] === 'object' ? arr[0].sign : arr[0], 10) || h;
+                    for (var j = 1; j < arr.length; j++) {
+                        var s = String(typeof arr[j] === 'object' ? (arr[j].p || arr[j].planet || '') : arr[j]);
+                        for (var t = 0; t < tokens.length; t++) {
+                            if (s.indexOf(tokens[t]) === 0 || s.indexOf(tokens[t]) !== -1) return sNum;
+                        }
+                    }
+                }
+                return 1;
+            },
+
+            buildRotatedHouses(d1Houses, rootSignNum) {
+                var bySign = {};
+                for (var h = 1; h <= 12; h++) {
+                    var arr = d1Houses[h] || [];
+                    var sNum = parseInt(typeof arr[0] === 'object' ? arr[0].sign : arr[0], 10) || h;
+                    var raw = (typeof arr[0] === 'object' && arr[0] !== null) ? arr : arr.slice(1);
+                    bySign[sNum] = raw.slice();
+                }
+                var out = {};
+                for (var nh = 1; nh <= 12; nh++) {
+                    var sn = ((rootSignNum - 1 + nh - 1) % 12) + 1;
+                    out[nh] = [sn].concat(bySign[sn] || []);
+                }
+                return out;
+            },
+
+            generateSudarshanChakraSVG(lagnaH, chandraH, suryaH, size) {
+                var s = size || 460;
+                var cx = s / 2, cy = s / 2;
+                var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                var bg = isLight ? '#FAF8F5' : '#060B18';
+                var stroke = isLight ? '#B58A45' : '#d4af37';
+                var ringLag = isLight ? '#047857' : '#34d399';
+                var ringCh = isLight ? '#1D4ED8' : '#60a5fa';
+                var ringSu = isLight ? '#B45309' : '#fbbf24';
+                var txtCol = isLight ? '#1B2E4B' : '#f8fafc';
+
+                var rOuter = s * 0.46;
+                var rMid = s * 0.34;
+                var rInner = s * 0.22;
+                var rCore = s * 0.10;
+
+                var parts = [];
+                parts.push('<svg width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto; display:block; margin:0 auto;">');
+                parts.push('<rect width="' + s + '" height="' + s + '" fill="' + bg + '" rx="14" stroke="' + stroke + '" stroke-width="2"/>');
+                parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rOuter + '" fill="none" stroke="' + ringSu + '" stroke-width="1.8"/>');
+                parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rMid + '" fill="none" stroke="' + ringCh + '" stroke-width="1.6"/>');
+                parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rInner + '" fill="none" stroke="' + ringLag + '" stroke-width="1.6"/>');
+                parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rCore + '" fill="' + (isLight ? '#FEF3C7' : '#0f172a') + '" stroke="' + stroke + '" stroke-width="1.6"/>');
+
+                function shortPlanets(arr) {
+                    var raw = (typeof arr[0] === 'object' && arr[0] !== null) ? arr : arr.slice(1);
+                    return raw.map(function (it) {
+                        var str = typeof it === 'object' ? (it.p || it.planet || '') : String(it || '');
+                        return str.replace(/\s*\([^\)]*\)/g, '').trim().slice(0, 3);
+                    }).filter(Boolean).slice(0, 3).join(' ');
+                }
+
+                for (var h = 1; h <= 12; h++) {
+                    var degLine = -90 - 15 + (h - 1) * 30;
+                    var radLine = degLine * Math.PI / 180;
+                    parts.push('<line x1="' + (cx + rCore * Math.cos(radLine)).toFixed(1) + '" y1="' + (cy + rCore * Math.sin(radLine)).toFixed(1) + '" x2="' + (cx + rOuter * Math.cos(radLine)).toFixed(1) + '" y2="' + (cy + rOuter * Math.sin(radLine)).toFixed(1) + '" stroke="' + stroke + '" stroke-width="0.9" opacity="0.55"/>');
+
+                    var degMid = (-90 + (h - 1) * 30) * Math.PI / 180;
+                    var rings = [
+                        { r: (rCore + rInner) / 2, hData: lagnaH[h] || [], col: ringLag },
+                        { r: (rInner + rMid) / 2, hData: chandraH[h] || [], col: ringCh },
+                        { r: (rMid + rOuter) / 2, hData: suryaH[h] || [], col: ringSu }
+                    ];
+                    for (var ri = 0; ri < rings.length; ri++) {
+                        var rg = rings[ri];
+                        var rx = cx + rg.r * Math.cos(degMid);
+                        var ry = cy + rg.r * Math.sin(degMid);
+                        var sn = parseInt(typeof rg.hData[0] === 'object' ? rg.hData[0].sign : rg.hData[0], 10) || h;
+                        var pTxt = shortPlanets(rg.hData);
+                        parts.push('<text x="' + rx.toFixed(1) + '" y="' + (ry - (pTxt ? 3 : -3)).toFixed(1) + '" fill="' + rg.col + '" font-size="9.5" font-weight="800" text-anchor="middle">' + sn + '</text>');
+                        if (pTxt) {
+                            parts.push('<text x="' + rx.toFixed(1) + '" y="' + (ry + 8).toFixed(1) + '" fill="' + txtCol + '" font-size="8.5" font-weight="700" text-anchor="middle">' + pTxt + '</text>');
+                        }
+                    }
+                }
+                parts.push('<text x="' + cx + '" y="' + (cy - 3) + '" fill="' + stroke + '" font-size="10" font-weight="900" text-anchor="middle">सुदर्शन</text>');
+                parts.push('<text x="' + cx + '" y="' + (cy + 10) + '" fill="' + stroke + '" font-size="9" font-weight="700" text-anchor="middle">चक्र</text>');
+                parts.push('</svg>');
+                parts.push('<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:0.74rem;font-weight:700;">' +
+                    '<span style="color:' + ringLag + ';">● अंदर: लग्न</span>' +
+                    '<span style="color:' + ringCh + ';">● मध्य: चन्द्र</span>' +
+                    '<span style="color:' + ringSu + ';">● बाहर: सूर्य</span>' +
+                    '</div>');
+                return parts.join('');
             },
 
             generateDiamondSVG(housesData, size, title) {
