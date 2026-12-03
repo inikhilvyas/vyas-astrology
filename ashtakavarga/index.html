@@ -107,6 +107,11 @@
         @media (max-width: 900px) {
             .ashtak-grid { grid-template-columns: 1fr; }
         }
+        .ashtak-grid > * { min-width: 0; max-width: 100%; }
+        @media (max-width: 640px) {
+            #ashtakChartWrap { max-width: 340px !important; margin: 0 auto !important; }
+            #ashtakChartWrap svg, .vyas-ashtakavarga-chart { max-width: 100% !important; height: auto !important; }
+        }
 
         .card {
             background: var(--bg-card);

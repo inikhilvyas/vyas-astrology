@@ -39,11 +39,33 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1. 5-LEVEL VIMSHOTTARI DASHA GENERATOR
+    // 1. 5-LEVEL VIMSHOTTARI DASHA GENERATOR (Parashari Standard, 365.25d/yr)
     // -------------------------------------------------------------------------
+    function parseBirthDateTime(dobStr, tobStr) {
+        var yr = 2000, mo = 1, dy = 1, hr = 12, mn = 0;
+        if (typeof dobStr === 'string' && dobStr.trim()) {
+            var parts = dobStr.trim().split(/[-/.]/).map(Number);
+            if (parts.length >= 3) {
+                if (parts[0] > 1000) { yr = parts[0]; mo = parts[1]; dy = parts[2]; }
+                else { dy = parts[0]; mo = parts[1]; yr = parts[2]; }
+            }
+        }
+        if (typeof tobStr === 'string' && tobStr.trim()) {
+            var m = tobStr.match(/(\d+):(\d+)(?::(\d+))?\s*(AM|PM)?/i);
+            if (m) {
+                hr = parseInt(m[1], 10) || 0;
+                mn = parseInt(m[2], 10) || 0;
+                if (m[4] && m[4].toUpperCase() === 'PM' && hr < 12) hr += 12;
+                if (m[4] && m[4].toUpperCase() === 'AM' && hr === 12) hr = 0;
+            }
+        }
+        return new Date(yr, mo - 1, dy, hr, mn, 0);
+    }
+
     function computeVimshottari5Levels(dobStr, tobStr, moonLongitude) {
-        var birthDate = new Date(dobStr + 'T' + (tobStr ? tobStr : '12:00:00'));
-        if (isNaN(birthDate.getTime())) birthDate = new Date(dobStr);
+        var YEAR_DAYS = 365.25;
+        var birthDate = parseBirthDateTime(dobStr, tobStr);
+        if (isNaN(birthDate.getTime())) birthDate = new Date();
 
         var nakSpan = 360.0 / 27.0; // 13°20' = 13.333333°
         var nakIdx = Math.floor(moonLongitude / nakSpan) % 27;
@@ -52,43 +74,37 @@
         var balanceFrac = remDeg / nakSpan;
 
         var firstLordYears = DASHA_YEARS[startLordIdx];
-        var balanceDays = firstLordYears * 365.2422 * balanceFrac;
+        var balanceDays = firstLordYears * YEAR_DAYS * balanceFrac;
+        var firstMdEndDate = addDays(birthDate, balanceDays);
+        var firstMdFullStartDate = addDays(firstMdEndDate, -(firstLordYears * YEAR_DAYS));
 
         var currentDate = new Date();
         var mahadashas = [];
-        var curDateCursor = new Date(birthDate);
+        var curDateCursor = new Date(firstMdFullStartDate);
 
         for (var i = 0; i < 9; i++) {
             var lordIdx = (startLordIdx + i) % 9;
             var lordName = DASHA_LORDS[lordIdx];
             var lordEn = DASHA_LORDS_EN[lordIdx];
             var totalYears = DASHA_YEARS[lordIdx];
-            var dashaDays = (i === 0) ? balanceDays : (totalYears * 365.2422);
+            var mdFullSpanDays = totalYears * YEAR_DAYS;
 
             var mdStartDate = new Date(curDateCursor);
-            var mdEndDate = addDays(mdStartDate, dashaDays);
+            var mdEndDate = addDays(mdStartDate, mdFullSpanDays);
             curDateCursor = new Date(mdEndDate);
 
             var isMdActive = (currentDate >= mdStartDate && currentDate < mdEndDate);
 
-            // Compute Antardashas (9 sub-periods)
+            // Compute Antardashas (9 sub-periods) at TRUE full Parashari durations
             var antardashas = [];
             var adCursor = new Date(mdStartDate);
-            var mdFullSpanDays = totalYears * 365.2422;
 
             for (var j = 0; j < 9; j++) {
                 var adLordIdx = (lordIdx + j) % 9;
                 var adLordName = DASHA_LORDS[adLordIdx];
                 var adLordEn = DASHA_LORDS_EN[adLordIdx];
                 var adYears = DASHA_YEARS[adLordIdx];
-                
-                // Ratio of Antardasha in full Mahadasha
-                var adSpanDays = (mdFullSpanDays * (adYears / 120.0));
-                
-                // If this is the balance first Mahadasha, prorate proportionally
-                if (i === 0) {
-                    adSpanDays = adSpanDays * balanceFrac;
-                }
+                var adSpanDays = mdFullSpanDays * (adYears / 120.0);
 
                 var adStartDate = new Date(adCursor);
                 var adEndDate = addDays(adStartDate, adSpanDays);
@@ -99,7 +115,6 @@
                 // Compute Pratyantardashas (level 3)
                 var pratyantars = [];
                 var pdCursor = new Date(adStartDate);
-                var adFullSpanDays = (totalYears * (adYears / 120.0)) * 365.2422;
 
                 for (var k = 0; k < 9; k++) {
                     var pdLordIdx = (adLordIdx + k) % 9;

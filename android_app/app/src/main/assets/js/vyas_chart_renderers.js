@@ -308,7 +308,7 @@
             var textMuted = isLight ? '#64748B' : '#94a3b8';
 
             var parts = [];
-            parts.push('<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" class="vyas-ashtakavarga-chart" style="width:100%; max-width:' + s + 'px; height:auto; display:block;">');
+            parts.push('<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" class="vyas-ashtakavarga-chart" style="width:100%; max-width:min(' + s + 'px, 100%); height:auto; display:block; margin:0 auto;">');
             parts.push('<defs>' + bgGrad + '<filter id="avShd"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.85"/></filter></defs>');
 
             // Outer frame
