@@ -29,6 +29,7 @@ from pathlib import Path
 
 import pymupdf  # PyMuPDF
 from docx import Document
+from krutidev_to_unicode import normalize_maybe_krutidev
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS_DIR = ROOT / "books"
@@ -48,6 +49,7 @@ SYSTEM_PROMPT = (
 
 def clean_text(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text, was_kd = normalize_maybe_krutidev(text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -119,7 +121,8 @@ def extract_pdf_text(pdf_path: Path, skip_ocr: bool = False, max_ocr_pages: int 
     try:
         doc = pymupdf.open(str(pdf_path))
         total_pages = len(doc)
-        for idx, page in enumerate(doc):
+        for idx in range(total_pages):
+            page = doc[idx]
             txt = (page.get_text("text") or "").strip()
             if len(txt) >= 40:
                 page_texts[idx] = txt
