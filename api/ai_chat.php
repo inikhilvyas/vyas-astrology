@@ -323,28 +323,59 @@ function lookupClassicalSutras($query, $systemPrompt) {
     $chartHouses = [];
     $chartDignities = [];
     $chartPlanets = [
-        'सूर्य' => 'Sun', 'चन्द्र' => 'Moon', 'मंगल' => 'Mars',
-        'बुध' => 'Mercury', 'गुरु' => 'Jupiter', 'शुक्र' => 'Venus',
+        'सूर्य' => 'Sun', 'चन्द्र' => 'Moon', 'चंद्र' => 'Moon', 'मंगल' => 'Mars',
+        'बुध' => 'Mercury', 'गुरु' => 'Jupiter', 'बृहस्पति' => 'Jupiter', 'शुक्र' => 'Venus',
         'शनि' => 'Saturn', 'राहु' => 'Rahu', 'केतु' => 'Ketu'
     ];
     $signEngMap = [
-        'मेष' => 'Aries', 'वृषभ' => 'Taurus', 'मिथुन' => 'Gemini', 'कर्क' => 'Cancer',
+        'मेष' => 'Aries', 'वृषभ' => 'Taurus', 'वृष' => 'Taurus', 'मिथुन' => 'Gemini', 'कर्क' => 'Cancer',
         'सिंह' => 'Leo', 'कन्या' => 'Virgo', 'तुला' => 'Libra', 'वृश्चिक' => 'Scorpio',
-        'धनु' => 'Sagittarius', 'मकर' => 'Capricorn', 'कुंभ' => 'Aquarius', 'मीन' => 'Pisces'
+        'धनु' => 'Sagittarius', 'मकर' => 'Capricorn', 'कुंभ' => 'Aquarius', 'कुम्भ' => 'Aquarius', 'मीन' => 'Pisces'
+    ];
+    $dignityTable = [
+        'Sun' => ['Exalted' => ['Aries'], 'Debilitated' => ['Libra'], 'Own' => ['Leo']],
+        'Moon' => ['Exalted' => ['Taurus'], 'Debilitated' => ['Scorpio'], 'Own' => ['Cancer']],
+        'Mars' => ['Exalted' => ['Capricorn'], 'Debilitated' => ['Cancer'], 'Own' => ['Aries', 'Scorpio']],
+        'Mercury' => ['Exalted' => ['Virgo'], 'Debilitated' => ['Pisces'], 'Own' => ['Gemini', 'Virgo']],
+        'Jupiter' => ['Exalted' => ['Cancer'], 'Debilitated' => ['Capricorn'], 'Own' => ['Sagittarius', 'Pisces']],
+        'Venus' => ['Exalted' => ['Pisces'], 'Debilitated' => ['Virgo'], 'Own' => ['Taurus', 'Libra']],
+        'Saturn' => ['Exalted' => ['Libra'], 'Debilitated' => ['Aries'], 'Own' => ['Capricorn', 'Aquarius']],
     ];
 
     foreach ($chartPlanets as $plHi => $plEn) {
-        if (preg_match('/' . $plHi . '[^:]*:\s*([^\s\d]+)\s+[^()]*\(.*?भाव\s*(\d+).*?स्थिति:\s*([^\)]+)\)/u', $systemPrompt, $m)) {
+        // Format A (Detailed): सूर्य: कर्क 12° (भाव 4, स्थिति: उच्च)
+        if (preg_match('/' . $plHi . '[^:\n]*:\s*([^\s\d\(\),]+)\s+[^()]*\(.*?भाव\s*(\d+).*?स्थिति:\s*([^\)]+)\)/u', $systemPrompt, $m)) {
             $rashiHi = trim($m[1]);
             $chartSigns[$plEn] = $signEngMap[$rashiHi] ?? $rashiHi;
             $chartHouses[$plEn] = intval($m[2]);
             $stateHi = trim($m[3]);
-            if (mb_strpos($stateHi, 'उच्च', 0, 'UTF-8') !== false) {
-                $chartDignities[$plEn] = 'Exalted';
-            } elseif (mb_strpos($stateHi, 'नीच', 0, 'UTF-8') !== false) {
-                $chartDignities[$plEn] = 'Debilitated';
-            } elseif (mb_strpos($stateHi, 'स्वक्षेत्र', 0, 'UTF-8') !== false || mb_strpos($stateHi, 'मूलत्रिकोण', 0, 'UTF-8') !== false) {
-                $chartDignities[$plEn] = 'Own';
+            if (mb_strpos($stateHi, 'उच्च', 0, 'UTF-8') !== false) $chartDignities[$plEn] = 'Exalted';
+            elseif (mb_strpos($stateHi, 'नीच', 0, 'UTF-8') !== false) $chartDignities[$plEn] = 'Debilitated';
+            elseif (mb_strpos($stateHi, 'स्वक्षेत्र', 0, 'UTF-8') !== false || mb_strpos($stateHi, 'मूलत्रिकोण', 0, 'UTF-8') !== false) $chartDignities[$plEn] = 'Own';
+        }
+        // Format B (Compact): सूर्य: भाव 4 (कर्क) or सूर्य: भाव 4 (कर्क, वक्री)
+        elseif (preg_match('/' . $plHi . '[^:\n]*:\s*भाव\s*(\d+)\s*\(\s*([^\s,\)]+)/u', $systemPrompt, $m)) {
+            $chartHouses[$plEn] = intval($m[1]);
+            $rashiHi = trim($m[2]);
+            $signEn = $signEngMap[$rashiHi] ?? $rashiHi;
+            $chartSigns[$plEn] = $signEn;
+            if (isset($dignityTable[$plEn])) {
+                foreach ($dignityTable[$plEn] as $dig => $signs) {
+                    if (in_array($signEn, $signs, true)) {
+                        $chartDignities[$plEn] = $dig;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    // Detect active Mahadasha/Antardasha planet to prioritize its sutras
+    $dashaPlanets = [];
+    if (preg_match('/सक्रिय दशा\s*:\s*([^\(\n,]+)/u', $systemPrompt, $dm)) {
+        foreach ($chartPlanets as $plHi => $plEn) {
+            if (mb_strpos($dm[1], $plHi, 0, 'UTF-8') !== false && !in_array($plEn, $dashaPlanets, true)) {
+                $dashaPlanets[] = $plEn;
             }
         }
     }
@@ -354,10 +385,10 @@ function lookupClassicalSutras($query, $systemPrompt) {
         if ($indexData) {
             $candidateKeys = [];
 
-            // 1. Keys based on relevant planets for the domain
+            // 1. Keys based on relevant planets for the domain + active Dasha planets
             $priorityPlanets = ['Saturn', 'Jupiter'];
             if ($domain === 'career') {
-                $priorityPlanets = ['Mars', 'Saturn', 'Sun'];
+                $priorityPlanets = ['Saturn', 'Sun', 'Mars', 'Jupiter'];
             } elseif ($domain === 'wealth') {
                 $priorityPlanets = ['Jupiter', 'Mercury', 'Venus'];
             } elseif ($domain === 'marriage') {
@@ -365,6 +396,7 @@ function lookupClassicalSutras($query, $systemPrompt) {
             } elseif ($domain === 'health') {
                 $priorityPlanets = ['Sun', 'Moon', 'Saturn'];
             }
+            $priorityPlanets = array_values(array_unique(array_merge($dashaPlanets, $priorityPlanets)));
 
             // Collect exact keys that match THIS native's chart
             foreach ($priorityPlanets as $pl) {
@@ -395,16 +427,21 @@ function lookupClassicalSutras($query, $systemPrompt) {
                 }
             }
 
-            // Retrieve only matching sutras from index
+            // Retrieve up to 6 directly matching sutras from index
             foreach ($candidateKeys as $ck) {
                 $cat = $ck[0];
                 $k = $ck[1];
                 if (isset($indexData[$cat][$k]) && !empty($indexData[$cat][$k])) {
                     foreach ($indexData[$cat][$k] as $sutra) {
                         $selectedSutras[$sutra['id']] = $sutra;
-                        if (count($selectedSutras) >= 4) break 2;
+                        if (count($selectedSutras) >= 6) break 2;
                     }
                 }
+            }
+            // Also inject 1 domain-specific sutra if available
+            if (!empty($indexData['domains'][$domain])) {
+                $ds = $indexData['domains'][$domain][0];
+                $selectedSutras[$ds['id']] = $ds;
             }
 
             // If empty, look up general placement keys
