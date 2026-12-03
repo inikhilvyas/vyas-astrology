@@ -129,31 +129,69 @@
         if (!chart || !chart.profile || !chart.profile.dob) return '';
         var p = chart.profile;
         var d = chart.active_dasha || {};
-        var dashaStr = [d.md, d.ad, d.pd].filter(Boolean).join(' -> ');
-        var dashaEnd = d.ad_end || d.md_end || '';
+        var dashaStr = d.chain || [d.md, d.ad, d.pd].filter(Boolean).join(' -> ');
+        var dashaDates = [
+            d.md_end ? ('MD समाप्त:' + d.md_end) : '',
+            d.ad_end ? ('AD समाप्त:' + d.ad_end) : '',
+            d.pd_end ? ('PD समाप्त:' + d.pd_end) : ''
+        ].filter(Boolean).join(', ');
+
+        var moonSign = p.moon_sign || '';
+        var moonNak = p.nakshatra || '';
         var plStr = (chart.planet_table || []).slice(0, 9).map(function (pl) {
-            var ext = [];
-            if (pl.retro || pl.is_retrograde) ext.push('वक्री');
-            if (pl.combust || pl.is_combust) ext.push('अस्त');
-            return (pl.name || pl.p || '') + ': भाव ' + (pl.house || pl.h || '-') + ' (' + (pl.sign || pl.r || '-') + (ext.length ? ', ' + ext.join('/') : '') + ')';
-        }).join(', ');
+            var pName = pl.name || pl.p || '';
+            if (pName.indexOf('चन्द्र') !== -1) {
+                if (!moonSign && (pl.r || pl.sign)) moonSign = pl.r || pl.sign;
+                if (!moonNak && pl.n) moonNak = pl.n;
+            }
+            var dig = pl.s || pl.status || '';
+            var nak = pl.n || pl.nakshatra || '';
+            var deg = pl.d || '';
+            return pName + ': भाव ' + (pl.house || pl.h || '-') +
+                ' (' + (pl.sign || pl.r || '-') +
+                (deg ? (' ' + deg) : '') +
+                (nak ? (', नक्षत्र:' + nak) : '') +
+                (dig ? (', स्थिति:' + dig) : '') + ')';
+        }).join(' | ');
+
+        // Ashtakavarga SAV (12 houses)
+        var savLine = '';
+        if (chart.ashtakavarga && Array.isArray(chart.ashtakavarga.sav) && chart.ashtakavarga.sav.length === 12) {
+            savLine = '\nSAV(अष्टकवर्ग): ' + chart.ashtakavarga.sav.map(function (v, idx) {
+                return 'भ' + (idx + 1) + '=' + v;
+            }).join(', ');
+        }
+
+        // Top Yogas if present
+        var yogaLine = '';
+        if (Array.isArray(chart.yogas) && chart.yogas.length > 0) {
+            yogaLine = '\nप्रमुख योग: ' + chart.yogas.slice(0, 4).map(function (y) {
+                return y.name || y.title || '';
+            }).filter(Boolean).join(', ');
+        }
+
+        // KP Cuspal Sub-Lord evaluation for the user's question
         var kpLine = '';
         try {
             if (global.VyasKPApex && typeof global.VyasKPApex.evaluateDomain === 'function') {
                 var kpKey = detectKpTopic(query);
                 var apex = global.VyasKPApex.evaluateDomain(chart, kpKey, 'kp_new');
                 if (apex) {
-                    kpLine = ', KP[' + kpKey + ']: कस्प ' + apex.domain.cusp + ' CSL=' + apex.cslHi + ' (' + apex.verdictHi + ')';
+                    kpLine = '\nKP[' + kpKey + ']: कस्प ' + apex.domain.cusp + ' CSL=' + apex.cslHi + ' -> ' + apex.verdictHi;
                 }
             }
         } catch (e) {}
+
         return 'नाम: ' + (p.name || 'जातक') +
-            ', लग्न: ' + (p.asc_sign || '-') +
-            (p.moon_sign ? (', राशि: ' + p.moon_sign) : '') +
-            (p.nakshatra ? (', नक्षत्र: ' + p.nakshatra) : '') +
-            ', सक्रिय दशा: ' + dashaStr + (dashaEnd ? (' (' + dashaEnd + ' तक)') : '') +
+            ', लग्न: ' + (p.asc_sign || '-') + (p.asc_dms ? (' (' + p.asc_dms + ')') : '') +
+            (moonSign ? (', जन्म राशि: ' + moonSign) : '') +
+            (moonNak ? (', जन्म नक्षत्र: ' + moonNak) : '') +
+            '\nसक्रिय दशा: ' + dashaStr + (dashaDates ? (' [' + dashaDates + ']') : '') +
+            (d.sd ? (' (सूक्ष्म:' + d.sd + (d.pr ? ('/' + d.pr) : '') + ')') : '') +
             kpLine +
-            ', ग्रह: ' + plStr;
+            savLine +
+            yogaLine +
+            '\nग्रह स्थिति: ' + plStr;
     }
 
     async function fetchOrSynthesizeReply(query, chart, history) {
