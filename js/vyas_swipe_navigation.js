@@ -6,7 +6,8 @@
  */
 
 (function () {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || window.__vyasSwipeBound) return;
+    window.__vyasSwipeBound = true;
 
     var PORTAL_PAGES = [
         { path: '/', name: 'जन्म कुण्डली' },
@@ -23,9 +24,9 @@
     ];
 
     function getCurrentPageIndex() {
-        var curPath = window.location.pathname.replace(/\/+$/, '') + '/';
+        var curPath = window.location.pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '') + '/';
         if (curPath === '//' || curPath === '/') return 0;
-        for (var i = 0; i < PORTAL_PAGES.length; i++) {
+        for (var i = 1; i < PORTAL_PAGES.length; i++) {
             var p = PORTAL_PAGES[i].path.replace(/\/+$/, '') + '/';
             if (curPath === p || curPath.indexOf(p) !== -1) {
                 return i;

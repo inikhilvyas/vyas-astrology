@@ -234,13 +234,65 @@
         });
     }
 
+    function initUniversalSwipe() {
+        if (global.__vyasSwipeBound) return;
+        global.__vyasSwipeBound = true;
+        var PAGES = [
+            { path: '/', name: 'जन्म कुण्डली' },
+            { path: '/panchang/', name: 'वैदिक पंचांग' },
+            { path: '/dasha/', name: 'दशा चक्र' },
+            { path: '/kp-astrology/', name: 'KP पद्धति' },
+            { path: '/jaimini-astrology/', name: 'जैमिनी ज्योतिष' },
+            { path: '/nadi-astrology/', name: 'BNN नाड़ी' },
+            { path: '/ashtakavarga/', name: 'अष्टकवर्ग चक्र' },
+            { path: '/varshphal/', name: 'ताजिक वर्षफल' },
+            { path: '/prashna-kundli/', name: 'प्रश्न कुण्डली' },
+            { path: '/kundli-matching/', name: 'गुण मिलान' },
+            { path: '/saved-kundli/', name: 'कुण्डली वॉल्ट' }
+        ];
+        function curIdx() {
+            var p = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\/+$/, '') + '/';
+            if (p === '//' || p === '/') return 0;
+            for (var i = 1; i < PAGES.length; i++) {
+                if (p === PAGES[i].path || p.indexOf(PAGES[i].path) !== -1) return i;
+            }
+            return 0;
+        }
+        var sx = 0, sy = 0, st = 0;
+        window.addEventListener('touchstart', function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+        }, { passive: true });
+        window.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || e.changedTouches.length !== 1) return;
+            var dx = e.changedTouches[0].clientX - sx;
+            var dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) < 65 || (Date.now() - st) > 600 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            var t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || (t.closest && (t.closest('.table-wrap') || t.closest('.no-swipe') || t.closest('.varga-chips'))))) return;
+            var idx = curIdx();
+            var target = (dx < 0 && idx < PAGES.length - 1) ? PAGES[idx + 1] : ((dx > 0 && idx > 0) ? PAGES[idx - 1] : null);
+            if (!target) return;
+            var toast = document.getElementById('vyasSwipeToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'vyasSwipeToast';
+                toast.style.cssText = 'position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:rgba(12,19,36,0.95);border:1px solid #d4af37;color:#fcedaa;padding:8px 18px;border-radius:24px;font-size:0.82rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.6);z-index:99999;pointer-events:none;';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = (dx < 0 ? '◂ ' : '') + target.name + (dx > 0 ? ' ▸' : '') + ' लोड हो रहा है...';
+            setTimeout(function () { location.href = target.path; }, 140);
+        }, { passive: true });
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); checkHashTrigger(); initSmoothNavigation(); });
+        document.addEventListener('DOMContentLoaded', function () { ensureChrome(); updateOfflineBanner(); checkHashTrigger(); initSmoothNavigation(); initUniversalSwipe(); });
     } else {
         ensureChrome();
         updateOfflineBanner();
         checkHashTrigger();
         initSmoothNavigation();
+        initUniversalSwipe();
     }
 
     global.VyasStudioUX = { openPalette: openPalette, closePalette: closePalette, announce: announce };

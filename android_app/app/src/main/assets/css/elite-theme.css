@@ -183,7 +183,21 @@ p, .vyas-ed-sub {
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    letter-spacing: 0.03em;
+    letter-spacing: 0 !important;
+}
+
+/* iOS / Safari Devanagari Matra Integrity Lock */
+html, body, h1, h2, h3, h4, p, a, span, button, td, th, label, input, select, .portal-pill, .vyas-cat-link, .vchip {
+    letter-spacing: 0 !important;
+    font-variant-ligatures: normal;
+    text-rendering: optimizeLegibility;
+}
+
+@supports (-webkit-touch-callout: none) {
+    /* iPhone / iPad Safari: prioritize Apple Kohinoor Devanagari + Noto Sans Devanagari so matras never split */
+    body, p, span, a, button, td, th, label, .portal-pill, .vyas-cat-link {
+        font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }
 }
 
 code, pre, .font-mono {
@@ -408,15 +422,34 @@ svg {
 }
 
 /* Category Dropdown Navigation & Glassmorphism 2.0 */
+.app-top-header,
+.vyas-subpage-header,
+header {
+    position: relative;
+    z-index: 4000 !important;
+    overflow: visible !important;
+}
+
 .vyas-portal-pill-strip {
+    position: relative;
+    z-index: 4500 !important;
     overflow: visible !important;
     flex-wrap: wrap;
     align-items: center;
+    min-height: 48px;
+    box-sizing: border-box;
+}
+
+/* Ensure main content & hero cards sit cleanly BELOW dropdown menus */
+main, .cockpit-grid, .cockpit-col, .vyas-subpage-hero, .vyas-ed-hero, .vyas-hero-strip {
+    position: relative;
+    z-index: 1;
 }
 
 .vyas-cat-group {
     position: relative;
     display: inline-block;
+    z-index: 4600;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -442,14 +475,33 @@ svg {
     top: calc(100% + 8px);
     left: 0;
     min-width: 240px;
+    max-width: min(90vw, 300px);
     padding: 8px;
     border-radius: 16px;
     background: var(--bg-surface);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid var(--border-gold);
-    box-shadow: var(--shadow-elite);
-    z-index: 999;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    z-index: 99999 !important;
+}
+
+/* High-contrast active pill fix (Light & Dark modes) */
+.portal-pill.active,
+.vyas-cat-trigger.active {
+    background: linear-gradient(135deg, #B8860B, #D4AF37) !important;
+    color: #090D16 !important;
+    border-color: #D4AF37 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 14px rgba(184, 134, 11, 0.28) !important;
+}
+
+[data-theme="light"] .portal-pill.active,
+[data-theme="light"] .vyas-cat-trigger.active {
+    background: linear-gradient(135deg, #1B2E4B, #243A59) !important;
+    color: #FFFFFF !important;
+    border-color: #B58A45 !important;
+    box-shadow: 0 4px 14px rgba(27, 46, 75, 0.22) !important;
 }
 
 .vyas-cat-group.open .vyas-cat-menu {
@@ -632,6 +684,56 @@ svg {
 .vyas-page-leaving {
     opacity: 0.72 !important;
     transition: opacity 0.14s ease !important;
+}
+
+/* Mobile App-Grade Polish (AstroSage-bar crispness, zero wasted whitespace, clean card elevation) */
+@media (max-width: 768px) {
+    .app-top-header,
+    .vyas-subpage-header {
+        padding: 8px 10px !important;
+        gap: 6px !important;
+    }
+    .vyas-portal-pill-strip {
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        min-height: 40px !important;
+    }
+    .vyas-portal-pill-strip .portal-pill {
+        padding: 6px 11px !important;
+        font-size: 0.78rem !important;
+        min-height: 34px !important;
+        border-radius: 999px !important;
+    }
+    .vyas-cat-menu {
+        left: auto !important;
+        right: 0 !important;
+        min-width: 220px !important;
+    }
+    .cockpit-col,
+    .card,
+    .vyas-subpage-hero,
+    .vyas-double-bezel {
+        border-radius: 14px !important;
+        border: 1px solid var(--border-gold) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+    }
+    .chart-viewport {
+        padding: 6px !important;
+        background: var(--bg-canvas) !important;
+    }
+    .chart-svg-box svg {
+        border-radius: 12px !important;
+        box-shadow: 0 6px 22px rgba(212, 175, 55, 0.14) !important;
+    }
+    .varga-chips {
+        gap: 5px !important;
+        padding: 6px 8px !important;
+    }
+    .varga-chips .vchip {
+        padding: 6px 10px !important;
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
