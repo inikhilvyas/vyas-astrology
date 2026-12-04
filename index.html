@@ -10686,7 +10686,8 @@
                         var py = cy + 30 + (p * 15);
                         var plStrClean = String(plStr || ''); var isRetro = plStrClean.indexOf('(R)') !== -1 || plStrClean.indexOf('(व)') !== -1;
                         var col = isRetro ? '#f97316' : textCol;
-                        parts.push('<text x="' + (cx + 8) + '" y="' + py + '" font-family="Noto Sans Devanagari, sans-serif" font-size="10.5" font-weight="700" fill="' + col + '">' + plStr + '</text>');
+                        var safePlArg = plStrClean.replace(/'/g, '');
+                        parts.push('<text x="' + (cx + 8) + '" y="' + py + '" font-family="Noto Sans Devanagari, sans-serif" font-size="10.5" font-weight="700" fill="' + col + '" style="cursor:pointer;" onclick="VyasDesktop.inspectPlanet(\'' + safePlArg + '\')">' + plStr + '</text>');
                     }
 
                     var transitMapSouth = { 1: 'गुरु (19°)', 2: 'राहु (12°)', 7: 'केतु (12°)', 8: 'सूर्य (21°)', 11: 'शनि (03°)' };
@@ -10696,6 +10697,38 @@
                         parts.push('<g style="cursor:pointer;" onclick="VyasDesktop.inspectPlanet(\'Transit\')"><rect x="' + (tX - 35) + '" y="' + (tY - 11) + '" width="70" height="15" rx="4" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="0.8"/><text x="' + tX + '" y="' + tY + '" font-family="Noto Sans Devanagari, sans-serif" font-size="9.5" font-weight="900" fill="#22d3ee" text-anchor="middle">गोचर ' + transitMapSouth[h] + '</text></g>');
                     }
 
+                }
+
+                // Interactive Drishti (Aspect) Rays for South Indian Chart
+                if (this.selectedDrishtiPlanet && housesData) {
+                    var sKey = String(this.selectedDrishtiPlanet).replace(/^(Transit|गोचर)\s*:\s*/i, '').trim().split(' ')[0];
+                    var dOff = [7];
+                    if (/मं|मंगल|Mars/i.test(sKey)) dOff.push(4, 8);
+                    else if (/गु|गुरु|बृहस्पति|रा|राहु|के|केतु|Jupiter|Rahu|Ketu/i.test(sKey)) dOff.push(5, 9);
+                    else if (/श|शनि|Saturn/i.test(sKey)) dOff.push(3, 10);
+                    var srcSign = 0;
+                    for (var sh = 1; sh <= 12; sh++) {
+                        var shArr = housesData[sh] || [];
+                        var shSign = parseInt(shArr[0], 10) || (((lagnaSign + sh - 2) % 12) + 1);
+                        for (var si = 1; si < shArr.length; si++) {
+                            if (String(shArr[si] || '').indexOf(sKey) === 0) { srcSign = shSign; break; }
+                        }
+                        if (srcSign) break;
+                    }
+                    if (srcSign && signGrid[srcSign]) {
+                        var sx = signGrid[srcSign][0] * cell + cell / 2;
+                        var sy = signGrid[srcSign][1] * cell + cell / 2;
+                        for (var ao = 0; ao < dOff.length; ao++) {
+                            var tgtSign = ((srcSign - 1 + dOff[ao] - 1) % 12) + 1;
+                            var tc = signGrid[tgtSign];
+                            if (tc) {
+                                var tx = tc[0] * cell + cell / 2;
+                                var ty = tc[1] * cell + cell / 2;
+                                parts.push('<line x1="' + sx + '" y1="' + sy + '" x2="' + tx + '" y2="' + ty + '" stroke="' + (isLight ? '#B4691E' : '#fcedaa') + '" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.8"/>');
+                                parts.push('<circle cx="' + tx + '" cy="' + ty + '" r="4" fill="' + (isLight ? '#B4691E' : '#d4af37') + '" opacity="0.88"/>');
+                            }
+                        }
+                    }
                 }
 
                 parts.push('</svg>');
@@ -18940,9 +18973,12 @@
             var origInspect = vd.inspectPlanet;
             if (typeof origInspect === 'function' && !origInspect.__vyasDrishtiWrapped) {
                 var wrapped = function (planetLabel) {
-                    var cleanName = String(planetLabel || '').replace(/\s*\([^\)]*\)/g, '').trim();
+                    var cleanName = String(planetLabel || '').replace(/^(Transit|गोचर)\s*:\s*/i, '').replace(/\s*\([^\)]*\)/g, '').trim();
                     vd.selectedDrishtiPlanet = (vd.selectedDrishtiPlanet === cleanName) ? null : cleanName;
                     if (typeof vd.renderChart === 'function') vd.renderChart(vd.currentVarga || 'd1');
+                    if (typeof vd.renderGochar === 'function') try { vd.renderGochar(); } catch (e) {}
+                    if (typeof vd.renderDaily === 'function') try { vd.renderDaily(); } catch (e) {}
+                    if (typeof vd.renderShodashavarga === 'function') try { vd.renderShodashavarga(); } catch (e) {}
                     var bar = document.getElementById('vyasInlinePlanetInspector');
                     if (bar) {
                         var msg = vd.selectedDrishtiPlanet
