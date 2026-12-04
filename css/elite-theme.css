@@ -754,6 +754,18 @@ p, li, .vyas-ed-sub, .content-card p {
     overflow: visible;
 }
 
+/* Ashtakavarga BAV Heatmap Cells */
+.bav-cell-high {
+    background: oklch(74% 0.15 155 / 0.16) !important;
+    color: var(--success) !important;
+    font-weight: 800 !important;
+}
+.bav-cell-low {
+    background: oklch(67% 0.18 28 / 0.14) !important;
+    color: var(--danger) !important;
+    font-weight: 700 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
         animation-duration: 0.01ms !important;

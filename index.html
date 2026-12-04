@@ -3646,6 +3646,10 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span class="btn-text" style="font-family:var(--font-mono);">Ctrl+K</span>
             </button>
+            <a href="/lab/" class="header-btn" title="Observatory Jyotish Lab (Ultra-Fast Single-View)"
+                style="background:rgba(212,175,55,0.14); border:1px solid var(--border-gold); color:var(--accent-gold); font-weight:800; text-decoration:none; white-space:nowrap;">
+                ⚡ लैब
+            </a>
 
             <button class="luxury-nav-btn gold-accent" onclick="VyasDesktop.openNewProfileModal()"
                 title="नई कुण्डली बनाएँ">
@@ -13214,6 +13218,35 @@
                     11: [s - q / 2 - 10, q + 6],
                     12: [s - q, q / 2 + 2]
                 };
+
+                // Interactive Glowing Drishti (Aspect) Lines when a planet is selected
+                if (this.selectedDrishtiPlanet) {
+                    var selKey = String(this.selectedDrishtiPlanet);
+                    var drishtiOffsets = [7];
+                    if (/मं|मंगल|Mars/i.test(selKey)) drishtiOffsets.push(4, 8);
+                    else if (/गु|गुरु|बृहस्पति|रा|राहु|के|केतु|Jupiter|Rahu|Ketu/i.test(selKey)) drishtiOffsets.push(5, 9);
+                    else if (/श|शनि|Saturn/i.test(selKey)) drishtiOffsets.push(3, 10);
+                    var srcHouse = 0;
+                    for (var dh = 1; dh <= 12; dh++) {
+                        var hArr = housesData[dh] || [];
+                        for (var di = 1; di < hArr.length; di++) {
+                            var dStr = typeof hArr[di] === 'object' ? (hArr[di].p || hArr[di].planet || '') : String(hArr[di] || '');
+                            if (dStr.indexOf(selKey.split(' ')[0]) === 0) { srcHouse = dh; break; }
+                        }
+                        if (srcHouse) break;
+                    }
+                    if (srcHouse && positions[srcHouse]) {
+                        var sp = positions[srcHouse];
+                        for (var ao = 0; ao < drishtiOffsets.length; ao++) {
+                            var tgtH = ((srcHouse - 1 + drishtiOffsets[ao] - 1) % 12) + 1;
+                            var tp = positions[tgtH];
+                            if (tp) {
+                                parts.push('<line x1="' + sp[0] + '" y1="' + sp[1] + '" x2="' + tp[0] + '" y2="' + tp[1] + '" stroke="' + (isLight ? '#B4691E' : '#fcedaa') + '" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.78"/>');
+                                parts.push('<circle cx="' + tp[0] + '" cy="' + tp[1] + '" r="4" fill="' + (isLight ? '#B4691E' : '#d4af37') + '" opacity="0.85"/>');
+                            }
+                        }
+                    }
+                }
 
                 // Dynamic Real-Time Swiss Ephemeris Transit Overlay on Natal Houses
                 // Real-Time Transit: Sun in Scorpio (7), Moon/Rahu in Aquarius (10), Jupiter in Leo (4), Mercury in Libra (6), Saturn in Pisces (11), Mars/Ketu in Leo (4)
