@@ -3646,6 +3646,10 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span class="btn-text" style="font-family:var(--font-mono);">Ctrl+K</span>
             </button>
+            <div class="pill-group" role="group" aria-label="अनुभव मोड" style="display:inline-flex;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:999px;padding:2px;gap:2px;">
+                <button type="button" id="vyasAudSeekerBtn" class="vchip active" onclick="if(window.VyasDesktop&&VyasDesktop.setAudienceMode)VyasDesktop.setAudienceMode('seeker')" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;">सरल</button>
+                <button type="button" id="vyasAudLabBtn" class="vchip" onclick="if(window.VyasDesktop&&VyasDesktop.setAudienceMode)VyasDesktop.setAudienceMode('lab')" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;">शोध Lab</button>
+            </div>
             <a href="/lab/" class="header-btn" title="Observatory Jyotish Lab (Ultra-Fast Single-View)"
                 style="background:rgba(212,175,55,0.14); border:1px solid var(--border-gold); color:var(--accent-gold); font-weight:800; text-decoration:none; white-space:nowrap;">
                 ⚡ लैब
@@ -3929,6 +3933,10 @@
                 <span>↑ उच्च (Exalted)</span>
                 <span>↓ नीच (Debil.)</span>
                 <span style="color:var(--accent-gold);">✦ स्वराशि</span>
+            </div>
+            <div id="vyasInlinePlanetInspector" style="padding:9px 12px;background:var(--bg-card);border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>✦ चार्ट में किसी भी ग्रह पर टैप करें — उसकी <b>दृष्टि (Drishti) किरणें</b>, नक्षत्र व अवस्था यहाँ दिखेगी।</span>
+                <button type="button" onclick="if(window.VyasDesktop&&VyasDesktop.exportActiveChartJson)VyasDesktop.exportActiveChartJson();" style="padding:4px 10px;border-radius:8px;border:1px solid var(--border-gold);background:transparent;color:var(--accent-gold);font-size:0.72rem;font-weight:700;cursor:pointer;">↓ JSON</button>
             </div>
 
             <!-- Key Yogas in Natal Chart (Dynamic) -->
@@ -18895,6 +18903,63 @@
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="js/vyas-awwwards-motion.js?v=3.2"></script>
     <script defer src="js/vyas-ai-concierge.js?v=1.0"></script>
+    <script>
+    (function () {
+        function wireVyasLabIntegration() {
+            if (!window.VyasDesktop) return;
+            var vd = window.VyasDesktop;
+
+            vd.setAudienceMode = function (mode) {
+                var m = (mode === 'lab') ? 'lab' : 'seeker';
+                localStorage.setItem('vyas_audience_mode', m);
+                document.body.setAttribute('data-audience', m);
+                var sBtn = document.getElementById('vyasAudSeekerBtn');
+                var lBtn = document.getElementById('vyasAudLabBtn');
+                if (sBtn) sBtn.classList.toggle('active', m === 'seeker');
+                if (lBtn) lBtn.classList.toggle('active', m === 'lab');
+                if (m === 'lab' && typeof window.selectVyasPillar === 'function') {
+                    window.selectVyasPillar('charts');
+                    if (typeof vd.switchTab === 'function') vd.switchTab('shodash');
+                } else if (m === 'seeker' && typeof window.selectVyasPillar === 'function') {
+                    window.selectVyasPillar('today');
+                    if (typeof vd.switchTab === 'function') vd.switchTab('daily');
+                }
+            };
+
+            vd.exportActiveChartJson = function () {
+                if (!vd.activeChartData) return;
+                var blob = new Blob([JSON.stringify(vd.activeChartData, null, 2)], { type: 'application/json' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'vyasastra-' + ((vd.activeChartData.profile && vd.activeChartData.profile.dob) || 'chart') + '.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+
+            var origInspect = vd.inspectPlanet;
+            if (typeof origInspect === 'function' && !origInspect.__vyasDrishtiWrapped) {
+                var wrapped = function (planetLabel) {
+                    var cleanName = String(planetLabel || '').replace(/\s*\([^\)]*\)/g, '').trim();
+                    vd.selectedDrishtiPlanet = (vd.selectedDrishtiPlanet === cleanName) ? null : cleanName;
+                    if (typeof vd.renderChart === 'function') vd.renderChart(vd.currentVarga || 'd1');
+                    var bar = document.getElementById('vyasInlinePlanetInspector');
+                    if (bar) {
+                        var msg = vd.selectedDrishtiPlanet
+                            ? '<span>✦ चयनित ग्रह: <b style="color:var(--accent-gold);">' + vd.selectedDrishtiPlanet + '</b> — चार्ट में इसकी पाराशरी दृष्टि किरणें चमक रही हैं।</span>'
+                            : '<span>✦ चार्ट में किसी भी ग्रह पर टैप करें — उसकी <b>दृष्टि (Drishti) किरणें</b>, नक्षत्र व अवस्था यहाँ दिखेगी।</span>';
+                        bar.innerHTML = msg + '<button type="button" onclick="VyasDesktop.exportActiveChartJson()" style="padding:4px 10px;border-radius:8px;border:1px solid var(--border-gold);background:transparent;color:var(--accent-gold);font-size:0.72rem;font-weight:700;cursor:pointer;">↓ JSON</button>';
+                    }
+                    return origInspect.apply(this, arguments);
+                };
+                wrapped.__vyasDrishtiWrapped = true;
+                vd.inspectPlanet = wrapped;
+            }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireVyasLabIntegration);
+        else wireVyasLabIntegration();
+    })();
+    </script>
 </body>
 
 </html>
