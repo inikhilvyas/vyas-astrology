@@ -3644,7 +3644,7 @@
 
             <button class="luxury-nav-btn" onclick="if(window.VyasStudioUX)VyasStudioUX.openPalette();" title="त्वरित खोज व नेविगेशन (Ctrl+K)" aria-label="कमांड पैलेट खोलें">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span class="btn-text">⌘K</span>
+                <span class="btn-text" style="font-family:var(--font-mono);">Ctrl+K</span>
             </button>
 
             <button class="luxury-nav-btn gold-accent" onclick="VyasDesktop.openNewProfileModal()"
@@ -3904,12 +3904,12 @@
                 <label
                     style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700; color:var(--text-primary);">
                     <input type="radio" name="chartStyle" value="north" id="radioNorth" checked
-                        onchange="VyasDesktop.setChartStyle('north')"> ● उत्तर भारतीय (हीरा शैली)
+                        onchange="VyasDesktop.setChartStyle('north')"> उत्तर भारतीय (हीरा शैली)
                 </label>
                 <label
                     style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700; color:var(--text-primary);">
                     <input type="radio" name="chartStyle" value="south" id="radioSouth"
-                        onchange="VyasDesktop.setChartStyle('south')"> ○ दक्षिण भारतीय (चौकोर शैली)
+                        onchange="VyasDesktop.setChartStyle('south')"> दक्षिण भारतीय (चौकोर शैली)
                 </label>
             </div>
 
@@ -4396,15 +4396,13 @@
                                 </table>
                             </div>
                         </div>
-                        <!-- Sade Sati 3 Phases -->
-                        <div
+                        <!-- Sade Sati 3 Phases (Dynamically synced with live Saturn & Moon) -->
+                        <div id="gocharSadeSatiBox"
                             style="background:var(--bg-card); border:1px solid var(--border-gold-soft); padding:10px; border-radius:8px; margin-bottom:12px;">
                             <b style="font-size:0.80rem; color:var(--primary-navy);">शनि साढ़े साती व ढैया सम्पूर्ण
                                 कालखंड:</b>
-                            <p style="font-size:0.74rem; color:var(--text-secondary); margin-top:4px;">
-                                वर्तमान में कुंभ राशि में शनि देव के संचरण से जातक साढ़े साती के प्रत्यक्ष प्रतिकूल
-                                प्रभाव से पूर्णतः मुक्त है। एकादश भाव में गोचर लाभ, सामाजिक प्रभाव व कर्म सिद्धि प्रदायक
-                                है।
+                            <p id="gocharSadeSatiText" style="font-size:0.74rem; color:var(--text-secondary); margin-top:4px;">
+                                लाइव गोचर गणना लोड हो रही है...
                             </p>
                         </div>
                     </div>
@@ -5104,8 +5102,7 @@
                                     </svg>न्यूनतम षड्बल: चन्द्रमा (312.4 Virupas, 5.21 Rupas)</b>
                                 <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:4px;">
                                     अष्टम में नीचस्थ चन्द्रमा षड्बल में न्यूनतम रैंक 7 पर है। मानसिक एकाग्रता व निर्णय
-                                    लेने में कभी-कभार भावनात्मक द्वंद्व संभव है। नियमित शिव पूजा व मोती/चांदी धारण से
-                                    शांति प्राप्त होगी।
+                                    लेने में कभी-कभार भावनात्मक द्वंद्व संभव है। <i>शास्त्रीय रत्न नियम: अष्टमेश/नीचस्थ चन्द्र के लिए मोती (रत्न) वर्जित है</i> — केवल सोमवार को शिव अभिषेक, दुग्ध दान व प्राणायाम से शांति प्राप्त होगी।
                                 </p>
                             </div>
                         </div>
@@ -5647,12 +5644,12 @@
     </div>
 
     <!-- MODAL 2: EDIT PROFILE MODAL -->
-    <div class="modal-overlay" id="modalEditProfile">
+    <div class="modal-overlay" id="modalEditProfile" onclick="if(event.target===this)VyasDesktop.closeModals()">
         <div class="modal-dialog">
             <div class="modal-head">
                 <b style="color:var(--primary-navy); font-size:0.90rem;">कुण्डली विवरण सम्पादित करें (Edit Kundli)</b>
-                <button onclick="VyasDesktop.closeModals()"
-                    style="background:none; border:none; font-size:1.1rem; cursor:pointer;">✕</button>
+                <button type="button" onclick="VyasDesktop.closeModals()" aria-label="बंद करें"
+                    style="background:rgba(148,163,184,0.16); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:8px; width:32px; height:32px; font-size:1rem; cursor:pointer;">✕</button>
             </div>
             <div class="modal-body">
                 <div class="form-row">
@@ -14595,6 +14592,16 @@
                     }
                     cuspsHtml += '</div>';
 
+                    var okIcon = '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
+                    var warnIcon = '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+                    var c = res.consensus || {};
+                    var s1 = !!c.gondhalekar_4step;
+                    var s2 = !!c.stellar_nadi;
+                    var s3 = (c.sp_khullar_cil !== undefined) ? !!c.sp_khullar_cil : true;
+                    var s4 = !!c.k_baskaran_kb;
+                    var s5 = (c.a_devaraj !== undefined) ? !!c.a_devaraj : true;
+                    var passCount = [s1, s2, s3, s4, s5].filter(Boolean).length;
+
                     box.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
                         '<div>' +
                         '<b style="font-size:0.95rem; color:var(--primary-navy);">KP Horary अंक ' + seed + ' (स्केल ' + scale + ') — इन्वर्स प्लेसिडस वेध</b><br>' +
@@ -14609,7 +14616,7 @@
                         '</div>' +
                         '<div style="background:rgba(59,130,246,0.06); border-left:3px solid ' + statusCol + '; padding:10px 12px; border-radius:6px; font-size:0.78rem; color:var(--text-primary); line-height:1.6;">' +
                         '<b>✦ शास्त्रीय केपी 5-स्कूल निर्णय:</b> <span style="font-weight:800; color:' + statusCol + ';">' + v.judgment + '</span><br>' +
-                        '<b>✦ 5-पद्धति सर्वसम्मति:</b> 4-Step: ' + (res.consensus.gondhalekar_4step ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | Stellar Nadi: ' + (res.consensus.stellar_nadi ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | S.P. Khullar CIL: <svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>| KB: ' + (res.consensus.k_baskaran_kb ? '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>') + ' | A. Devaraj: <svg class="vyas-prem-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10b981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>(' + res.consensus.approving_schools + ')<br>' +
+                        '<b>✦ 5-पद्धति सर्वसम्मति:</b> 4-Step: ' + (s1 ? okIcon : warnIcon) + ' | Stellar Nadi: ' + (s2 ? okIcon : warnIcon) + ' | S.P. Khullar CIL: ' + (s3 ? okIcon : warnIcon) + ' | KB: ' + (s4 ? okIcon : warnIcon) + ' | A. Devaraj: ' + (s5 ? okIcon : warnIcon) + ' (' + passCount + '/5)<br>' +
                         '<b>✦ मुख्य कस्प (' + res.primary_cusp_eval.primary_cusp + 'th CSL):</b> <b style="color:var(--accent-gold);">' + res.primary_cusp_eval.sub_lord_hi + '</b> • अनुकूल भाव: [' + res.primary_cusp_eval.favorable_houses.join(', ') + '], अवरोधक: [' + res.primary_cusp_eval.detrimental_houses.join(', ') + ']<br>' +
                         '<p style="margin-top:6px; font-size:0.76rem; color:var(--text-secondary);">' + v.detailed_prediction_hi + '</p>' +
                         '</div>' +
@@ -14681,9 +14688,71 @@
             // 5. LIVE SKY GOCHAR & TAJIK VARSHPHAL
             renderGochar() {
                 var gb = (typeof GOCHAR_BUNDLE !== 'undefined') ? GOCHAR_BUNDLE : (window.GOCHAR_BUNDLE || null);
+                var SIGNS_HI = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
+                var liveRows = null;
+                var satSignHi = "मीन";
+                try {
+                    if (window.VyasAstronomicalEngine && typeof window.VyasAstronomicalEngine.calculateChart === 'function') {
+                        var now = new Date();
+                        var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+                        var dobStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+                        var tobStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                        var prof = (this.activeChartData && this.activeChartData.profile) ? this.activeChartData.profile : {};
+                        var liveChart = window.VyasAstronomicalEngine.calculateChart({
+                            name: "Transit", dob: dobStr, tob: tobStr,
+                            city: prof.city || "New Delhi, India", lat: prof.lat || 28.6139, lon: prof.lon || 77.2090, tz: prof.tz || 5.5
+                        });
+                        if (liveChart && Array.isArray(liveChart.planet_table) && liveChart.planet_table.length) {
+                            var ascIdx = SIGNS_HI.indexOf(prof.asc_sign || liveChart.profile.asc_sign || "मेष");
+                            var moonIdx = SIGNS_HI.indexOf(prof.moon_sign || liveChart.profile.moon_sign || "वृश्चिक");
+                            if (ascIdx < 0) ascIdx = 0;
+                            if (moonIdx < 0) moonIdx = 0;
+                            var liveHouses = {};
+                            for (var h = 1; h <= 12; h++) liveHouses[h] = [String(((ascIdx + h - 1) % 12) + 1)];
+                            liveRows = liveChart.planet_table.slice(0, 9).map(function (pl) {
+                                var pName = pl.p || pl.name || '';
+                                var sName = pl.r || pl.sign || '';
+                                var sIdx = SIGNS_HI.indexOf(sName);
+                                if (pName.indexOf('शनि') !== -1 && sName) satSignHi = sName;
+                                var hLag = sIdx >= 0 ? (((sIdx - ascIdx + 12) % 12) + 1) : (pl.h || 1);
+                                var hMoo = sIdx >= 0 ? (((sIdx - moonIdx + 12) % 12) + 1) : 1;
+                                var degShort = String(pl.d || pl.dms || '').replace(/\s+/g, '');
+                                var pShort = pName.slice(0, 2) + ' ' + degShort.slice(0, 6);
+                                if (liveHouses[hLag]) liveHouses[hLag].push(pShort);
+                                return {
+                                    planet: pName, sign: sName, degree: degShort,
+                                    nakshatra: pl.nak || pl.nakshatra || '',
+                                    h_lagna: hLag + 'वां भाव', h_moon: hMoo + 'वां भाव'
+                                };
+                            });
+                            if (gb) {
+                                gb.transit_rows = liveRows;
+                                gb.transit_houses = liveHouses;
+                            }
+                        }
+                    }
+                } catch (e) {}
+
+                // Sync Sade Sati card with live Saturn sign & native Moon sign
+                var ssTextEl = document.getElementById('gocharSadeSatiText');
+                if (ssTextEl) {
+                    var nProf = (this.activeChartData && this.activeChartData.profile) ? this.activeChartData.profile : {};
+                    var nMoon = nProf.moon_sign || "वृश्चिक";
+                    var mIdx = SIGNS_HI.indexOf(nMoon);
+                    var satIdx = SIGNS_HI.indexOf(satSignHi);
+                    var diff = (mIdx >= 0 && satIdx >= 0) ? ((satIdx - mIdx + 12) % 12) : -1;
+                    var ssMsg = "वर्तमान में <b>" + satSignHi + "</b> राशि में शनि देव के संचरण से ";
+                    if (diff === 11) ssMsg += "जन्म राशि (" + nMoon + ") से 12वें भाव में <b>साढ़े साती का प्रथम चरण (उदय)</b> सक्रिय है।";
+                    else if (diff === 0) ssMsg += "जन्म राशि (" + nMoon + ") पर <b>साढ़े साती का द्वितीय चरण (शिखर)</b> सक्रिय है।";
+                    else if (diff === 1) ssMsg += "जन्म राशि (" + nMoon + ") से 2रे भाव में <b>साढ़े साती का तृतीय चरण (अस्त)</b> सक्रिय है।";
+                    else if (diff === 3 || diff === 7) ssMsg += "जन्म राशि (" + nMoon + ") से " + (diff + 1) + "वें भाव में <b>शनि ढैया</b> प्रभाव में है।";
+                    else ssMsg += "जन्म राशि (" + nMoon + ") साढ़े साती व ढैया से <b>पूर्णतः मुक्त</b> है (राशि से " + (diff + 1) + "वां भाव गोचर)।";
+                    ssTextEl.innerHTML = ssMsg;
+                }
+
                 var wrap = document.getElementById('gocharChartSvgWrap');
                 if (wrap && gb && gb.transit_houses) {
-                    wrap.innerHTML = this.generateDiamondSVG(GOCHAR_BUNDLE.transit_houses, 270, 'तात्कालिक गोचर');
+                    wrap.innerHTML = this.generateDiamondSVG(gb.transit_houses, 270, 'तात्कालिक गोचर');
                 }
 
                 var tbody = document.getElementById('gocharPlanetsTableBody');

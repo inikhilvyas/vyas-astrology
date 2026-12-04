@@ -295,5 +295,17 @@
         initUniversalSwipe();
     }
 
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(function (m) {
+                m.classList.remove('active');
+                m.style.display = 'none';
+            });
+            document.querySelectorAll('.vyas-cat-group.open').forEach(function (g) {
+                g.classList.remove('open');
+            });
+        }
+    });
+
     global.VyasStudioUX = { openPalette: openPalette, closePalette: closePalette, announce: announce };
 })(window);
