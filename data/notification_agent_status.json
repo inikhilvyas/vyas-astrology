@@ -587,10 +587,24 @@
         "whatsapp": "skipped",
         "log": "ok"
       }
+    },
+    {
+      "timestamp_ist": "2026-12-16 18:08:38 IST",
+      "mode": "7am",
+      "user_id": "nikhil_vyas",
+      "target_date": "2026-12-16",
+      "tithi": "मार्गशीर्ष शुक्ल पक्ष सप्तमी",
+      "festival": "",
+      "overall_score": 64,
+      "delivery": {
+        "telegram": "skipped",
+        "whatsapp": "skipped",
+        "log": "ok"
+      }
     }
   ],
-  "last_run_ist": "2026-12-16 12:57:08 IST",
-  "last_mode": "9pm",
+  "last_run_ist": "2026-12-16 18:08:38 IST",
+  "last_mode": "7am",
   "last_test_date": "2026-11-26",
   "active_users_count": 1,
   "healthy": true,
