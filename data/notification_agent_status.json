@@ -1,20 +1,6 @@
 {
   "history": [
     {
-      "timestamp_ist": "2026-11-28 05:10:16 IST",
-      "mode": "9pm",
-      "user_id": "nikhil_vyas",
-      "target_date": "2026-11-29",
-      "tithi": "मार्गशीर्ष कृष्ण पक्ष षष्ठी",
-      "festival": "",
-      "overall_score": 61,
-      "delivery": {
-        "telegram": "skipped",
-        "whatsapp": "skipped",
-        "log": "ok"
-      }
-    },
-    {
       "timestamp_ist": "2026-11-28 14:32:23 IST",
       "mode": "7am",
       "user_id": "nikhil_vyas",
@@ -699,13 +685,27 @@
         "whatsapp": "skipped",
         "log": "ok"
       }
+    },
+    {
+      "timestamp_ist": "2026-12-24 02:22:38 IST",
+      "mode": "9pm",
+      "user_id": "nikhil_vyas",
+      "target_date": "2026-12-25",
+      "tithi": "पौष कृष्ण पक्ष द्वितीया",
+      "festival": "",
+      "overall_score": 67,
+      "delivery": {
+        "telegram": "skipped",
+        "whatsapp": "skipped",
+        "log": "ok"
+      }
     }
   ],
-  "last_run_ist": "2026-12-23 13:00:01 IST",
-  "last_mode": "7am",
+  "last_run_ist": "2026-12-24 02:22:38 IST",
+  "last_mode": "9pm",
   "last_test_date": "2026-11-26",
   "active_users_count": 1,
   "healthy": true,
-  "last_9pm_date": "2026-12-23",
+  "last_9pm_date": "2026-12-24",
   "last_7am_date": "2026-12-23"
 }
